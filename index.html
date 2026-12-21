@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайты, таблицы и 1С для малого бизнеса: digital:uslugi</title>
+  <meta name="description" content="Делаю сайты под ключ, автоматизирую Excel и Google Таблицы, выгружаю данные и собираю отчёты из 1С. Работаю сам, удалённо, срок 1-3 дня.">
+  <meta name="theme-color" content="#F6F5F2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сайты, таблицы и 1С для малого бизнеса">
+  <meta property="og:description" content="Сайты под ключ, автоматизация таблиц, выгрузки и отчёты из 1С. От 1 000 ₽, срок 1-3 дня.">
+  <meta property="og:image" content="assets/works/work-korka.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141619'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23D9481E' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="digital:uslugi, на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 12h14M12 5v14"/>
+          </svg>
+        </span>
+        <span class="brand-text">digital<span class="brand-colon">:</span>uslugi</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги и цены</a>
+        <a href="#works">Примеры работ</a>
+        <a href="#process">Порядок</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#request" class="btn btn-primary header-cta">Обсудить задачу</a>
+        <button
+          id="nav-toggle"
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="nav-toggle-icon nav-toggle-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </span>
+          <span class="nav-toggle-icon nav-toggle-close" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+          <a href="#services">Услуги и цены</a>
+          <a href="#works">Примеры работ</a>
+          <a href="#process">Порядок работы</a>
+          <a href="#faq">Частые вопросы</a>
+        </nav>
+        <a href="#request" class="btn btn-primary">Обсудить задачу</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="plus-mark" aria-hidden="true">+</span>
+            <span>Удалённо для малого бизнеса · Без посредников</span>
+          </p>
+          <h1 id="hero-heading" class="hero-title">
+            Сайты, таблицы и 1С: <span class="accent-word">делаю сам</span> и в срок
+          </h1>
+          <p class="hero-lead">
+            Соберу сайт под ключ, автоматизирую Excel и Google Таблицы, выгружу данные и построю отчёт из 1С. Без абонентской платы за конструктор и без «команды профессионалов».
+          </p>
+          <div class="hero-actions">
+            <a href="#request" class="btn btn-primary btn-lg">Обсудить задачу</a>
+            <a href="#works" class="btn btn-secondary btn-lg">Смотреть примеры</a>
+          </div>
+          <p class="hero-note">Разбор задачи бесплатный. Обычно отвечаю в течение часа.</p>
+        </div>
+
+        <aside class="calc-card" aria-labelledby="calc-heading">
+          <div class="calc-corner calc-corner-tl" aria-hidden="true">+</div>
+          <div class="calc-corner calc-corner-tr" aria-hidden="true">+</div>
+          <div class="calc-head">
+            <span id="calc-heading" class="calc-title">Быстрая оценка</span>
+            <span class="calc-badge">реальный прайс</span>
+          </div>
+
+          <div class="calc-group" role="group" aria-label="Выберите направление">
+            <button type="button" class="calc-chip" data-calc-cat="sites" aria-pressed="true">Сайты</button>
+            <button type="button" class="calc-chip" data-calc-cat="tables" aria-pressed="false">Таблицы</button>
+            <button type="button" class="calc-chip" data-calc-cat="1c" aria-pressed="false">1С</button>
+            <button type="button" class="calc-chip" data-calc-cat="decks" aria-pressed="false">Презентация</button>
+          </div>
+
+          <div id="calc-options" class="calc-options" role="group" aria-label="Выберите формат работы"></div>
+
+          <div class="calc-result" aria-live="polite" aria-atomic="true">
+            <div class="calc-result-row">
+              <span class="calc-result-label">Ориентир по цене</span>
+              <strong id="calc-price" class="calc-result-price">8 000-12 000 ₽</strong>
+            </div>
+            <div class="calc-result-row">
+              <span class="calc-result-label">Срок выполнения</span>
+              <span id="calc-term" class="calc-result-term">1-2 дня</span>
+            </div>
+            <p id="calc-desc" class="calc-result-desc">Одна страница: услуги, цены, контакты, карта</p>
+          </div>
+
+          <button id="calc-apply-btn" type="button" class="btn btn-dark calc-submit">
+            Подставить в заявку
+          </button>
+        </aside>
+      </div>
+
+      <div class="fact-strip" aria-label="Короткие факты">
+        <div class="container fact-grid">
+          <div class="fact-item">
+            <strong class="fact-num">1-3 дня</strong>
+            <span class="fact-label">обычный срок работы</span>
+          </div>
+          <div class="fact-item">
+            <strong class="fact-num">от 1 000 ₽</strong>
+            <span class="fact-label">простая задача по таблицам</span>
+          </div>
+          <div class="fact-item">
+            <strong class="fact-num">2 правки</strong>
+            <span class="fact-label">входят в стоимость работы</span>
+          </div>
+          <div class="fact-item">
+            <strong class="fact-num">50 / 50</strong>
+            <span class="fact-label">предоплата и остаток после проверки</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section services-section reveal" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <p class="section-index">01 · Услуги и цены</p>
+            <h2 id="services-heading" class="section-title">Что делаю и сколько это стоит</h2>
+            <p class="section-intro">Цены за работу. Домен и хостинг оформляются на вас, без привязки к конструктору.</p>
+          </div>
+
+          <div class="service-tabs" role="tablist" aria-label="Фильтр услуг">
+            <button type="button" class="service-tab" role="tab" id="stab-all" aria-selected="true" aria-controls="services-panel" data-scat="all" tabindex="0">Все (10)</button>
+            <button type="button" class="service-tab" role="tab" id="stab-sites" aria-selected="false" aria-controls="services-panel" data-scat="sites" tabindex="-1">Сайты</button>
+            <button type="button" class="service-tab" role="tab" id="stab-tables" aria-selected="false" aria-controls="services-panel" data-scat="tables" tabindex="-1">Таблицы</button>
+            <button type="button" class="service-tab" role="tab" id="stab-1c" aria-selected="false" aria-controls="services-panel" data-scat="1c" tabindex="-1">1С</button>
+            <button type="button" class="service-tab" role="tab" id="stab-decks" aria-selected="false" aria-controls="services-panel" data-scat="decks" tabindex="-1">Презентации</button>
+          </div>
+        </div>
+
+        <div id="services-panel" role="tabpanel" aria-labelledby="stab-all">
+          <table class="price-table">
+            <caption class="sr-only">Полный список услуг с ценами и сроками</caption>
+            <thead>
+              <tr>
+                <th scope="col">Услуга</th>
+                <th scope="col">Что входит</th>
+                <th scope="col" class="col-num">Срок</th>
+                <th scope="col" class="col-num">Цена</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-scat="sites">
+                <th scope="row">Сайт-визитка</th>
+                <td data-label="Что входит">Одна страница: услуги, цены, контакты, карта</td>
+                <td class="col-num" data-label="Срок">1-2 дня</td>
+                <td class="col-num col-price" data-label="Цена">8 000-12 000 ₽</td>
+              </tr>
+              <tr data-scat="sites">
+                <th scope="row">Лендинг под услугу</th>
+                <td data-label="Что входит">Фотогалерея, отзывы, форма заявки, WhatsApp</td>
+                <td class="col-num" data-label="Срок">2-3 дня</td>
+                <td class="col-num col-price" data-label="Цена">12 000-18 000 ₽</td>
+              </tr>
+              <tr data-scat="sites">
+                <th scope="row">Многостраничный сайт</th>
+                <td data-label="Что входит">3-5 страниц: услуги, цены, о нас, контакты</td>
+                <td class="col-num" data-label="Срок">4-7 дней</td>
+                <td class="col-num col-price" data-label="Цена">20 000-30 000 ₽</td>
+              </tr>
+              <tr data-scat="tables">
+                <th scope="row">Таблицы: простая задача</th>
+                <td data-label="Что входит">Формула, свод одной таблицы, чистка данных</td>
+                <td class="col-num" data-label="Срок">1 день</td>
+                <td class="col-num col-price" data-label="Цена">1 000 ₽</td>
+              </tr>
+              <tr data-scat="tables">
+                <th scope="row">Таблицы: автоматизация</th>
+                <td data-label="Что входит">Отчёт, сведение 5-20 файлов, расчёт зарплаты или остатков</td>
+                <td class="col-num" data-label="Срок">1-2 дня</td>
+                <td class="col-num col-price" data-label="Цена">2 500-4 500 ₽</td>
+              </tr>
+              <tr data-scat="tables">
+                <th scope="row">Таблицы: с кнопками</th>
+                <td data-label="Что входит">Меню, кнопки, автообновление, работа с телефона</td>
+                <td class="col-num" data-label="Срок">2-3 дня</td>
+                <td class="col-num col-price" data-label="Цена">4 500-7 000 ₽</td>
+              </tr>
+              <tr data-scat="1c">
+                <th scope="row">1С: выгрузка</th>
+                <td data-label="Что входит">Обработка: документы и регистры в Excel по кнопке</td>
+                <td class="col-num" data-label="Срок">2 дня</td>
+                <td class="col-num col-price" data-label="Цена">2 500-5 000 ₽</td>
+              </tr>
+              <tr data-scat="1c">
+                <th scope="row">1С: отчёт с группировками</th>
+                <td data-label="Что входит">По месяцам, контрагентам, товарам, с итогами</td>
+                <td class="col-num" data-label="Срок">2 дня</td>
+                <td class="col-num col-price" data-label="Цена">4 000-8 000 ₽</td>
+              </tr>
+              <tr data-scat="1c">
+                <th scope="row">1С: печатная форма</th>
+                <td data-label="Что входит">Счёт, накладная, акт из документа</td>
+                <td class="col-num" data-label="Срок">2-3 дня</td>
+                <td class="col-num col-price" data-label="Цена">от 3 000 ₽</td>
+              </tr>
+              <tr data-scat="decks">
+                <th scope="row">Презентация по вашим цифрам</th>
+                <td data-label="Что входит">Считаю данные, строю диаграммы, оформляю слайды</td>
+                <td class="col-num" data-label="Срок">1-2 дня</td>
+                <td class="col-num col-price" data-label="Цена">4 000-8 000 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="services-note">Не беру: студенческие работы, обновление и настройку 1С, интернет-магазины с оплатой и складом.</p>
+      </div>
+    </section>
+
+    <section id="works" class="section works-section reveal" aria-labelledby="works-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">02 · Примеры работ</p>
+          <h2 id="works-heading" class="section-title">Как это выглядит вживую</h2>
+          <p class="section-intro">Демонстрационные макеты и примеры из тестовой базы. Нажмите на карточку, чтобы рассмотреть детали. Ваш проект будет с вашими данными и фотографиями.</p>
+        </div>
+
+        <div class="works-bento">
+          <article class="work-card work-feature">
+            <button
+              type="button"
+              class="work-media-btn"
+              data-img="assets/works/work-korka.jpg"
+              data-title="Концепт пекарни «Корка»"
+              data-meta="Сайт-лендинг · 881 КБ · без внешних запросов"
+              data-desc="Full-bleed первый экран, локальные кириллические шрифты Lora и Golos Text, вкладки меню, контрастная тёмная полоса, bento-галерея и форма бронирования с сохранением в браузере."
+              aria-label="Открыть превью: Концепт пекарни Корка"
+            >
+              <img src="assets/works/work-korka.jpg" alt="Главный экран концепт-сайта кофейни-пекарни Корка" width="1120" height="700" loading="lazy">
+            </button>
+            <div class="work-body">
+              <span class="work-tag">Сайты</span>
+              <h3 class="work-title">Концепт пекарни «Корка»</h3>
+              <p class="work-desc">Full-bleed герой, локальные шрифты, вкладки меню, тёмный контрастный блок, лайтбокс и бронь. Весь сайт 881 КБ, открывается даже без интернета.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button
+              type="button"
+              class="work-media-btn"
+              data-img="assets/works/work-banya.jpg"
+              data-title="Сайт бани"
+              data-meta="Лендинг · тёмный архетип"
+              data-desc="Тёмная палитра, прейскурант, мозаика фото, свободное время слотами, бронь и блок отзывов."
+              aria-label="Открыть превью: Сайт бани"
+            >
+              <img src="assets/works/work-banya.jpg" alt="Демонстрационный сайт бани: главный экран" width="1200" height="800" loading="lazy">
+            </button>
+            <div class="work-body">
+              <span class="work-tag">Сайты</span>
+              <h3 class="work-title">Сайт бани</h3>
+              <p class="work-desc">Тёмный стиль, прейскурант, мозаика фото, слоты времени и бронь.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button
+              type="button"
+              class="work-media-btn"
+              data-img="assets/works/work-potolki.jpg"
+              data-title="Сайт натяжных потолков"
+              data-meta="Лендинг · светлый технический стиль"
+              data-desc="Светлая техническая подача: смета-карточка в первом экране, таблица цен и запись на замер."
+              aria-label="Открыть превью: Сайт потолков"
+            >
+              <img src="assets/works/work-potolki.jpg" alt="Демонстрационный сайт натяжных потолков" width="1200" height="630" loading="lazy">
+            </button>
+            <div class="work-body">
+              <span class="work-tag">Сайты</span>
+              <h3 class="work-title">Сайт потолков</h3>
+              <p class="work-desc">Светлая подача: смета в первом экране, таблица цен и запись на замер.</p>
+            </div>
+          </article>
+
+          <article class="work-card work-portrait">
+            <button
+              type="button"
+              class="work-media-btn work-media-doc"
+              data-img="assets/works/work-1c-schet.jpg"
+              data-title="Счёт из 1С"
+              data-meta="1С · печатная форма"
+              data-desc="Печатная форма по кнопке. Данные из тестовой базы: три строки, итог 3 828 ₽. Базу клиента не ломает."
+              aria-label="Открыть превью: Счёт из 1С"
+            >
+              <img src="assets/works/work-1c-schet.jpg" alt="Печатная форма счёта из 1С" width="1080" height="1350" loading="lazy">
+            </button>
+            <div class="work-body">
+              <span class="work-tag">1С</span>
+              <h3 class="work-title">Счёт из 1С</h3>
+              <p class="work-desc">Печатная форма по кнопке. Данные из тестовой базы: три строки, итог 3 828 ₽.</p>
+            </div>
+          </article>
+
+          <article class="work-card work-portrait">
+            <button
+              type="button"
+              class="work-media-btn work-media-doc"
+              data-img="assets/works/work-svod.jpg"
+              data-title="Свод отчётов по месяцам"
+              data-meta="Таблицы · автоматизация"
+              data-desc="Один лист вместо десяти разрозненных файлов: таблица по месяцам, график и итог 97 251 ₽."
+              aria-label="Открыть превью: Свод отчётов"
+            >
+              <img src="assets/works/work-svod.jpg" alt="Свод отчётов по месяцам" width="1080" height="1350" loading="lazy">
+            </button>
+            <div class="work-body">
+              <span class="work-tag">Таблицы</span>
+              <h3 class="work-title">Свод отчётов</h3>
+              <p class="work-desc">Один лист вместо десяти файлов: таблица по месяцам, график, итог 97 251 ₽.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section process-section reveal" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index section-index-light">03 · Порядок работы</p>
+          <h2 id="process-heading" class="section-title">Пять шагов, без лишней переписки</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Пишете задачу</h3>
+            <p class="step-desc">В сообщениях. Можно своими словами, можно файлом или примером, разберусь.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Скажу цену и срок</h3>
+            <p class="step-desc">Точную, а не «от». Разбор задачи бесплатный и ни к чему не обязывает.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Предоплата 50%</h3>
+            <p class="step-desc">Фиксируем в переписке, что входит, что нет и сколько правок включено.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Показываю черновик</h3>
+            <p class="step-desc">Ссылкой в первый же день. Две правки бесплатно, дальше по договорённости.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">05</span>
+            <h3 class="step-title">Сдача и перенос</h3>
+            <p class="step-desc">Остаток после проверки. Короткая инструкция, как менять цены и фото.</p>
+          </li>
+        </ol>
+
+        <div class="principles-wrap">
+          <h3 class="principles-heading">Почему со мной спокойно</h3>
+          <ul class="principles-grid">
+            <li>Делаю сам: не передаю работу подрядчику и не пропадаю после оплаты.</li>
+            <li>Сначала показываю живой черновик, потом беру остаток суммы.</li>
+            <li>Сайт на обычных файлах, без ежемесячной платы за конструктор.</li>
+            <li>Домен и хостинг оформляются на вас: площадка и адрес ваши.</li>
+            <li>Рабочую базу 1С клиента не трогаю: только обработка, отчёт или расширение.</li>
+            <li>Файлы не передаю никому и удаляю после сдачи. В формах минимум полей.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq-section reveal" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-head">
+          <p class="section-index">04 · Частые вопросы</p>
+          <h2 id="faq-heading" class="section-title">Что обычно спрашивают</h2>
+          <p class="section-intro">Если вопроса нет в списке, напишите задачу в форме ниже.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Сколько ждать сайт?</summary>
+            <p>Визитка занимает один-два дня, лендинг два-три. Срок называю один и держу его. Если что-то зависит не от меня, предупреждаю заранее.</p>
+          </details>
+          <details>
+            <summary>А если мне не понравится?</summary>
+            <p>Показываю черновик до финальной оплаты. Две правки входят в цену. Если на этапе черновика решите остановиться, верну предоплату за вычетом сделанного.</p>
+          </details>
+          <details>
+            <summary>Почему сайт не на конструкторе?</summary>
+            <p>Конструктор это ежемесячная плата и привязка к платформе. Здесь сайт из обычных файлов: открывается быстро, переносится в один архив, хостинг бесплатный или стоит копейки.</p>
+          </details>
+          <details>
+            <summary>Работаете с 1С?</summary>
+            <p>Да, но только выгрузки, отчёты и печатные формы. Обновлением и настройкой самой 1С не занимаюсь: это другая специальность, и я не берусь за то, где могу навредить.</p>
+          </details>
+          <details>
+            <summary>Как считаете мои данные?</summary>
+            <p>Мне нужен файл или выгрузка. Данные не передаю никому и после сдачи удаляю. Работаю с копией, оригинал не трогаю.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" class="section request-section reveal" aria-labelledby="request-heading">
+      <div class="container request-grid">
+        <div class="request-info">
+          <p class="section-index">05 · Контакты и заявка</p>
+          <h2 id="request-heading" class="section-title">Напишите задачу, скажу точную цену</h2>
+          <p class="section-intro">
+            Обычно отвечаю в течение часа. Разбор бесплатный: скажу, что можно сделать, что нельзя и сколько это стоит.
+          </p>
+
+          <div class="direct-contacts">
+            <a class="btn btn-primary btn-lg" href="#request" id="btn-avito">Написать в Авито</a>
+            <a class="btn btn-secondary btn-lg" href="#request" id="btn-telegram">Telegram</a>
+          </div>
+          <p class="contacts-stub-note">Ссылки на профиль Авито, Telegram и телефон вставляются перед публикацией.</p>
+        </div>
+
+        <form id="brief-form" class="brief-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="brief-name">Как к вам обращаться</label>
+              <input id="brief-name" type="text" name="name" autocomplete="name" placeholder="Например, Сергей" required>
+              <p class="field-error" id="err-name" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="brief-contact">Телефон или Telegram</label>
+              <input id="brief-contact" type="text" name="contact" placeholder="@username или +7..." required>
+              <p class="field-error" id="err-contact" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="brief-service">Услуга</label>
+            <select id="brief-service" name="service">
+              <option value="Сайт-визитка (8 000-12 000 ₽, 1-2 дня)">Сайт-визитка (8 000-12 000 ₽, 1-2 дня)</option>
+              <option value="Лендинг под услугу (12 000-18 000 ₽, 2-3 дня)">Лендинг под услугу (12 000-18 000 ₽, 2-3 дня)</option>
+              <option value="Многостраничный сайт (20 000-30 000 ₽, 4-7 дней)">Многостраничный сайт (20 000-30 000 ₽, 4-7 дней)</option>
+              <option value="Таблицы: простая задача (1 000 ₽, 1 день)">Таблицы: простая задача (1 000 ₽, 1 день)</option>
+              <option value="Таблицы: автоматизация (2 500-4 500 ₽, 1-2 дня)">Таблицы: автоматизация (2 500-4 500 ₽, 1-2 дня)</option>
+              <option value="Таблицы: с кнопками (4 500-7 000 ₽, 2-3 дня)">Таблицы: с кнопками (4 500-7 000 ₽, 2-3 дня)</option>
+              <option value="1С: выгрузка (2 500-5 000 ₽, 2 дня)">1С: выгрузка (2 500-5 000 ₽, 2 дня)</option>
+              <option value="1С: отчёт с группировками (4 000-8 000 ₽, 2 дня)">1С: отчёт с группировками (4 000-8 000 ₽, 2 дня)</option>
+              <option value="1С: печатная форма (от 3 000 ₽, 2-3 дня)">1С: печатная форма (от 3 000 ₽, 2-3 дня)</option>
+              <option value="Презентация по вашим цифрам (4 000-8 000 ₽, 1-2 дня)">Презентация по вашим цифрам (4 000-8 000 ₽, 1-2 дня)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="brief-note">Коротко о задаче</label>
+            <textarea id="brief-note" name="note" rows="3" placeholder="Например: нужен сайт для мастерской, есть 5 фото и прайс."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-lg">Сформировать заявку</button>
+          <p class="form-disclaimer">Форма работает локально без сервера: заявка сохраняется в браузере и готова к копированию в мессенджер.</p>
+
+          <div id="brief-status" class="form-status" role="status" aria-live="polite" hidden>
+            <p id="brief-status-text" class="form-status-text"></p>
+            <button id="brief-copy-btn" type="button" class="btn btn-secondary btn-sm">Скопировать текст заявки</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">digital<span class="brand-colon">:</span>uslugi</span>
+        <span class="footer-copy">Сайты, таблицы, 1С · <span id="footer-year">2026</span></span>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#services">Услуги</a>
+        <a href="#works">Примеры</a>
+        <a href="#process">Порядок</a>
+        <a href="#request">Заявка</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="preview-backdrop" class="preview-backdrop" hidden>
+    <div class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+      <button id="preview-close" type="button" class="preview-close" aria-label="Закрыть просмотр">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      <div class="preview-img-wrap">
+        <img id="preview-img" src="" alt="">
+      </div>
+      <div class="preview-info">
+        <span id="preview-meta" class="preview-meta"></span>
+        <h3 id="preview-title" class="preview-title"></h3>
+        <p id="preview-desc" class="preview-desc"></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
