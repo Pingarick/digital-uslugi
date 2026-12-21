@@ -1,115 +1,43 @@
 (() => {
   'use strict';
 
+  const DATA = window.SITE_DATA;
+  if (!DATA) return;
+
   const STORAGE_KEY = 'du.requests.v1';
 
-  const CALC_DATA = {
-    sites: [
-      {
-        label: 'Сайт-визитка',
-        price: '8 000-12 000 ₽',
-        term: '1-2 дня',
-        desc: 'Одна страница: услуги, цены, контакты, карта',
-        optionValue: 'Сайт-визитка (8 000-12 000 ₽, 1-2 дня)',
-      },
-      {
-        label: 'Лендинг под услугу',
-        price: '12 000-18 000 ₽',
-        term: '2-3 дня',
-        desc: 'Фотогалерея, отзывы, форма заявки, WhatsApp',
-        optionValue: 'Лендинг под услугу (12 000-18 000 ₽, 2-3 дня)',
-      },
-      {
-        label: 'Многостраничный сайт',
-        price: '20 000-30 000 ₽',
-        term: '4-7 дней',
-        desc: '3-5 страниц: услуги, цены, о нас, контакты',
-        optionValue: 'Многостраничный сайт (20 000-30 000 ₽, 4-7 дней)',
-      },
-    ],
-    tables: [
-      {
-        label: 'Простая задача',
-        price: '1 000 ₽',
-        term: '1 день',
-        desc: 'Формула, свод одной таблицы, чистка данных',
-        optionValue: 'Таблицы: простая задача (1 000 ₽, 1 день)',
-      },
-      {
-        label: 'Автоматизация',
-        price: '2 500-4 500 ₽',
-        term: '1-2 дня',
-        desc: 'Отчёт, сведение 5-20 файлов, расчёт зарплаты или остатков',
-        optionValue: 'Таблицы: автоматизация (2 500-4 500 ₽, 1-2 дня)',
-      },
-      {
-        label: 'С кнопками и меню',
-        price: '4 500-7 000 ₽',
-        term: '2-3 дня',
-        desc: 'Меню, кнопки, автообновление, работа с телефона',
-        optionValue: 'Таблицы: с кнопками (4 500-7 000 ₽, 2-3 дня)',
-      },
-    ],
-    '1c': [
-      {
-        label: 'Выгрузка в Excel',
-        price: '2 500-5 000 ₽',
-        term: '2 дня',
-        desc: 'Обработка: документы и регистры в Excel по кнопке',
-        optionValue: '1С: выгрузка (2 500-5 000 ₽, 2 дня)',
-      },
-      {
-        label: 'Отчёт с группировками',
-        price: '4 000-8 000 ₽',
-        term: '2 дня',
-        desc: 'По месяцам, контрагентам, товарам, с итогами',
-        optionValue: '1С: отчёт с группировками (4 000-8 000 ₽, 2 дня)',
-      },
-      {
-        label: 'Печатная форма',
-        price: 'от 3 000 ₽',
-        term: '2-3 дня',
-        desc: 'Счёт, накладная, акт из документа',
-        optionValue: '1С: печатная форма (от 3 000 ₽, 2-3 дня)',
-      },
-    ],
-    decks: [
-      {
-        label: 'Презентация по цифрам',
-        price: '4 000-8 000 ₽',
-        term: '1-2 дня',
-        desc: 'Считаю данные, строю диаграммы, оформляю слайды',
-        optionValue: 'Презентация по вашим цифрам (4 000-8 000 ₽, 1-2 дня)',
-      },
-    ],
-  };
-
-  let activeCalcCat = 'sites';
-  let activeCalcIdx = 0;
+  let activeCalcCat = DATA.categories[0] ? DATA.categories[0].id : 'sites';
+  let activeCalcServiceId = null;
+  let activeServiceFilter = 'all';
+  let activeWorkFilter = 'all';
+  let currentPreviewList = [];
+  let currentPreviewIdx = 0;
   let lastSavedBriefText = '';
   let lastFocusedEl = null;
 
+  const scrollProgress = document.getElementById('scroll-progress');
   const navToggle = document.getElementById('nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
 
-  const calcChips = Array.from(document.querySelectorAll('.calc-chip'));
+  const calcChips = document.getElementById('calc-chips');
   const calcOptions = document.getElementById('calc-options');
   const calcPrice = document.getElementById('calc-price');
   const calcTerm = document.getElementById('calc-term');
   const calcDesc = document.getElementById('calc-desc');
   const calcApplyBtn = document.getElementById('calc-apply-btn');
 
-  const serviceTabs = Array.from(document.querySelectorAll('.service-tab'));
+  const serviceTabs = document.getElementById('service-tabs');
   const servicesPanel = document.getElementById('services-panel');
-  const serviceRows = Array.from(document.querySelectorAll('.price-table tbody tr'));
+  const servicesTbody = document.getElementById('services-tbody');
 
-  const workButtons = Array.from(document.querySelectorAll('.work-media-btn'));
-  const previewBackdrop = document.getElementById('preview-backdrop');
-  const previewClose = document.getElementById('preview-close');
-  const previewImg = document.getElementById('preview-img');
-  const previewMeta = document.getElementById('preview-meta');
-  const previewTitle = document.getElementById('preview-title');
-  const previewDesc = document.getElementById('preview-desc');
+  const workTabs = document.getElementById('work-tabs');
+  const worksBento = document.getElementById('works-bento');
+
+  const stepsGrid = document.getElementById('steps-grid');
+  const principlesGrid = document.getElementById('principles-grid');
+  const faqList = document.getElementById('faq-list');
+  const directContacts = document.getElementById('direct-contacts');
+  const contactsStubNote = document.getElementById('contacts-stub-note');
 
   const briefForm = document.getElementById('brief-form');
   const briefName = document.getElementById('brief-name');
@@ -120,6 +48,30 @@
   const briefStatusText = document.getElementById('brief-status-text');
   const briefCopyBtn = document.getElementById('brief-copy-btn');
   const footerYear = document.getElementById('footer-year');
+
+  const previewBackdrop = document.getElementById('preview-backdrop');
+  const previewCounter = document.getElementById('preview-counter');
+  const previewPrev = document.getElementById('preview-prev');
+  const previewNext = document.getElementById('preview-next');
+  const previewClose = document.getElementById('preview-close');
+  const previewImg = document.getElementById('preview-img');
+  const previewMeta = document.getElementById('preview-meta');
+  const previewTitle = document.getElementById('preview-title');
+  const previewDesc = document.getElementById('preview-desc');
+
+  function formatServiceOptionValue(s) {
+    return `${s.name} (${s.price}, ${s.term})`;
+  }
+
+  /* Scroll progress bar */
+  function updateScrollProgress() {
+    if (!scrollProgress) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    scrollProgress.style.width = `${pct.toFixed(1)}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress, { passive: true });
 
   /* Mobile menu */
   function closeMobileMenu({ restoreFocus = false } = {}) {
@@ -146,24 +98,62 @@
     });
   }
 
-  /* Hero interactive calculator */
-  function renderCalcOptions() {
-    const items = CALC_DATA[activeCalcCat] || CALC_DATA.sites;
-    if (activeCalcIdx >= items.length) activeCalcIdx = 0;
+  /* Helper for accessible tablists with arrow keys */
+  function bindTablistKeys(container) {
+    const buttons = Array.from(container.querySelectorAll('[role="tab"]'));
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('keydown', (event) => {
+        let target = null;
+        if (event.key === 'ArrowRight') target = (idx + 1) % buttons.length;
+        if (event.key === 'ArrowLeft') target = (idx - 1 + buttons.length) % buttons.length;
+        if (event.key === 'Home') target = 0;
+        if (event.key === 'End') target = buttons.length - 1;
+        if (target !== null) {
+          event.preventDefault();
+          buttons[target].click();
+          buttons[target].focus();
+        }
+      });
+    });
+  }
 
-    calcChips.forEach((chip) => {
-      chip.setAttribute('aria-pressed', chip.dataset.calcCat === activeCalcCat ? 'true' : 'false');
+  /* Hero interactive calculator driven by SITE_DATA */
+  function renderCalc() {
+    if (!calcChips || !calcOptions) return;
+
+    calcChips.innerHTML = '';
+    DATA.categories.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'calc-chip';
+      btn.dataset.calcCat = cat.id;
+      btn.textContent = cat.shortLabel;
+      btn.setAttribute('aria-pressed', cat.id === activeCalcCat ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        activeCalcCat = cat.id;
+        activeCalcServiceId = null;
+        renderCalc();
+      });
+      calcChips.appendChild(btn);
     });
 
+    const items = DATA.services.filter((s) => s.category === activeCalcCat);
+    if (!items.length) return;
+    let current = items.find((s) => s.id === activeCalcServiceId);
+    if (!current) {
+      current = items[0];
+      activeCalcServiceId = current.id;
+    }
+
     calcOptions.innerHTML = '';
-    items.forEach((item, idx) => {
+    items.forEach((item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'calc-option-btn';
-      btn.setAttribute('aria-pressed', idx === activeCalcIdx ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', item.id === current.id ? 'true' : 'false');
 
       const labelSpan = document.createElement('span');
-      labelSpan.textContent = item.label;
+      labelSpan.textContent = item.shortLabel || item.name;
 
       const priceSpan = document.createElement('span');
       priceSpan.className = 'calc-option-price';
@@ -171,82 +161,319 @@
 
       btn.append(labelSpan, priceSpan);
       btn.addEventListener('click', () => {
-        activeCalcIdx = idx;
-        renderCalcOptions();
+        activeCalcServiceId = item.id;
+        renderCalc();
       });
       calcOptions.appendChild(btn);
     });
 
-    const current = items[activeCalcIdx];
     calcPrice.textContent = current.price;
     calcTerm.textContent = current.term;
     calcDesc.textContent = current.desc;
   }
 
-  calcChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      activeCalcCat = chip.dataset.calcCat || 'sites';
-      activeCalcIdx = 0;
-      renderCalcOptions();
-    });
-  });
-
   if (calcApplyBtn && briefService) {
     calcApplyBtn.addEventListener('click', () => {
-      const current = (CALC_DATA[activeCalcCat] || CALC_DATA.sites)[activeCalcIdx];
-      briefService.value = current.optionValue;
+      const current = DATA.services.find((s) => s.id === activeCalcServiceId) || DATA.services[0];
+      if (!current) return;
+      briefService.value = formatServiceOptionValue(current);
       const reqSection = document.getElementById('request');
-      if (reqSection) {
-        reqSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (reqSection) reqSection.scrollIntoView({ behavior: 'smooth' });
       window.setTimeout(() => {
         if (briefName) briefName.focus();
       }, 350);
     });
   }
 
-  /* Service category tabs */
-  function activateServiceTab(tab, { focus = false } = {}) {
-    const cat = tab.dataset.scat || 'all';
-    serviceTabs.forEach((btn) => {
-      const selected = btn === tab;
-      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
-      btn.setAttribute('tabindex', selected ? '0' : '-1');
+  /* Services table + tabs */
+  function renderServiceTabs() {
+    if (!serviceTabs) return;
+    const tabs = [
+      { id: 'all', label: `Все (${DATA.services.length})` },
+      ...DATA.categories.map((c) => ({ id: c.id, label: c.label })),
+    ];
+
+    serviceTabs.innerHTML = '';
+    tabs.forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'service-tab';
+      btn.id = `stab-${t.id}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-controls', 'services-panel');
+      btn.setAttribute('aria-selected', t.id === activeServiceFilter ? 'true' : 'false');
+      btn.setAttribute('tabindex', t.id === activeServiceFilter ? '0' : '-1');
+      btn.textContent = t.label;
+      btn.addEventListener('click', () => {
+        activeServiceFilter = t.id;
+        renderServiceTabs();
+        renderServiceRows();
+        if (servicesPanel) servicesPanel.setAttribute('aria-labelledby', `stab-${t.id}`);
+      });
+      serviceTabs.appendChild(btn);
     });
-    if (servicesPanel) {
-      servicesPanel.setAttribute('aria-labelledby', tab.id);
-    }
-    serviceRows.forEach((row) => {
-      row.hidden = cat !== 'all' && row.dataset.scat !== cat;
-    });
-    if (focus) tab.focus();
+    bindTablistKeys(serviceTabs);
   }
 
-  serviceTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => activateServiceTab(tab));
-    tab.addEventListener('keydown', (event) => {
-      let targetIdx = null;
-      if (event.key === 'ArrowRight') targetIdx = (idx + 1) % serviceTabs.length;
-      if (event.key === 'ArrowLeft') targetIdx = (idx - 1 + serviceTabs.length) % serviceTabs.length;
-      if (event.key === 'Home') targetIdx = 0;
-      if (event.key === 'End') targetIdx = serviceTabs.length - 1;
-      if (targetIdx !== null) {
-        event.preventDefault();
-        activateServiceTab(serviceTabs[targetIdx], { focus: true });
-      }
-    });
-  });
+  function renderServiceRows() {
+    if (!servicesTbody) return;
+    servicesTbody.innerHTML = '';
+    const visible =
+      activeServiceFilter === 'all'
+        ? DATA.services
+        : DATA.services.filter((s) => s.category === activeServiceFilter);
 
-  /* Works preview lightbox */
-  function openPreview(btn) {
+    visible.forEach((s) => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.setAttribute('scope', 'row');
+      th.textContent = s.name;
+
+      const tdDesc = document.createElement('td');
+      tdDesc.dataset.label = 'Что входит';
+      tdDesc.textContent = s.desc;
+
+      const tdTerm = document.createElement('td');
+      tdTerm.className = 'col-num';
+      tdTerm.dataset.label = 'Срок';
+      tdTerm.textContent = s.term;
+
+      const tdPrice = document.createElement('td');
+      tdPrice.className = 'col-num col-price';
+      tdPrice.dataset.label = 'Цена';
+      tdPrice.textContent = s.price;
+
+      tr.append(th, tdDesc, tdTerm, tdPrice);
+      servicesTbody.appendChild(tr);
+    });
+  }
+
+  /* Works showcase + category filter + framed presentation plates */
+  function renderWorkTabs() {
+    if (!workTabs) return;
+    const usedCats = new Set(DATA.works.map((w) => w.category));
+    const tabs = [
+      { id: 'all', label: `Все (${DATA.works.length})` },
+      ...DATA.categories.filter((c) => usedCats.has(c.id)).map((c) => ({ id: c.id, label: c.label })),
+    ];
+
+    workTabs.innerHTML = '';
+    tabs.forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'work-tab';
+      btn.id = `wtab-${t.id}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-controls', 'works-bento');
+      btn.setAttribute('aria-selected', t.id === activeWorkFilter ? 'true' : 'false');
+      btn.setAttribute('tabindex', t.id === activeWorkFilter ? '0' : '-1');
+      btn.textContent = t.label;
+      btn.addEventListener('click', () => {
+        activeWorkFilter = t.id;
+        renderWorkTabs();
+        renderWorks();
+        if (worksBento) worksBento.setAttribute('aria-labelledby', `wtab-${t.id}`);
+      });
+      workTabs.appendChild(btn);
+    });
+    bindTablistKeys(workTabs);
+  }
+
+  function renderWorks() {
+    if (!worksBento) return;
+    worksBento.innerHTML = '';
+    const list =
+      activeWorkFilter === 'all'
+        ? DATA.works
+        : DATA.works.filter((w) => w.category === activeWorkFilter);
+
+    list.forEach((work, idx) => {
+      const article = document.createElement('article');
+      article.className =
+        activeWorkFilter === 'all' && work.featured ? 'work-card is-featured' : 'work-card';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'work-frame-btn';
+      btn.setAttribute('aria-label', `Открыть превью: ${work.title}`);
+      btn.addEventListener('click', () => openPreview(list, idx, btn));
+
+      const chrome = document.createElement('div');
+      chrome.className = work.kind === 'doc' ? 'work-chrome is-doc' : 'work-chrome';
+      if (work.kind !== 'doc') {
+        const dots = document.createElement('span');
+        dots.className = 'work-chrome-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        dots.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
+        chrome.appendChild(dots);
+      }
+      const frameLabel = document.createElement('span');
+      frameLabel.className = 'work-chrome-label';
+      frameLabel.textContent = work.frameLabel || work.tag;
+      chrome.appendChild(frameLabel);
+
+      const imgBox = document.createElement('div');
+      const boxClasses = ['work-img-box'];
+      if (activeWorkFilter === 'all' && work.featured) boxClasses.push('is-featured');
+      if (work.kind === 'doc') boxClasses.push('is-doc');
+      if (work.contain) boxClasses.push('is-contain');
+      imgBox.className = boxClasses.join(' ');
+
+      const img = document.createElement('img');
+      img.src = work.img;
+      img.alt = work.alt;
+      img.width = work.width || 1200;
+      img.height = work.height || 800;
+      img.loading = 'lazy';
+      imgBox.appendChild(img);
+
+      const body = document.createElement('div');
+      body.className = 'work-body';
+
+      const metaRow = document.createElement('div');
+      metaRow.className = 'work-meta-row';
+
+      const tag = document.createElement('span');
+      tag.className = 'work-tag';
+      tag.textContent = work.tag;
+
+      const hint = document.createElement('span');
+      hint.className = 'work-open-hint';
+      hint.textContent = 'Смотреть';
+
+      metaRow.append(tag, hint);
+
+      const title = document.createElement('h3');
+      title.className = 'work-title';
+      title.textContent = work.title;
+
+      const desc = document.createElement('p');
+      desc.className = 'work-desc';
+      desc.textContent = work.summary;
+
+      body.append(metaRow, title, desc);
+      btn.append(chrome, imgBox, body);
+      article.appendChild(btn);
+      worksBento.appendChild(article);
+    });
+  }
+
+  /* Process, principles, FAQ, contacts, booking select */
+  function renderStaticSections() {
+    if (stepsGrid) {
+      stepsGrid.innerHTML = '';
+      DATA.steps.forEach((step) => {
+        const li = document.createElement('li');
+        li.className = 'step-item';
+        const num = document.createElement('span');
+        num.className = 'step-num';
+        num.textContent = step.num;
+        const title = document.createElement('h3');
+        title.className = 'step-title';
+        title.textContent = step.title;
+        const desc = document.createElement('p');
+        desc.className = 'step-desc';
+        desc.textContent = step.desc;
+        li.append(num, title, desc);
+        stepsGrid.appendChild(li);
+      });
+    }
+
+    if (principlesGrid) {
+      principlesGrid.innerHTML = '';
+      DATA.principles.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        principlesGrid.appendChild(li);
+      });
+    }
+
+    if (faqList) {
+      faqList.innerHTML = '';
+      DATA.faq.forEach((item) => {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = item.q;
+        const p = document.createElement('p');
+        p.textContent = item.a;
+        details.append(summary, p);
+        faqList.appendChild(details);
+      });
+    }
+
+    if (directContacts) {
+      directContacts.innerHTML = '';
+      const c = DATA.contacts;
+
+      const avito = document.createElement('a');
+      avito.className = 'btn btn-primary btn-lg';
+      avito.href = c.avitoUrl || '#request';
+      if (c.avitoUrl) {
+        avito.target = '_blank';
+        avito.rel = 'noopener noreferrer';
+      }
+      avito.textContent = c.avitoLabel;
+      directContacts.appendChild(avito);
+
+      const tg = document.createElement('a');
+      tg.className = 'btn btn-secondary btn-lg';
+      tg.href = c.telegramUrl || '#request';
+      if (c.telegramUrl) {
+        tg.target = '_blank';
+        tg.rel = 'noopener noreferrer';
+      }
+      tg.textContent = c.telegramLabel;
+      directContacts.appendChild(tg);
+
+      if (c.phoneDisplay && c.phoneHref) {
+        const phone = document.createElement('a');
+        phone.className = 'btn btn-secondary btn-lg';
+        phone.href = c.phoneHref;
+        phone.textContent = c.phoneDisplay;
+        directContacts.appendChild(phone);
+      }
+
+      if (contactsStubNote) {
+        contactsStubNote.textContent = c.avitoUrl || c.telegramUrl ? '' : c.stubNote;
+        contactsStubNote.hidden = !contactsStubNote.textContent;
+      }
+    }
+
+    if (briefService) {
+      briefService.innerHTML = '';
+      DATA.services.forEach((s) => {
+        const opt = document.createElement('option');
+        const val = formatServiceOptionValue(s);
+        opt.value = val;
+        opt.textContent = val;
+        briefService.appendChild(opt);
+      });
+    }
+  }
+
+  /* Gallery lightbox with prev/next + keyboard navigation */
+  function renderPreviewSlide() {
+    const work = currentPreviewList[currentPreviewIdx];
+    if (!work) return;
+    previewImg.src = work.img;
+    previewImg.alt = work.alt;
+    previewMeta.textContent = work.meta || work.tag;
+    previewTitle.textContent = work.title;
+    previewDesc.textContent = work.detail || work.summary;
+    if (previewCounter) {
+      previewCounter.textContent = `${currentPreviewIdx + 1} / ${currentPreviewList.length}`;
+    }
+    const multi = currentPreviewList.length > 1;
+    if (previewPrev) previewPrev.hidden = !multi;
+    if (previewNext) previewNext.hidden = !multi;
+  }
+
+  function openPreview(list, idx, triggerEl) {
     if (!previewBackdrop || !previewClose) return;
-    lastFocusedEl = btn;
-    previewImg.src = btn.dataset.img || '';
-    const innerImg = btn.querySelector('img');
-    previewImg.alt = innerImg ? innerImg.alt : '';
-    previewMeta.textContent = btn.dataset.meta || '';
-    previewTitle.textContent = btn.dataset.title || '';
-    previewDesc.textContent = btn.dataset.desc || '';
+    lastFocusedEl = triggerEl;
+    currentPreviewList = list;
+    currentPreviewIdx = idx;
+    renderPreviewSlide();
     previewBackdrop.hidden = false;
     previewClose.focus();
   }
@@ -261,10 +488,15 @@
     lastFocusedEl = null;
   }
 
-  workButtons.forEach((btn) => {
-    btn.addEventListener('click', () => openPreview(btn));
-  });
+  function shiftPreview(delta) {
+    if (!currentPreviewList.length) return;
+    currentPreviewIdx =
+      (currentPreviewIdx + delta + currentPreviewList.length) % currentPreviewList.length;
+    renderPreviewSlide();
+  }
 
+  if (previewPrev) previewPrev.addEventListener('click', () => shiftPreview(-1));
+  if (previewNext) previewNext.addEventListener('click', () => shiftPreview(1));
   if (previewClose && previewBackdrop) {
     previewClose.addEventListener('click', closePreview);
     previewBackdrop.addEventListener('click', (event) => {
@@ -331,14 +563,13 @@
         return;
       }
 
-      const record = {
+      const saved = saveRequest({
         name: nameVal,
         contact: contactVal,
         service: serviceVal,
         note: noteVal,
         createdAt: new Date().toISOString(),
-      };
-      const saved = saveRequest(record);
+      });
 
       lastSavedBriefText = [
         `Имя: ${nameVal}`,
@@ -375,15 +606,22 @@
     });
   }
 
-  /* Global Escape key */
+  /* Global keyboard shortcuts */
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
     if (previewBackdrop && !previewBackdrop.hidden) {
-      event.preventDefault();
-      closePreview();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closePreview();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        shiftPreview(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        shiftPreview(-1);
+      }
       return;
     }
-    if (mobileMenu && !mobileMenu.hidden) {
+    if (event.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
       event.preventDefault();
       closeMobileMenu({ restoreFocus: true });
     }
@@ -412,8 +650,14 @@
   }
 
   if (footerYear) {
-    footerYear.textContent = String(new Date().getFullYear());
+    footerYear.textContent = String(DATA.brand.year || new Date().getFullYear());
   }
 
-  renderCalcOptions();
+  renderStaticSections();
+  renderCalc();
+  renderServiceTabs();
+  renderServiceRows();
+  renderWorkTabs();
+  renderWorks();
+  updateScrollProgress();
 })();
