@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корка: кофейня-пекарня в Луганске</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F2E9'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23A64622'/%3E%3Cpath d='M22 39 C26 26, 38 20, 44 25 C38 30, 30 36, 22 39 Z' fill='%23F7F2E9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Корка, на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9.5 21.5 C12 13, 18.5 9.5, 22.5 11.5 C19.5 15.5, 14 19, 9.5 21.5 Z" fill="currentColor"/>
+            <path d="M12.5 17.5 L18 13.5" stroke="#F7F2E9" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Корка</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#about">О пекарне</a>
+        <a href="#atmosphere">Атмосфера</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79591234567" class="header-phone">+7 (959) 123-45-67</a>
+        <a href="#booking" class="btn btn-primary header-cta">Забронировать стол</a>
+        <button
+          id="nav-toggle"
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="nav-toggle-icon nav-toggle-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </span>
+          <span class="nav-toggle-icon nav-toggle-close" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+          <a href="#menu">Меню</a>
+          <a href="#about">О пекарне</a>
+          <a href="#atmosphere">Атмосфера</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <a href="tel:+79591234567" class="mobile-phone">+7 (959) 123-45-67</a>
+          <a href="#booking" class="btn btn-primary">Забронировать стол</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-split">
+        <div class="hero-copy-pane">
+          <div class="hero-copy">
+            <p class="hero-meta">Луганск, ул. Советская, 42 · Первая партия к 8:00</p>
+            <h1 id="hero-heading" class="hero-title">Хлеб с хрустом.<br>Кофе без суеты.</h1>
+            <p class="hero-lead">
+              Печём хлеб на своей закваске два раза в день и варим кофе на зерне обжарки под эспрессо и фильтр.
+            </p>
+            <div class="hero-actions">
+              <a href="#booking" class="btn btn-primary btn-lg">Забронировать стол</a>
+              <a href="#menu" class="text-link">Смотреть меню</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="assets/hero-bread.jpg"
+            alt="Свежий ремесленный хлеб на закваске с хрустящей коркой в утреннем свете"
+            width="1248"
+            height="832"
+          >
+          <figcaption class="hero-media-caption">Своя закваска · Первая партия к 8:00</figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-fact-strip" aria-label="Ключевые сведения">
+        <div class="container hero-fact-grid">
+          <div class="hero-fact-item">
+            <span class="hero-fact-label">Адрес</span>
+            <span class="hero-fact-value">Луганск, ул. Советская, 42</span>
+          </div>
+          <div class="hero-fact-item">
+            <span class="hero-fact-label">Часы работы</span>
+            <span class="hero-fact-value">Ежедневно 08:00-21:00</span>
+          </div>
+          <div class="hero-fact-item">
+            <span class="hero-fact-label">Выпечка</span>
+            <span class="hero-fact-value">Своя закваска · 2 партии в день</span>
+          </div>
+          <div class="hero-fact-item">
+            <span class="hero-fact-label">Телефон</span>
+            <a href="tel:+79591234567" class="hero-fact-value hero-fact-link">+7 (959) 123-45-67</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section menu-section reveal" aria-labelledby="menu-heading">
+      <div class="container menu-layout">
+        <div class="menu-rail">
+          <div class="section-head">
+            <span class="section-index">01 · Меню</span>
+            <h2 id="menu-heading" class="section-title">Меню</h2>
+            <p class="section-intro">Печём небольшими партиями утром и днём. Цены на сайте учебные.</p>
+          </div>
+
+          <div class="menu-tabs" role="tablist" aria-label="Категории меню">
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-all"
+              aria-selected="true"
+              aria-controls="menu-panel"
+              data-category="all"
+              tabindex="0"
+            >
+              Все
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-bakery"
+              aria-selected="false"
+              aria-controls="menu-panel"
+              data-category="bakery"
+              tabindex="-1"
+            >
+              Хлеб и выпечка
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-breakfast"
+              aria-selected="false"
+              aria-controls="menu-panel"
+              data-category="breakfast"
+              tabindex="-1"
+            >
+              Завтраки
+            </button>
+            <button
+              type="button"
+              class="menu-tab"
+              role="tab"
+              id="tab-coffee"
+              aria-selected="false"
+              aria-controls="menu-panel"
+              data-category="coffee"
+              tabindex="-1"
+            >
+              Кофе и напитки
+            </button>
+          </div>
+
+          <div class="menu-spotlight">
+            <span class="menu-spotlight-label">Часто берут</span>
+            <p class="menu-spotlight-title">Хлеб на закваске · 180 ₽</p>
+            <p class="menu-spotlight-text">Своя закваска, первая партия к 8:00, вторая выходит днём.</p>
+          </div>
+        </div>
+
+        <div id="menu-panel" class="menu-panel" role="tabpanel" aria-labelledby="tab-all">
+          <div class="menu-list" id="menu-list">
+            <article class="menu-row is-featured" data-category="bakery">
+              <div class="menu-row-main">
+                <div class="menu-row-title-line">
+                  <h3 class="menu-item-name">Хлеб на закваске</h3>
+                  <span class="menu-note-tag">Часто берут</span>
+                </div>
+                <p class="menu-item-desc">Своя закваска, хрустящая корка, печём два раза в день.</p>
+              </div>
+              <span class="menu-item-meta">Хлеб и выпечка</span>
+              <span class="menu-item-price">180 ₽</span>
+            </article>
+
+            <article class="menu-row" data-category="bakery">
+              <div class="menu-row-main">
+                <div class="menu-row-title-line">
+                  <h3 class="menu-item-name">Круассан</h3>
+                </div>
+                <p class="menu-item-desc">Тёплый, слоёный, из утренней и дневной выпечки.</p>
+              </div>
+              <span class="menu-item-meta">Хлеб и выпечка</span>
+              <span class="menu-item-price">120 ₽</span>
+            </article>
+
+            <article class="menu-row" data-category="breakfast">
+              <div class="menu-row-main">
+                <div class="menu-row-title-line">
+                  <h3 class="menu-item-name">Завтрак с яйцом</h3>
+                </div>
+                <p class="menu-item-desc">Спокойная подача к нашему хлебу с самого утра.</p>
+              </div>
+              <span class="menu-item-meta">Завтраки</span>
+              <span class="menu-item-price">290 ₽</span>
+            </article>
+
+            <article class="menu-row" data-category="breakfast">
+              <div class="menu-row-main">
+                <div class="menu-row-title-line">
+                  <h3 class="menu-item-name">Сет «хлеб + кофе»</h3>
+                </div>
+                <p class="menu-item-desc">Свежий хлеб на закваске и чашка кофе на выбор.</p>
+              </div>
+              <span class="menu-item-meta">Завтраки</span>
+              <span class="menu-item-price">280 ₽</span>
+            </article>
+
+            <article class="menu-row" data-category="coffee">
+              <div class="menu-row-main">
+                <div class="menu-row-title-line">
+                  <h3 class="menu-item-name">Фильтр-кофе</h3>
+                </div>
+                <p class="menu-item-desc">Чистая чашка на зерне обжарки под фильтр.</p>
+              </div>
+              <span class="menu-item-meta">Кофе и напитки</span>
+              <span class="menu-item-price">150 ₽</span>
+            </article>
+
+            <article class="menu-row" data-category="coffee">
+              <div class="menu-row-main">
+                <div class="menu-row-title-line">
+                  <h3 class="menu-item-name">Капучино</h3>
+                </div>
+                <p class="menu-item-desc">Зерно обжарки под эспрессо и мягкая молочная пена.</p>
+              </div>
+              <span class="menu-item-meta">Кофе и напитки</span>
+              <span class="menu-item-price">190 ₽</span>
+            </article>
+
+            <article class="menu-row" data-category="coffee">
+              <div class="menu-row-main">
+                <div class="menu-row-title-line">
+                  <h3 class="menu-item-name">Какао</h3>
+                </div>
+                <p class="menu-item-desc">Тёплый и спокойный напиток для утра и вечера.</p>
+              </div>
+              <span class="menu-item-meta">Кофе и напитки</span>
+              <span class="menu-item-price">160 ₽</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section reveal" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="section-index section-index-light">02 · О пекарне</span>
+          <h2 id="about-heading" class="section-title">Утро начинается с закваски</h2>
+          <p class="about-statement">
+            Мы держим простой ритм: печём два раза в день, чтобы на прилавке был живой хлеб утром и днём.
+          </p>
+
+          <div class="about-stat-line">
+            <span class="about-stat-num">08:00</span>
+            <span class="about-stat-text">к этому часу выходит первая партия хлеба и выпечки</span>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-step">01 · Своя закваска</span>
+              <p class="timeline-desc">Ведём тесто без спешки, чтобы корка держала хруст, а вкус оставался чистым.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-step">06:00 · Открытая печь</span>
+              <p class="timeline-desc">Закладываем первую партию, и зал постепенно наполняется теплом до открытия.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-step">08:00 · Прилавок и кофе</span>
+              <p class="timeline-desc">Открываем двери на Советской, 42, настраиваем эспрессо и готовим фильтр. Вторую партию печём днём.</p>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="about-media">
+          <div class="media-frame about-media-frame">
+            <img
+              src="assets/hands-dough.jpg"
+              alt="Руки пекаря в муке формуют тесто на закваске на светлом деревянном столе"
+              width="1100"
+              height="825"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="media-caption">Формовка теста перед утренней выпечкой.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="atmosphere" class="section atmosphere-section reveal" aria-labelledby="atmosphere-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03 · Атмосфера</span>
+          <h2 id="atmosphere-heading" class="section-title">Атмосфера</h2>
+          <p class="section-intro">Светлое дерево, кремовая плитка, открытая печь и утренний свет. Нажмите на фото, чтобы рассмотреть ближе.</p>
+        </div>
+
+        <div class="mosaic">
+          <figure class="mosaic-card mosaic-wide">
+            <button
+              type="button"
+              class="mosaic-btn"
+              data-full="assets/interior-light.jpg"
+              data-caption="Зал со светлым деревом, кремовой плиткой и утренним светом."
+              aria-label="Увеличить фото: Зал со светлым деревом и утренним светом"
+            >
+              <img
+                src="assets/interior-light.jpg"
+                alt="Светлый интерьер кофейни-пекарни со столами из светлого дерева и утренним светом"
+                width="1152"
+                height="864"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="media-caption">Зал в утреннем свете.</figcaption>
+          </figure>
+
+          <div class="mosaic-side">
+            <figure class="mosaic-card">
+              <button
+                type="button"
+                class="mosaic-btn"
+                data-full="assets/oven-counter.jpg"
+                data-caption="Витрина со свежим хлебом и открытая печь на фоне кремовой плитки."
+                aria-label="Увеличить фото: Витрина и открытая печь"
+              >
+                <img
+                  src="assets/oven-counter.jpg"
+                  alt="Деревянная витрина со свежим хлебом и открытая печь на фоне кремовой плитки"
+                  width="1000"
+                  height="750"
+                  loading="lazy"
+                >
+              </button>
+              <figcaption class="media-caption">Открытая печь и прилавок.</figcaption>
+            </figure>
+
+            <figure class="mosaic-card">
+              <button
+                type="button"
+                class="mosaic-btn"
+                data-full="assets/coffee-table.jpg"
+                data-caption="Капучино, фильтр-кофе и свежий круассан на светлом столе."
+                aria-label="Увеличить фото: Капучино, фильтр-кофе и круассан"
+              >
+                <img
+                  src="assets/coffee-table.jpg"
+                  alt="Чашка капучино, фильтр-кофе и круассан на столе из светлого дерева"
+                  width="1000"
+                  height="750"
+                  loading="lazy"
+                >
+              </button>
+              <figcaption class="media-caption">Эспрессо, фильтр и круассан.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section booking-section reveal" aria-labelledby="booking-heading">
+      <div class="container booking-grid">
+        <div class="booking-panel">
+          <span class="section-index">04 · Бронирование</span>
+          <h2 id="booking-heading" class="section-title">Забронировать стол</h2>
+          <p class="section-intro">Выберите удобный день и время. Мы оставим заявку в этом браузере.</p>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="booking-name">Имя</label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" placeholder="Например, Анна" required>
+                <p class="field-error" id="error-name" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="booking-phone">Телефон</label>
+                <input id="booking-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (959) 123-45-67" required>
+                <p class="field-error" id="error-phone" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-row form-row-three">
+              <div class="field">
+                <label for="booking-date">Дата</label>
+                <input id="booking-date" name="date" type="date" required>
+                <p class="field-error" id="error-date" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="booking-time">Время</label>
+                <select id="booking-time" name="time" required>
+                  <option value="">Выберите</option>
+                  <option value="08:00">08:00</option>
+                  <option value="08:30">08:30</option>
+                  <option value="09:00">09:00</option>
+                  <option value="09:30">09:30</option>
+                  <option value="10:00">10:00</option>
+                  <option value="10:30">10:30</option>
+                  <option value="11:00">11:00</option>
+                  <option value="11:30">11:30</option>
+                  <option value="12:00">12:00</option>
+                  <option value="12:30">12:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
+                  <option value="14:00">14:00</option>
+                  <option value="14:30">14:30</option>
+                  <option value="15:00">15:00</option>
+                  <option value="15:30">15:30</option>
+                  <option value="16:00">16:00</option>
+                  <option value="16:30">16:30</option>
+                  <option value="17:00">17:00</option>
+                  <option value="17:30">17:30</option>
+                  <option value="18:00">18:00</option>
+                  <option value="18:30">18:30</option>
+                  <option value="19:00">19:00</option>
+                  <option value="19:30">19:30</option>
+                  <option value="20:00">20:00</option>
+                  <option value="20:30">20:30</option>
+                </select>
+                <p class="field-error" id="error-time" role="alert" hidden></p>
+              </div>
+              <div class="field">
+                <label for="booking-guests">Гости</label>
+                <select id="booking-guests" name="guests" required>
+                  <option value="1">1 гость</option>
+                  <option value="2" selected>2 гостя</option>
+                  <option value="3">3 гостя</option>
+                  <option value="4">4 гостя</option>
+                  <option value="5">5 гостей</option>
+                  <option value="6">6 гостей</option>
+                  <option value="7">7 гостей</option>
+                  <option value="8">8 гостей</option>
+                </select>
+                <p class="field-error" id="error-guests" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg form-submit">Забронировать стол</button>
+            <p class="form-disclaimer">Форма учебная: данные сохраняются локально в вашем браузере и не отправляются на сервер.</p>
+
+            <div id="booking-status" class="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+
+        <aside id="contacts" class="contacts-col" aria-labelledby="contacts-heading">
+          <h2 id="contacts-heading" class="contacts-title">Контакты</h2>
+
+          <dl class="contacts-list">
+            <div class="contacts-row">
+              <dt>Адрес</dt>
+              <dd>Луганск, ул. Советская, 42</dd>
+            </div>
+            <div class="contacts-row">
+              <dt>Часы работы</dt>
+              <dd>Ежедневно 08:00-21:00</dd>
+            </div>
+            <div class="contacts-row">
+              <dt>Телефон</dt>
+              <dd><a href="tel:+79591234567" class="contact-link">+7 (959) 123-45-67</a></dd>
+            </div>
+            <div class="contacts-row">
+              <dt>Соцсети</dt>
+              <dd class="social-links">
+                <a href="#contacts" class="social-stub" aria-label="ВКонтакте, ссылка-заглушка">ВКонтакте</a>
+                <a href="#contacts" class="social-stub" aria-label="Telegram, ссылка-заглушка">Telegram</a>
+                <span class="social-note">(заглушки для концепта)</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="map-card">
+            <svg
+              class="map-svg"
+              viewBox="0 0 460 230"
+              role="img"
+              aria-label="Схема проезда: Луганск, ул. Советская, 42"
+            >
+              <rect width="460" height="230" rx="12" fill="#EFE7DA"/>
+              <!-- Кварталы -->
+              <rect x="26" y="20" width="110" height="72" rx="6" fill="#E6DBCA"/>
+              <rect x="164" y="20" width="142" height="72" rx="6" fill="#E6DBCA"/>
+              <rect x="334" y="20" width="100" height="72" rx="6" fill="#E6DBCA"/>
+              <rect x="26" y="132" width="110" height="76" rx="6" fill="#E6DBCA"/>
+              <rect x="164" y="132" width="142" height="76" rx="6" fill="#E6DBCA"/>
+              <rect x="334" y="132" width="100" height="76" rx="6" fill="#E6DBCA"/>
+              <!-- Улицы -->
+              <rect x="0" y="96" width="460" height="32" fill="#FBF8F3"/>
+              <rect x="138" y="0" width="24" height="230" fill="#FBF8F3"/>
+              <rect x="308" y="0" width="24" height="230" fill="#FBF8F3"/>
+              <!-- Подпись главной улицы -->
+              <text x="235" y="116" text-anchor="middle" fill="#635147" font-size="13" font-weight="600" font-family="Segoe UI, Arial, sans-serif">ул. Советская</text>
+              <text x="150" y="60" text-anchor="middle" fill="#635147" font-size="11" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 150 60)">центр</text>
+              <!-- Маркер пекарни -->
+              <circle cx="242" cy="86" r="14" fill="#A64622"/>
+              <circle cx="242" cy="86" r="5" fill="#FBF8F3"/>
+              <rect x="192" y="38" width="100" height="32" rx="8" fill="#261912"/>
+              <text x="242" y="58" text-anchor="middle" fill="#FBF8F3" font-size="12" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Корка, д. 42</text>
+            </svg>
+            <figcaption class="media-caption">Условная схема проезда без внешних карт.</figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">Корка</span>
+        <span class="footer-sub">Кофейня-пекарня, Луганск · <span id="footer-year">2026</span></span>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#menu">Меню</a>
+        <a href="#about">О пекарне</a>
+        <a href="#atmosphere">Атмосфера</a>
+        <a href="#booking">Забронировать стол</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="lightbox-backdrop" class="lightbox-backdrop" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Закрыть фото">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+</body>
+</html>

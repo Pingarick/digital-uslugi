@@ -1181,6 +1181,35 @@ img {
   color: var(--ink-muted);
 }
 
+.work-card-actions {
+  display: flex;
+  align-items: center;
+  padding: 0 20px 16px;
+  background-color: var(--bg);
+}
+
+.work-live-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.work-live-link:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
 /* Process: Deep graphite contrast band */
 .process-section {
   background-color: var(--dark-bg);
@@ -1674,6 +1703,13 @@ img {
   margin: 0;
   font-size: 0.95rem;
   color: var(--ink-muted);
+}
+
+.preview-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* Reveal */

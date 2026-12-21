@@ -58,6 +58,8 @@
   const previewMeta = document.getElementById('preview-meta');
   const previewTitle = document.getElementById('preview-title');
   const previewDesc = document.getElementById('preview-desc');
+  const previewActions = document.getElementById('preview-actions');
+  const previewLiveLink = document.getElementById('preview-live-link');
 
   function formatServiceOptionValue(s) {
     return `${s.name} (${s.price}, ${s.term})`;
@@ -354,6 +356,20 @@
       body.append(metaRow, title, desc);
       btn.append(chrome, imgBox, body);
       article.appendChild(btn);
+
+      if (work.demoUrl) {
+        const actions = document.createElement('div');
+        actions.className = 'work-card-actions';
+        const liveLink = document.createElement('a');
+        liveLink.className = 'work-live-link';
+        liveLink.href = work.demoUrl;
+        liveLink.target = '_blank';
+        liveLink.rel = 'noopener noreferrer';
+        liveLink.textContent = 'Открыть живой сайт';
+        actions.appendChild(liveLink);
+        article.appendChild(actions);
+      }
+
       worksBento.appendChild(article);
     });
   }
@@ -460,6 +476,15 @@
     previewMeta.textContent = work.meta || work.tag;
     previewTitle.textContent = work.title;
     previewDesc.textContent = work.detail || work.summary;
+    if (previewActions && previewLiveLink) {
+      if (work.demoUrl) {
+        previewLiveLink.href = work.demoUrl;
+        previewActions.hidden = false;
+      } else {
+        previewLiveLink.href = '#';
+        previewActions.hidden = true;
+      }
+    }
     if (previewCounter) {
       previewCounter.textContent = `${currentPreviewIdx + 1} / ${currentPreviewList.length}`;
     }
