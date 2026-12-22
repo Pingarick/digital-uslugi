@@ -439,9 +439,9 @@ img {
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 36px;
-  padding-top: 40px;
-  padding-bottom: 44px;
+  gap: 28px;
+  padding-top: 28px;
+  padding-bottom: 32px;
   align-items: center;
 }
 
@@ -515,7 +515,18 @@ img {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    margin-bottom: 18px;
+  }
 }
 
 .hero-note {
@@ -780,7 +791,7 @@ img {
 
 /* Shared Section Rhythm */
 .section {
-  padding: 58px 0;
+  padding: 44px 0;
   border-bottom: 1px solid var(--line);
 }
 
