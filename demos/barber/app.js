@@ -5,7 +5,8 @@
   const SUPABASE_URL = String(CONFIG.supabaseUrl || '').trim().replace(/\/+$/, '');
   const SUPABASE_KEY = String(CONFIG.supabaseKey || '').trim();
   const BOOKING_FUNCTION = String(CONFIG.bookingFunction || 'create-booking').trim();
-  const TELEGRAM_URL = String(CONFIG.telegramUrl || 'https://t.me/pingarick').trim();
+  const TELEGRAM_URL = String(CONFIG.telegramUrl || 'https://t.me/Pingachok23').trim();
+  const BOT_USERNAME = String(CONFIG.botUsername || '').trim().replace(/^@/, '');
   const IS_LIVE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
   const STORAGE_KEY = 'srez.bookings.v1';
@@ -470,9 +471,12 @@
   }
 
   function buildTelegramDeepLink(booking) {
+    if (IS_LIVE && booking.id && BOT_USERNAME && !String(booking.id).startsWith('demo-')) {
+      return `https://t.me/${BOT_USERNAME}?start=bk_${encodeURIComponent(booking.id)}`;
+    }
     const base = TELEGRAM_URL.replace(/\/+$/, '');
     const text = [
-      'Здравствуйте! Запись в барбершоп «Срез»:',
+      'Здравствуйте! Запись в барбершоп «СРЕЗ»:',
       `Услуга: ${booking.service_name} (${booking.price_rub} ₽)`,
       `Мастер: ${booking.barber_name}`,
       `Дата и время: ${booking.booking_date}, ${booking.slot_time}`,
@@ -493,8 +497,8 @@
 
     if (IS_LIVE) {
       successModeNote.textContent = telegramSent
-        ? 'Запись сохранена в Supabase и отправлена владельцу в Telegram.'
-        : 'Запись сохранена в Supabase. Уведомление в Telegram не настроено, можно продублировать кнопкой ниже.';
+        ? 'Запись сохранена и отправлена владельцу. Нажмите кнопку ниже, чтобы привязать её к боту и получить напоминание за 2 часа до визита.'
+        : 'Запись сохранена в базе. Нажмите кнопку ниже, чтобы привязать её к боту и получать напоминания.';
     } else {
       successModeNote.textContent =
         'Демо-режим: запись сохранена в памяти браузера и слот сразу закрыт. Подключите ключи в config.js для работы с Supabase и Telegram-ботом.';

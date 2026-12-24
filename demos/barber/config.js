@@ -11,5 +11,6 @@ window.BARBER_CONFIG = {
   supabaseUrl: 'https://czeyvipdgokrbwyjhybk.supabase.co',
   supabaseKey: 'sb_publishable_lkwhvPkFO8aAK0jhLEzxuA_aUXYoEkI',
   bookingFunction: 'create-booking',
-  telegramUrl: 'https://t.me/pingarick',
+  telegramUrl: 'https://t.me/Pingachok23',
+  botUsername: 'testpdfkp_bot',
 };
