@@ -39,6 +39,7 @@
       </nav>
 
       <div class="header-actions">
+        <a id="header-phone" href="tel:+79590000000" class="header-phone">+7 (959) 000-00-00</a>
         <a href="#booking" class="btn btn-gold header-cta">ЗАПИСАТЬСЯ</a>
         <button
           id="nav-toggle"
@@ -62,6 +63,7 @@
       </div>
     </div>
 
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <div id="mobile-menu" class="mobile-menu" hidden>
       <div class="container mobile-menu-inner">
         <nav class="mobile-nav" aria-label="Мобильная навигация">
@@ -88,7 +90,14 @@
       >
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="hero-eyebrow">ЛУГАНСК · УЛ. СОВЕТСКАЯ, 18 · УЧЕБНЫЙ КОНЦЕПТ</p>
+        <p class="hero-eyebrow">
+          <span id="shop-status" class="shop-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="shop-status-text">Ежедневно 10:00-21:00</span>
+          </span>
+          <span class="eyebrow-sep" aria-hidden="true">·</span>
+          <span>ЛУГАНСК, УЛ. СОВЕТСКАЯ, 18</span>
+        </p>
         <h1 id="hero-title" class="hero-title">
           <span class="hero-line-light">БАРБЕРШОП</span>
           <span class="hero-line-gold">СРЕЗ</span>
@@ -296,14 +305,49 @@
       </div>
     </section>
 
+    <section id="faq" class="section faq-section" aria-labelledby="faq-heading">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="section-eyebrow">ЧАСТЫЕ ВОПРОСЫ</p>
+          <h2 id="faq-heading" class="section-title">Перед визитом</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Сколько времени занимает визит?</summary>
+            <p>Мужская стрижка занимает 45 минут, моделирование бороды 30 минут, комплекс «Стрижка и борода» около 75 минут.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужна ли предоплата при онлайн-записи?</summary>
+            <p>Нет. Вы бронируете свободный слот без предоплаты и регистрации, оплачиваете визит после стрижки.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как отменить запись или получить напоминание?</summary>
+            <p>После брони нажмите кнопку перехода в Telegram-бот: он привяжет запись к вашему чату, пришлёт напоминание за 2 часа и даст кнопку отмены. При отмене час сразу снова открывается на сайте.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли прийти без записи?</summary>
+            <p>Мы работаем по записи, чтобы не было живой очереди. Свободное время на сегодня всегда видно в форме выше.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="contacts" class="section contacts-section" aria-labelledby="contacts-heading">
       <div class="container contacts-grid">
         <div>
           <p class="section-eyebrow">АДРЕС И СВЯЗЬ</p>
           <h2 id="contacts-heading" class="section-title">Луганск, ул. Советская, 18</h2>
           <p class="section-sub">Учебный концепт с живой механикой записи: база Supabase (Postgres + RLS) и мгновенные уведомления в Telegram.</p>
+          <div class="contacts-actions">
+            <button id="copy-address-btn" type="button" class="btn btn-outline">СКОПИРОВАТЬ АДРЕС</button>
+            <a class="btn btn-outline" href="https://yandex.ru/maps/?text=%D0%9B%D1%83%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2018" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ НА КАРТЕ</a>
+          </div>
         </div>
         <dl class="contacts-list">
+          <div>
+            <dt>Телефон</dt>
+            <dd><a id="contact-phone-link" href="tel:+79590000000">+7 (959) 000-00-00</a></dd>
+          </div>
           <div>
             <dt>Часы работы</dt>
             <dd>Ежедневно, 10:00-21:00</dd>
@@ -313,8 +357,8 @@
             <dd><a id="contact-tg-link" href="https://t.me/Pingachok23" target="_blank" rel="noopener noreferrer">@Pingachok23</a></dd>
           </div>
           <div>
-            <dt>Запись</dt>
-            <dd><a href="#booking">Выбрать свободное время</a></dd>
+            <dt>Бот с напоминаниями</dt>
+            <dd><a id="contact-bot-link" href="https://t.me/testpdfkp_bot" target="_blank" rel="noopener noreferrer">@testpdfkp_bot</a></dd>
           </div>
         </dl>
       </div>
@@ -333,5 +377,10 @@
       </nav>
     </div>
   </footer>
+
+  <div class="mobile-action-bar" role="navigation" aria-label="Быстрые действия">
+    <a id="mob-phone-link" href="tel:+79590000000" class="btn btn-outline mob-bar-btn">ПОЗВОНИТЬ</a>
+    <a href="#booking" class="btn btn-gold mob-bar-btn">ЗАПИСАТЬСЯ</a>
+  </div>
 </body>
 </html>

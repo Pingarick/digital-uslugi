@@ -675,6 +675,61 @@
     });
   });
 
+  const scrollProgress = document.getElementById('scroll-progress');
+  const shopStatus = document.getElementById('shop-status');
+  const shopStatusText = document.getElementById('shop-status-text');
+  const copyAddressBtn = document.getElementById('copy-address-btn');
+  const headerPhone = document.getElementById('header-phone');
+  const contactPhoneLink = document.getElementById('contact-phone-link');
+  const mobPhoneLink = document.getElementById('mob-phone-link');
+  const contactBotLink = document.getElementById('contact-bot-link');
+
+  function updateScrollProgress() {
+    if (!scrollProgress) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    scrollProgress.style.width = `${pct.toFixed(1)}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress, { passive: true });
+
+  function updateShopStatus() {
+    if (!shopStatus || !shopStatusText) return;
+    const msk = new Date(Date.now() + 3 * 60 * 60 * 1000);
+    const hour = msk.getUTCHours();
+    const isOpen = hour >= 10 && hour < 21;
+    shopStatus.classList.toggle('is-closed', !isOpen);
+    shopStatusText.textContent = isOpen ? 'Сейчас открыто · до 21:00' : 'Сейчас закрыто · откроемся в 10:00';
+  }
+  updateShopStatus();
+
+  if (CONFIG.phoneDisplay && CONFIG.phoneHref) {
+    [headerPhone, contactPhoneLink, mobPhoneLink].forEach((el) => {
+      if (!el) return;
+      el.href = CONFIG.phoneHref;
+      if (el.id !== 'mob-phone-link') el.textContent = CONFIG.phoneDisplay;
+    });
+  }
+  if (contactBotLink && BOT_USERNAME) {
+    contactBotLink.href = `https://t.me/${BOT_USERNAME}`;
+    contactBotLink.textContent = `@${BOT_USERNAME}`;
+  }
+
+  if (copyAddressBtn) {
+    copyAddressBtn.addEventListener('click', async () => {
+      const addr = String(CONFIG.address || 'Луганск, ул. Советская, 18');
+      try {
+        await navigator.clipboard.writeText(addr);
+        copyAddressBtn.textContent = 'АДРЕС СКОПИРОВАН';
+      } catch {
+        copyAddressBtn.textContent = addr;
+      }
+      window.setTimeout(() => {
+        copyAddressBtn.textContent = 'СКОПИРОВАТЬ АДРЕС';
+      }, 2200);
+    });
+  }
+
   // Init
   if (IS_LIVE) {
     modeBadge.textContent = 'Подключено к Supabase';

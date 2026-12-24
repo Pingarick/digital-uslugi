@@ -13,4 +13,7 @@ window.BARBER_CONFIG = {
   bookingFunction: 'create-booking',
   telegramUrl: 'https://t.me/Pingachok23',
   botUsername: 'testpdfkp_bot',
+  phoneDisplay: '+7 (959) 000-00-00',
+  phoneHref: 'tel:+79590000000',
+  address: 'Луганск, ул. Советская, 18',
 };
