@@ -637,6 +637,18 @@
     }
   });
 
+  document.querySelectorAll('[data-quick-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-quick-service');
+      if (id) {
+        selectedServiceId = id;
+        renderServices();
+        updateSummary();
+      }
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
   // Init
   if (IS_LIVE) {
     modeBadge.textContent = 'Подключено к Supabase';

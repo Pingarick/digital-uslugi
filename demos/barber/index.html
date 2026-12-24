@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Срез: барбершоп в Луганске с онлайн-записью</title>
-  <meta name="description" content="Концепт-сайт барбершопа «Срез» в Луганске: живая онлайн-запись к мастеру на свободное время, база Supabase и уведомления в Telegram.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141517'/%3E%3Cpath d='M9 22L23 10M9 10l5.5 4.8M17.5 17.2L23 22' stroke='%23E0A952' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='8.5' cy='9.5' r='2' fill='%23E0A952'/%3E%3Ccircle cx='8.5' cy='22.5' r='2' fill='%23E0A952'/%3E%3C/svg%3E">
+  <title>СРЕЗ: барбершоп в Луганске с онлайн-записью</title>
+  <meta name="description" content="Барбершоп СРЕЗ в Луганске: мужская стрижка и борода без звонков, живая онлайн-запись в Supabase и уведомления в Telegram.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111317'/%3E%3Crect x='6' y='8' width='20' height='4' fill='%23FFFFFF'/%3E%3Crect x='6' y='14' width='20' height='4' fill='%23C4252D'/%3E%3Crect x='6' y='20' width='20' height='4' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
@@ -15,21 +15,19 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Срез, на главную">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="6" cy="6" r="2.5"/>
-            <circle cx="6" cy="18" r="2.5"/>
-            <path d="M8.2 7.8L20 19M8.2 16.2L20 5"/>
-          </svg>
-        </span>
-        <span class="brand-text">Срез</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href="#top" aria-label="СРЕЗ, на главную">
+          <span class="brand-bars" aria-hidden="true">
+            <i></i><i class="is-red"></i><i></i>
+          </span>
+          <span class="brand-text">СРЕЗ</span>
+        </a>
+        <span class="header-meta">Луганск · 10:00-21:00</span>
+      </div>
 
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="#booking">Запись</a>
-        <a href="#services">Услуги</a>
-        <a href="#masters">Мастера</a>
+        <a href="#services">Прайс и мастера</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
@@ -44,12 +42,12 @@
           aria-label="Открыть меню навигации"
         >
           <span class="icon-open" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16"/>
             </svg>
           </span>
           <span class="icon-close" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18"/>
             </svg>
           </span>
@@ -61,8 +59,7 @@
       <div class="container mobile-menu-inner">
         <nav class="mobile-nav" aria-label="Мобильная навигация">
           <a href="#booking">Запись онлайн</a>
-          <a href="#services">Услуги и цены</a>
-          <a href="#masters">Мастера</a>
+          <a href="#services">Прайс и мастера</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <a href="#booking" class="btn btn-accent btn-block">Записаться</a>
@@ -72,66 +69,83 @@
 
   <main id="main-content">
     <section id="top" class="hero" aria-labelledby="hero-title">
-      <img
-        class="hero-bg"
-        src="assets/photos/hero-barber.jpg"
-        alt="Интерьер мужского барбершопа Срез с кожаным креслом и тёплым светом"
-        width="1400"
-        height="788"
-        fetchpriority="high"
-      >
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <p class="hero-eyebrow">Луганск · ул. Советская, 18 · учебный концепт</p>
-        <h1 id="hero-title" class="hero-title">Мужские стрижки и борода по записи в Луганске</h1>
-        <p class="hero-lead">Выберите услугу, мастера и свободный час без звонков. Заявка сразу фиксируется за вами и уходит в Telegram владельца.</p>
-        <div class="hero-actions">
-          <a href="#booking" class="btn btn-accent btn-lg">Записаться онлайн</a>
-          <a href="#services" class="btn btn-ghost-light btn-lg">Услуги и цены</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Луганск, ул. Советская, 18 · учебный концепт</p>
+          <h1 id="hero-title" class="hero-title">Мужская стрижка и борода без звонков</h1>
+          <p class="hero-lead">Выберите услугу, мастера и свободный час прямо на странице. Заявка сразу закрывает слот в базе и приходит в Telegram.</p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-accent btn-lg">Выбрать время</a>
+            <a href="#services" class="btn btn-outline btn-lg">Смотреть прайс</a>
+          </div>
+
+          <div class="quick-strip" role="group" aria-label="Быстрый выбор услуги">
+            <button type="button" class="quick-btn" data-quick-service="haircut">
+              <span class="quick-name">Стрижка</span>
+              <span class="quick-price">1 200 ₽</span>
+            </button>
+            <button type="button" class="quick-btn" data-quick-service="beard">
+              <span class="quick-name">Борода</span>
+              <span class="quick-price">900 ₽</span>
+            </button>
+            <button type="button" class="quick-btn" data-quick-service="combo">
+              <span class="quick-name">Комплекс</span>
+              <span class="quick-price">1 900 ₽</span>
+            </button>
+          </div>
         </div>
-        <div class="hero-facts" aria-label="Ключевые факты">
-          <span>Ежедневно 10:00-21:00</span>
-          <span>Стрижка от 700 ₽</span>
-          <span>Без регистрации</span>
-        </div>
+
+        <figure class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="assets/photos/hero-barber.jpg"
+              alt="Кресло и рабочее место мастера в барбершопе СРЕЗ"
+              width="1344"
+              height="756"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="hero-bar">
+            <span>Ежедневно 10:00-21:00</span>
+            <span>Без регистрации</span>
+            <span>Оплата на месте</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="booking" class="section booking-section" aria-labelledby="booking-heading">
+    <section id="booking" class="booking-section" aria-labelledby="booking-heading">
       <div class="container">
         <div class="section-head booking-head">
-          <div>
-            <p class="section-kicker">01 · Онлайн-запись</p>
-            <h2 id="booking-heading" class="section-title">Забронируйте свободное время</h2>
-          </div>
+          <h2 id="booking-heading" class="section-title">Онлайн-запись</h2>
           <p id="mode-badge" class="mode-badge" role="status" aria-live="polite">Демо-режим в браузере</p>
         </div>
 
         <div id="booking-panel" class="booking-layout">
           <div class="booking-steps">
             <div class="step-block">
-              <h3 class="step-heading"><span class="step-num">1</span> Выберите услугу</h3>
+              <h3 class="step-heading">Услуга</h3>
               <div id="service-grid" class="option-grid option-grid-services" role="group" aria-label="Выбор услуги"></div>
             </div>
 
             <div class="step-block">
-              <h3 class="step-heading"><span class="step-num">2</span> Выберите мастера</h3>
+              <h3 class="step-heading">Мастер</h3>
               <div id="barber-grid" class="option-grid option-grid-barbers" role="group" aria-label="Выбор мастера"></div>
             </div>
 
             <div class="step-block">
               <div class="step-heading-row">
-                <h3 class="step-heading"><span class="step-num">3</span> Дата и свободный слот</h3>
+                <h3 class="step-heading">Дата и время</h3>
                 <span id="slots-status" class="slots-status" aria-live="polite"></span>
               </div>
               <div id="date-strip" class="date-strip" role="group" aria-label="Выбор даты"></div>
               <div id="slots-grid" class="slots-grid" role="group" aria-label="Выбор времени"></div>
-              <p class="slots-hint">Занятые слоты обновляются автоматически и недоступны для повторной брони.</p>
+              <p class="slots-hint">Занятые часы подгружаются автоматически и недоступны для повторной брони.</p>
             </div>
           </div>
 
           <aside class="summary-card" aria-labelledby="summary-heading">
-            <h3 id="summary-heading" class="summary-title">4 · Ваши контакты</h3>
+            <h3 id="summary-heading" class="summary-title">Подтверждение записи</h3>
             <dl class="summary-list">
               <div class="summary-row">
                 <dt>Услуга</dt>
@@ -146,7 +160,7 @@
                 <dd id="sum-datetime">Выберите время</dd>
               </div>
               <div class="summary-row summary-row-total">
-                <dt>Стоимость</dt>
+                <dt>Итого</dt>
                 <dd id="sum-price">1 200 ₽</dd>
               </div>
             </dl>
@@ -171,18 +185,18 @@
 
               <p id="form-error" class="form-banner-error" role="alert" hidden></p>
 
-              <button id="submit-btn" type="submit" class="btn btn-dark btn-lg btn-block">Подтвердить запись</button>
-              <p class="form-note">Оплата после стрижки. Никаких паролей и спама.</p>
+              <button id="submit-btn" type="submit" class="btn btn-accent btn-lg btn-block">Подтвердить запись</button>
+              <p class="form-note">Оплата после стрижки. Без паролей и регистрации.</p>
             </form>
 
             <div id="booking-success" class="booking-success" role="status" aria-live="polite" hidden>
-              <p class="success-kicker">Запись подтверждена</p>
-              <h4 id="success-title" class="success-title">Ждём вас в «Срезе»</h4>
+              <p class="success-kicker">Запись сохранена</p>
+              <h4 id="success-title" class="success-title">Ждём вас в «СРЕЗЕ»</h4>
               <p id="success-meta" class="success-meta"></p>
               <p id="success-mode-note" class="success-note"></p>
               <div class="success-actions">
                 <a id="success-tg-link" class="btn btn-accent btn-block" href="https://t.me/pingarick" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a>
-                <button id="new-booking-btn" type="button" class="btn btn-outline-dark btn-block">Сделать новую запись</button>
+                <button id="new-booking-btn" type="button" class="btn btn-outline btn-block">Сделать новую запись</button>
               </div>
             </div>
           </aside>
@@ -198,51 +212,45 @@
       </div>
     </section>
 
-    <section id="services" class="section section-dark" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker section-kicker-light">02 · Прейскурант</p>
-          <h2 id="services-heading" class="section-title section-title-light">Услуги и фиксированные цены</h2>
-          <p class="section-sub section-sub-light">Нажмите на любую услугу, чтобы сразу выбрать её в форме записи выше.</p>
-        </div>
-        <div id="price-list" class="price-list"></div>
-      </div>
-    </section>
+    <section id="services" class="spread-section" aria-labelledby="services-heading">
+      <div class="container spread-grid">
+        <div class="spread-col">
+          <div class="sub-block">
+            <div class="section-head compact-head">
+              <h2 id="services-heading" class="section-title">Прайс и мастера</h2>
+              <p class="section-sub">Нажмите на услугу или мастера, чтобы подставить выбор в форму записи.</p>
+            </div>
+            <div id="price-list" class="price-list"></div>
+          </div>
 
-    <section id="masters" class="section craft-section" aria-labelledby="masters-heading">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">03 · Команда и работа</p>
-          <h2 id="masters-heading" class="section-title">Мастера с понятным подходом</h2>
-        </div>
-
-        <div class="craft-layout">
-          <div class="masters-list" id="masters-cards"></div>
-
-          <div class="craft-photos">
-            <figure class="craft-figure">
-              <img src="assets/photos/work-cut.jpg" alt="Мастер выполняет мужскую стрижку ножницами при тёплом свете" width="1000" height="750" loading="lazy">
-              <figcaption>Классическая форма, чистые переходы и аккуратная окантовка.</figcaption>
-            </figure>
-            <figure class="craft-figure">
-              <img src="assets/photos/tools-craft.jpg" alt="Инструменты барбера: ножницы, опасная бритва, кожаный ремень и чаша" width="1000" height="750" loading="lazy">
-              <figcaption>Стерильный инструмент и проверенная мужская косметика.</figcaption>
-            </figure>
+          <div id="masters" class="sub-block masters-sub">
+            <h3 class="sub-title">Команда</h3>
+            <div id="masters-cards" class="masters-list"></div>
           </div>
         </div>
+
+        <div class="spread-photos">
+          <figure class="craft-figure">
+            <img src="assets/photos/work-cut.jpg" alt="Мастер выполняет мужскую стрижку ножницами" width="1000" height="750" loading="lazy">
+            <figcaption>Чистая форма ножницами и ровная окантовка.</figcaption>
+          </figure>
+          <figure class="craft-figure">
+            <img src="assets/photos/tools-craft.jpg" alt="Инструменты барбера на деревянном столе" width="1000" height="750" loading="lazy">
+            <figcaption>Стерильный инструмент и базовый мужской уход.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section id="contacts" class="section contacts-section" aria-labelledby="contacts-heading">
+    <section id="contacts" class="contacts-section" aria-labelledby="contacts-heading">
       <div class="container contacts-grid">
         <div>
-          <p class="section-kicker">04 · Как найти</p>
           <h2 id="contacts-heading" class="section-title">Луганск, ул. Советская, 18</h2>
-          <p class="section-sub">Учебный концепт с живой механикой записи: база Supabase (Postgres + RLS) и отправка уведомлений в Telegram через Edge Function.</p>
+          <p class="section-sub">Учебный концепт с настоящим бэкендом: база Supabase (Postgres + RLS) и отправка заявок в Telegram через Edge Function.</p>
         </div>
         <dl class="contacts-list">
           <div>
-            <dt>Часы работы</dt>
+            <dt>Режим работы</dt>
             <dd>Ежедневно, 10:00-21:00</dd>
           </div>
           <div>
@@ -250,8 +258,8 @@
             <dd><a id="contact-tg-link" href="https://t.me/pingarick" target="_blank" rel="noopener noreferrer">@pingarick</a></dd>
           </div>
           <div>
-            <dt>Запись</dt>
-            <dd><a href="#booking">Выбрать свободное время</a></dd>
+            <dt>Онлайн-запись</dt>
+            <dd><a href="#booking">Выбрать свободный слот</a></dd>
           </div>
         </dl>
       </div>
@@ -260,11 +268,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-brand">Срез · учебный концепт барбершопа · 2026</span>
+      <span class="footer-brand">СРЕЗ · Луганск · учебный концепт · 2026</span>
       <nav class="footer-nav" aria-label="Навигация в подвале">
         <a href="#booking">Запись</a>
-        <a href="#services">Услуги</a>
-        <a href="#masters">Мастера</a>
+        <a href="#services">Прайс и мастера</a>
+        <a href="#contacts">Контакты</a>
         <a href="#top">Наверх</a>
       </nav>
     </div>
