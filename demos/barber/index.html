@@ -16,8 +16,18 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Барбершоп СРЕЗ, на главную">
-        <span class="brand-monogram" aria-hidden="true">С</span>
-        <span class="brand-text">СРЕЗ</span>
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32"/>
+            <path d="M11 25L25 11M11 11l6 6M20 20l5 5"/>
+            <circle cx="10.5" cy="10.5" r="2.2"/>
+            <circle cx="10.5" cy="25.5" r="2.2"/>
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text">СРЕЗ</span>
+          <span class="brand-sub">СТРИЖКА · БОРОДА</span>
+        </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Основная навигация">
@@ -88,9 +98,18 @@
           <a href="#services" class="btn btn-outline btn-lg">УСЛУГИ И ЦЕНЫ</a>
         </div>
         <div class="hero-meta">
-          <span>ул. Советская, 18</span>
-          <span>Ежедневно 10:00-21:00</span>
-          <span>Онлайн-запись без звонков</span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            ул. Советская, 18
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            Ежедневно 10:00-21:00
+          </span>
+          <span class="hero-meta-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg>
+            Онлайн-запись без звонков
+          </span>
         </div>
       </div>
     </section>
@@ -196,25 +215,35 @@
       </div>
     </section>
 
-    <section id="services" class="section spread-section" aria-labelledby="services-heading">
-      <div class="container spread-grid">
-        <div class="spread-col">
-          <div class="sub-block">
-            <div class="section-head compact-head">
-              <p class="section-eyebrow">ФИКСИРОВАННЫЕ ЦЕНЫ</p>
-              <h2 id="services-heading" class="section-title">Услуги и мастера</h2>
-              <p class="section-sub">Нажмите на любую услугу или мастера, чтобы сразу выбрать в форме записи.</p>
-            </div>
-            <div id="price-list" class="price-list"></div>
-          </div>
-
-          <div id="masters" class="sub-block masters-sub">
-            <h3 class="sub-title">Мастера</h3>
-            <div id="masters-cards" class="masters-list"></div>
-          </div>
+    <section id="masters" class="section masters-section" aria-labelledby="masters-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">КРЕСЛА И КОМАНДА</p>
+          <h2 id="masters-heading" class="section-title">Мастера барбершопа</h2>
+          <p class="section-sub">Выберите своего мастера: в форме записи сразу откроются его свободные часы.</p>
         </div>
+        <div id="masters-cards" class="masters-grid"></div>
+      </div>
+    </section>
 
-        <div class="spread-photos">
+    <section id="services" class="section services-section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">ФИКСИРОВАННЫЕ ЦЕНЫ</p>
+          <h2 id="services-heading" class="section-title">Услуги и прайс</h2>
+          <p class="section-sub">Нажмите на любую строку, чтобы сразу подставить услугу в запись выше.</p>
+        </div>
+        <div id="price-list" class="price-list"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">АТМОСФЕРА И РАБОТА</p>
+          <h2 id="gallery-heading" class="section-title">Примеры работы</h2>
+        </div>
+        <div class="gallery-grid">
           <figure class="craft-figure">
             <img src="assets/photos/work-cut.jpg" alt="Мастер выполняет мужскую стрижку ножницами в тёплом свете" width="1000" height="750" loading="lazy">
             <figcaption>Классическая форма ножницами и чистые переходы.</figcaption>
@@ -223,7 +252,20 @@
             <img src="assets/photos/tools-craft.jpg" alt="Инструменты барбера на тёмном ореховом столе" width="1000" height="750" loading="lazy">
             <figcaption>Стерильный инструмент, опасная бритва и мужская косметика.</figcaption>
           </figure>
+          <figure class="craft-figure">
+            <img src="assets/photos/hero-barber.jpg" alt="Кожаное кресло и рабочее место мастера в барбершопе СРЕЗ" width="1344" height="756" loading="lazy">
+            <figcaption>Спокойный интерьер без суеты и очередей.</figcaption>
+          </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="quote-band" aria-label="Цитата барбершопа">
+      <img class="quote-bg" src="assets/photos/tools-craft.jpg" alt="" width="1000" height="750" loading="lazy" aria-hidden="true">
+      <div class="quote-scrim" aria-hidden="true"></div>
+      <div class="container quote-inner">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote class="quote-text">Хорошая стрижка держит форму и через три недели: в этом и есть ремесло.</blockquote>
       </div>
     </section>
 

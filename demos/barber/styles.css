@@ -233,31 +233,47 @@ textarea {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 40px;
+  gap: 11px;
+  min-height: 44px;
   text-decoration: none;
   color: var(--ink);
 }
 
-.brand-monogram {
+.brand-emblem {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--gold);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
   color: var(--gold);
+  flex-shrink: 0;
+}
+
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
 }
 
 .brand-text {
   font-family: var(--font-display);
-  font-size: 1.38rem;
+  font-size: 1.32rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--ink);
+}
+
+.brand-sub {
+  display: none;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+@media (min-width: 520px) {
+  .brand-sub {
+    display: block;
+  }
 }
 
 .desktop-nav {
@@ -371,7 +387,7 @@ textarea {
 
 @media (min-width: 820px) {
   .hero {
-    min-height: 640px;
+    min-height: 680px;
     align-items: center;
   }
 }
@@ -493,13 +509,24 @@ textarea {
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 10px 26px;
   margin-top: 28px;
   padding-top: 16px;
   border-top: 1px solid rgba(240, 232, 218, 0.16);
   font-size: 0.82rem;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-meta-item svg {
+  color: var(--gold);
+  flex-shrink: 0;
 }
 
 /* Seamless dark sections */
@@ -1091,33 +1118,100 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Services, masters & craft photos (same dark espresso canvas) */
-.spread-grid {
+/* Masters portrait grid */
+.masters-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 20px;
 }
 
-@media (min-width: 960px) {
-  .spread-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 44px;
-    align-items: start;
+@media (max-width: 679px) {
+  .masters-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 6px;
+  }
+  .master-card {
+    scroll-snap-align: start;
   }
 }
 
-.sub-title {
-  margin: 0 0 12px;
+@media (min-width: 680px) {
+  .masters-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+.master-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  transition: border-color var(--ease);
+}
+
+.master-card:hover {
+  border-color: var(--line-strong);
+}
+
+.master-photo {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg);
+}
+
+.master-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 320ms ease;
+}
+
+.master-card:hover .master-photo img {
+  transform: scale(1.03);
+}
+
+.master-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px 18px;
+  flex: 1;
+}
+
+.master-name {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: 1.65rem;
   font-weight: 600;
-  color: var(--ink);
+  line-height: 1.1;
 }
 
-.masters-sub {
-  margin-top: 30px;
+.master-role {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
 }
 
+.master-exp {
+  margin: 2px 0 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.master-btn {
+  margin-top: auto;
+}
+
+/* Services price list with right micro-CTA */
 .price-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1128,10 +1222,10 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  min-height: 62px;
-  padding: 14px 4px;
+  min-height: 68px;
+  padding: 16px 6px;
   border: none;
   border-bottom: 1px solid var(--line);
   background: transparent;
@@ -1148,69 +1242,63 @@ textarea {
 
 .price-row-name {
   display: block;
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 600;
 }
 
 .price-row-meta {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
 }
 
+.price-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
 .price-row-val {
-  font-size: 1rem;
+  font-size: 1.04rem;
   font-weight: 600;
   color: var(--gold);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.masters-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line-strong);
-}
-
-.master-item {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-  display: flex;
+.price-row-cta {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.master-name {
-  margin: 0 0 2px;
-  font-family: var(--font-display);
-  font-size: 1.55rem;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  background-color: var(--gold);
+  color: var(--gold-ink);
+  font-size: 0.72rem;
   font-weight: 600;
-  line-height: 1.1;
+  letter-spacing: 0.1em;
 }
 
-.master-role {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--ink-muted);
+@media (max-width: 480px) {
+  .price-row-right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
 }
 
-.master-exp {
-  margin: 2px 0 0;
-  font-size: 0.78rem;
-  color: var(--gold);
-  font-weight: 500;
-}
-
-.spread-photos {
+/* Work gallery */
+.gallery-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
-@media (min-width: 560px) and (max-width: 959px) {
-  .spread-photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 680px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 
@@ -1229,6 +1317,67 @@ textarea {
   margin-top: 8px;
   font-size: 0.82rem;
   color: var(--ink-muted);
+}
+
+/* Atmospheric club quote band */
+.quote-band {
+  position: relative;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background-color: var(--bg);
+}
+
+.quote-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.quote-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(14, 12, 10, 0.84);
+}
+
+.quote-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  text-align: center;
+  max-width: 780px;
+}
+
+.quote-mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 0.8;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.quote-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .quote-text {
+    font-size: 36px;
+  }
 }
 
 /* Contacts & footer */

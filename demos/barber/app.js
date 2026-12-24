@@ -18,9 +18,9 @@
   ];
 
   const BARBERS = [
-    { id: 'artem', name: 'Артём', role: 'Старший барбер', exp: 'Опыт 5 лет', note: 'Классика и фейд' },
-    { id: 'denis', name: 'Денис', role: 'Барбер', exp: 'Опыт 3 года', note: 'Борода и контуры' },
-    { id: 'maxim', name: 'Максим', role: 'Барбер', exp: 'Опыт 4 года', note: 'Удлинённые формы' },
+    { id: 'artem', name: 'Артём', role: 'Старший барбер', exp: 'Опыт 5 лет', note: 'Классика и фейд', photo: 'assets/photos/barber-artem.jpg', alt: 'Портрет старшего барбера Артёма' },
+    { id: 'denis', name: 'Денис', role: 'Барбер', exp: 'Опыт 3 года', note: 'Борода и контуры', photo: 'assets/photos/barber-denis.jpg', alt: 'Портрет барбера Дениса' },
+    { id: 'maxim', name: 'Максим', role: 'Барбер', exp: 'Опыт 4 года', note: 'Удлинённые формы', photo: 'assets/photos/barber-maxim.jpg', alt: 'Портрет барбера Максима' },
   ];
 
   const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
@@ -343,11 +343,19 @@
       meta.textContent = `${s.durationMin} мин · ${s.desc}`;
       left.append(name, meta);
 
+      const right = document.createElement('span');
+      right.className = 'price-row-right';
+
       const val = document.createElement('span');
       val.className = 'price-row-val';
       val.textContent = formatRub(s.priceRub);
 
-      btn.append(left, val);
+      const cta = document.createElement('span');
+      cta.className = 'price-row-cta';
+      cta.textContent = 'ЗАПИСЬ';
+
+      right.append(val, cta);
+      btn.append(left, right);
       btn.addEventListener('click', () => {
         selectedServiceId = s.id;
         renderServices();
@@ -361,25 +369,38 @@
   function renderMasters() {
     mastersCards.innerHTML = '';
     BARBERS.forEach((b) => {
-      const div = document.createElement('article');
-      div.className = 'master-item';
+      const card = document.createElement('article');
+      card.className = 'master-card';
 
-      const info = document.createElement('div');
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'master-photo';
+      const img = document.createElement('img');
+      img.src = b.photo;
+      img.alt = b.alt;
+      img.width = 720;
+      img.height = 960;
+      img.loading = 'lazy';
+      imgWrap.appendChild(img);
+
+      const body = document.createElement('div');
+      body.className = 'master-body';
+
       const name = document.createElement('h3');
       name.className = 'master-name';
       name.textContent = b.name;
+
       const role = document.createElement('p');
       role.className = 'master-role';
       role.textContent = `${b.role} · ${b.note}`;
+
       const exp = document.createElement('p');
       exp.className = 'master-exp';
       exp.textContent = b.exp;
-      info.append(name, role, exp);
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-outline-dark';
-      btn.textContent = 'К мастеру';
+      btn.className = 'btn btn-outline btn-block master-btn';
+      btn.textContent = 'К МАСТЕРУ';
       btn.addEventListener('click', () => {
         selectedBarberId = b.id;
         selectedSlot = null;
@@ -388,8 +409,9 @@
         document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
       });
 
-      div.append(info, btn);
-      mastersCards.appendChild(div);
+      body.append(name, role, exp, btn);
+      card.append(imgWrap, body);
+      mastersCards.appendChild(card);
     });
   }
 
