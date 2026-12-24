@@ -31,9 +31,10 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="#booking">ЗАПИСЬ</a>
-        <a href="#services">УСЛУГИ</a>
+        <a href="#about">О НАС</a>
         <a href="#masters">МАСТЕРА</a>
+        <a href="#services">УСЛУГИ</a>
+        <a href="#booking">ЗАПИСЬ</a>
         <a href="#contacts">КОНТАКТЫ</a>
       </nav>
 
@@ -64,9 +65,10 @@
     <div id="mobile-menu" class="mobile-menu" hidden>
       <div class="container mobile-menu-inner">
         <nav class="mobile-nav" aria-label="Мобильная навигация">
-          <a href="#booking">Запись онлайн</a>
-          <a href="#services">Услуги и цены</a>
+          <a href="#about">О барбершопе</a>
           <a href="#masters">Мастера</a>
+          <a href="#services">Услуги и цены</a>
+          <a href="#booking">Запись онлайн</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <a href="#booking" class="btn btn-gold btn-block">ЗАПИСАТЬСЯ</a>
@@ -111,6 +113,66 @@
             Онлайн-запись без звонков
           </span>
         </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="section-eyebrow">О БАРБЕРШОПЕ</p>
+          <h2 id="about-heading" class="section-title">Спокойное место, где держат форму</h2>
+          <p class="about-text">Мы работаем по записи без живой очереди и суеты. Каждый визит начинается с короткого разговора о форме, направлении роста волос и привычной укладке.</p>
+          <p class="about-text">Стрижём классику ножницами, делаем чистые переходы и оформляем бороду с распариванием и стерильным инструментом. Оплата только после результата.</p>
+          <dl class="about-facts">
+            <div>
+              <dt>Мастера</dt>
+              <dd>3 кресла</dd>
+            </div>
+            <div>
+              <dt>Стрижка</dt>
+              <dd>45 мин</dd>
+            </div>
+            <div>
+              <dt>Бронь</dt>
+              <dd>Онлайн 24/7</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="craft-figure">
+          <img src="assets/photos/work-cut.jpg" alt="Мастер выполняет мужскую стрижку ножницами в тёплом свете" width="1000" height="750" loading="lazy">
+          <figcaption>Классическая форма ножницами и чистые переходы.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="masters" class="section masters-section" aria-labelledby="masters-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">КРЕСЛА И КОМАНДА</p>
+          <h2 id="masters-heading" class="section-title">Мастера барбершопа</h2>
+          <p class="section-sub">Выберите своего мастера: в форме записи сразу откроются его свободные часы.</p>
+        </div>
+        <div id="masters-cards" class="masters-grid"></div>
+      </div>
+    </section>
+
+    <section id="services" class="section services-section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">ФИКСИРОВАННЫЕ ЦЕНЫ</p>
+          <h2 id="services-heading" class="section-title">Услуги и прайс</h2>
+          <p class="section-sub">Нажмите на любую строку, чтобы сразу перейти к выбору времени.</p>
+        </div>
+        <div id="price-list" class="price-list"></div>
+      </div>
+    </section>
+
+    <section class="quote-band" aria-label="Цитата барбершопа">
+      <img class="quote-bg" src="assets/photos/tools-craft.jpg" alt="" width="1000" height="750" loading="lazy" aria-hidden="true">
+      <div class="quote-scrim" aria-hidden="true"></div>
+      <div class="container quote-inner">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote class="quote-text">Хорошая стрижка держит форму и через три недели: в этом и есть ремесло.</blockquote>
       </div>
     </section>
 
@@ -215,39 +277,13 @@
       </div>
     </section>
 
-    <section id="masters" class="section masters-section" aria-labelledby="masters-heading">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">КРЕСЛА И КОМАНДА</p>
-          <h2 id="masters-heading" class="section-title">Мастера барбершопа</h2>
-          <p class="section-sub">Выберите своего мастера: в форме записи сразу откроются его свободные часы.</p>
-        </div>
-        <div id="masters-cards" class="masters-grid"></div>
-      </div>
-    </section>
-
-    <section id="services" class="section services-section" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">ФИКСИРОВАННЫЕ ЦЕНЫ</p>
-          <h2 id="services-heading" class="section-title">Услуги и прайс</h2>
-          <p class="section-sub">Нажмите на любую строку, чтобы сразу подставить услугу в запись выше.</p>
-        </div>
-        <div id="price-list" class="price-list"></div>
-      </div>
-    </section>
-
     <section id="gallery" class="section gallery-section" aria-labelledby="gallery-heading">
       <div class="container">
         <div class="section-head">
-          <p class="section-eyebrow">АТМОСФЕРА И РАБОТА</p>
-          <h2 id="gallery-heading" class="section-title">Примеры работы</h2>
+          <p class="section-eyebrow">ИНТЕРЬЕР И ДЕТАЛИ</p>
+          <h2 id="gallery-heading" class="section-title">Внутри барбершопа</h2>
         </div>
-        <div class="gallery-grid">
-          <figure class="craft-figure">
-            <img src="assets/photos/work-cut.jpg" alt="Мастер выполняет мужскую стрижку ножницами в тёплом свете" width="1000" height="750" loading="lazy">
-            <figcaption>Классическая форма ножницами и чистые переходы.</figcaption>
-          </figure>
+        <div class="gallery-grid gallery-grid-pair">
           <figure class="craft-figure">
             <img src="assets/photos/tools-craft.jpg" alt="Инструменты барбера на тёмном ореховом столе" width="1000" height="750" loading="lazy">
             <figcaption>Стерильный инструмент, опасная бритва и мужская косметика.</figcaption>
@@ -257,15 +293,6 @@
             <figcaption>Спокойный интерьер без суеты и очередей.</figcaption>
           </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="quote-band" aria-label="Цитата барбершопа">
-      <img class="quote-bg" src="assets/photos/tools-craft.jpg" alt="" width="1000" height="750" loading="lazy" aria-hidden="true">
-      <div class="quote-scrim" aria-hidden="true"></div>
-      <div class="container quote-inner">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-        <blockquote class="quote-text">Хорошая стрижка держит форму и через три недели: в этом и есть ремесло.</blockquote>
       </div>
     </section>
 
@@ -298,9 +325,10 @@
     <div class="container footer-inner">
       <span class="footer-brand">БАРБЕРШОП СРЕЗ · ЛУГАНСК · УЧЕБНЫЙ КОНЦЕПТ · 2026</span>
       <nav class="footer-nav" aria-label="Навигация в подвале">
-        <a href="#booking">ЗАПИСЬ</a>
-        <a href="#services">УСЛУГИ</a>
+        <a href="#about">О НАС</a>
         <a href="#masters">МАСТЕРА</a>
+        <a href="#services">УСЛУГИ</a>
+        <a href="#booking">ЗАПИСЬ</a>
         <a href="#top">НАВЕРХ</a>
       </nav>
     </div>
