@@ -328,42 +328,129 @@
     });
   }
 
+  const PRICE_GROUPS = [
+    {
+      title: 'Стрижки',
+      items: [
+        {
+          id: 'haircut',
+          fit: 'Если нужна аккуратная форма на 3-4 недели.',
+          includes: ['Консультация', 'Мытьё головы', 'Ножницы и машинка', 'Укладка'],
+        },
+        {
+          id: 'buzz',
+          fit: 'Если нужна ровная длина или быстрый переход без лишних деталей.',
+          includes: ['Машинка', 'Окантовка', 'Контур шеи'],
+        },
+      ],
+    },
+    {
+      title: 'Борода',
+      items: [
+        {
+          id: 'beard',
+          fit: 'Если борода уже есть, но не хватает формы и чётких линий.',
+          includes: ['Распаривание', 'Контур бритвой', 'Масло для бороды'],
+        },
+      ],
+    },
+    {
+      title: 'Комплекс',
+      items: [
+        {
+          id: 'combo',
+          fit: 'Один визит вместо двух: форма головы и бороды сразу.',
+          includes: ['Стрижка', 'Борода', 'Распаривание', 'Укладка'],
+          badge: 'Выбирают чаще всего',
+          note: 'Выгоднее на 200 ₽, чем по отдельности',
+        },
+      ],
+    },
+  ];
+
   function renderPriceList() {
     priceList.innerHTML = '';
-    SERVICES.forEach((s) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'price-row';
+    PRICE_GROUPS.forEach((group) => {
+      const section = document.createElement('div');
+      section.className = 'price-group';
 
-      const left = document.createElement('span');
-      const name = document.createElement('span');
-      name.className = 'price-row-name';
-      name.textContent = s.name;
-      const meta = document.createElement('span');
-      meta.className = 'price-row-meta';
-      meta.textContent = `${s.durationMin} мин · ${s.desc}`;
-      left.append(name, meta);
+      const title = document.createElement('h3');
+      title.className = 'price-group-title';
+      title.textContent = group.title;
+      section.appendChild(title);
 
-      const right = document.createElement('span');
-      right.className = 'price-row-right';
+      group.items.forEach((item) => {
+        const s = SERVICES.find((x) => x.id === item.id);
+        if (!s) return;
 
-      const val = document.createElement('span');
-      val.className = 'price-row-val';
-      val.textContent = formatRub(s.priceRub);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = item.badge ? 'price-row is-featured' : 'price-row';
 
-      const cta = document.createElement('span');
-      cta.className = 'price-row-cta';
-      cta.textContent = 'ЗАПИСЬ';
+        const left = document.createElement('span');
+        left.className = 'price-row-main';
 
-      right.append(val, cta);
-      btn.append(left, right);
-      btn.addEventListener('click', () => {
-        selectedServiceId = s.id;
-        renderServices();
-        updateSummary();
-        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        const nameRow = document.createElement('span');
+        nameRow.className = 'price-row-namerow';
+        const name = document.createElement('span');
+        name.className = 'price-row-name';
+        name.textContent = s.name;
+        nameRow.appendChild(name);
+        if (item.badge) {
+          const badge = document.createElement('span');
+          badge.className = 'price-badge';
+          badge.textContent = item.badge;
+          nameRow.appendChild(badge);
+        }
+
+        const fit = document.createElement('span');
+        fit.className = 'price-row-fit';
+        fit.textContent = item.fit;
+
+        const chips = document.createElement('span');
+        chips.className = 'price-chips';
+        item.includes.forEach((label) => {
+          const chip = document.createElement('span');
+          chip.className = 'price-chip';
+          chip.textContent = label;
+          chips.appendChild(chip);
+        });
+
+        left.append(nameRow, fit, chips);
+        if (item.note) {
+          const note = document.createElement('span');
+          note.className = 'price-row-note';
+          note.textContent = item.note;
+          left.appendChild(note);
+        }
+
+        const right = document.createElement('span');
+        right.className = 'price-row-right';
+
+        const val = document.createElement('span');
+        val.className = 'price-row-val';
+        val.textContent = formatRub(s.priceRub);
+
+        const dur = document.createElement('span');
+        dur.className = 'price-row-dur';
+        dur.textContent = `${s.durationMin} мин`;
+
+        const cta = document.createElement('span');
+        cta.className = 'price-row-cta';
+        cta.textContent = 'ЗАПИСЬ';
+
+        right.append(val, dur, cta);
+        btn.append(left, right);
+        btn.addEventListener('click', () => {
+          selectedServiceId = s.id;
+          renderServices();
+          updateSummary();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+        section.appendChild(btn);
       });
-      priceList.appendChild(btn);
+
+      priceList.appendChild(section);
     });
   }
 

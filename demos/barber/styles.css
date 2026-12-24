@@ -1158,8 +1158,8 @@ textarea {
 
 .about-facts dd {
   margin: 3px 0 0;
-  font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--gold);
   font-variant-numeric: tabular-nums;
@@ -1686,5 +1686,150 @@ textarea {
 @media (min-width: 780px) {
   .mobile-action-bar {
     display: none;
+  }
+}
+
+/* Price list v2: groups, descriptions, included chips, featured combo */
+.price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-top: none;
+}
+
+.price-group-title {
+  margin: 0 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.price-row {
+  align-items: flex-start;
+  padding: 18px 6px;
+}
+
+.price-row.is-featured {
+  background-color: var(--gold-soft);
+  border: 1px solid var(--gold);
+  padding: 20px 16px;
+  margin-top: 10px;
+}
+
+.price-row.is-featured:hover {
+  padding-left: 16px;
+  background-color: rgba(212, 168, 87, 0.18);
+}
+
+.price-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.price-row-namerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.price-row-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.price-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  background-color: var(--gold);
+  color: var(--gold-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.price-row-fit {
+  display: block;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink);
+  max-width: 56ch;
+}
+
+.price-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.price-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.price-row-note {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.price-row-right {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.price-row-val {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.price-row-dur {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-row-cta {
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .price-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .price-row-right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+  }
+  .price-row-cta {
+    margin-top: 0;
+    margin-left: auto;
+  }
+  .price-row-name {
+    font-size: 1.35rem;
   }
 }
