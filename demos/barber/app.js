@@ -819,7 +819,7 @@
 
   // Init
   if (IS_LIVE) {
-    modeBadge.textContent = 'Подключено к Supabase';
+    modeBadge.textContent = 'Свободные слоты актуальны';
     modeBadge.classList.add('is-live');
   } else {
     modeBadge.textContent = 'Демо-режим в браузере';
