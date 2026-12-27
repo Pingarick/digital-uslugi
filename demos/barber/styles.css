@@ -1833,3 +1833,254 @@ textarea {
     font-size: 1.35rem;
   }
 }
+
+/* ==========================================================================
+   Motion layer: smooth inertia scroll, hero entrance, reveal, parallax,
+   micro-interactions. Calm, heavy club easing.
+   ========================================================================== */
+:root {
+  --ease-club: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-smooth-scroll {
+  scroll-behavior: auto;
+}
+
+/* Header scroll refinement */
+.site-header {
+  transition: background-color 280ms var(--ease-club), border-color 280ms var(--ease-club), backdrop-filter 280ms var(--ease-club);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(10, 8, 6, 0.94);
+  border-bottom-color: var(--line-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Gallery parallax frame */
+.figure-frame {
+  overflow: hidden;
+  border: 1px solid #2E261E;
+  background-color: var(--surface);
+}
+
+.figure-frame img {
+  border: none;
+  will-change: transform;
+  transform: scale(1.08);
+  transition: transform 0.12s linear;
+}
+
+.hero-bg,
+.quote-bg {
+  will-change: transform;
+}
+
+/* Cinematic hero entrance */
+html.motion-ready .hero-bg {
+  transform: scale(1.07);
+  transition: transform 1.2s var(--ease-club);
+}
+
+html.motion-ready.motion-loaded .hero-bg {
+  transform: scale(1.02) translate3d(0, var(--hero-parallax, 0px), 0);
+}
+
+html.motion-ready.motion-loaded.hero-settled .hero-bg {
+  transition: transform 0.08s linear;
+}
+
+html.motion-ready .hero-eyebrow,
+html.motion-ready .hero-title,
+html.motion-ready .hero-tagline,
+html.motion-ready .hero-lead,
+html.motion-ready .hero-actions,
+html.motion-ready .hero-meta {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.8s var(--ease-club), transform 0.85s var(--ease-club);
+}
+
+html.motion-ready .hero-eyebrow { transition-delay: 60ms; }
+html.motion-ready .hero-title { transition-delay: 140ms; }
+html.motion-ready .hero-tagline { transition-delay: 230ms; }
+html.motion-ready .hero-lead { transition-delay: 310ms; }
+html.motion-ready .hero-actions { transition-delay: 390ms; }
+html.motion-ready .hero-meta { transition-delay: 460ms; }
+
+html.motion-ready.motion-loaded .hero-eyebrow,
+html.motion-ready.motion-loaded .hero-title,
+html.motion-ready.motion-loaded .hero-tagline,
+html.motion-ready.motion-loaded .hero-lead,
+html.motion-ready.motion-loaded .hero-actions,
+html.motion-ready.motion-loaded .hero-meta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Scroll reveal */
+html.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.72s var(--ease-club), transform 0.72s var(--ease-club);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Quote parallax */
+.quote-bg {
+  transform: scale(1.12) translate3d(0, var(--quote-parallax, 0px), 0);
+}
+
+/* Price row gold underline sweep & subtle name slide */
+.price-row {
+  position: relative;
+  transition: background-color 240ms var(--ease-club), border-color 240ms var(--ease-club);
+}
+
+.price-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-club);
+  pointer-events: none;
+}
+
+.price-row:hover::after,
+.price-row:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.price-row:hover {
+  padding-left: 6px;
+}
+
+.price-row-name {
+  transition: transform 320ms var(--ease-club), color 240ms var(--ease-club);
+}
+
+.price-row:hover .price-row-name {
+  transform: translateX(6px);
+}
+
+.price-row-val {
+  transition: color 240ms var(--ease-club);
+}
+
+.price-row:hover .price-row-val {
+  color: var(--gold-hover);
+}
+
+.price-row.is-featured::after {
+  display: none;
+}
+
+/* Master card lift & portrait glide */
+.master-card {
+  transition: border-color 300ms var(--ease-club), transform 360ms var(--ease-club);
+}
+
+.master-card:hover {
+  transform: translateY(-3px);
+}
+
+.master-photo img {
+  transition: transform 750ms var(--ease-club);
+}
+
+.master-card:hover .master-photo img {
+  transform: scale(1.04);
+}
+
+/* FAQ smooth icon rotation */
+.faq-item summary {
+  transition: color 220ms var(--ease-club);
+}
+
+.faq-item summary:hover {
+  color: var(--gold);
+}
+
+.faq-item summary::after {
+  content: "+";
+  transition: transform 280ms var(--ease-club);
+}
+
+.faq-item[open] summary::after {
+  content: "+";
+  transform: rotate(45deg);
+}
+
+/* Booking slots & option buttons feedback */
+@keyframes srezFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.slots-grid .slot-btn {
+  animation: srezFadeUp 340ms var(--ease-club) both;
+}
+
+.btn:active,
+.option-card:active,
+.slot-btn:active,
+.date-pill:active {
+  transform: scale(0.98);
+}
+
+/* Reduced motion: disable all transitions, reveals, and parallax */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html.has-smooth-scroll {
+    scroll-behavior: auto;
+  }
+
+  html.motion-ready .hero-bg,
+  html.motion-ready .hero-eyebrow,
+  html.motion-ready .hero-title,
+  html.motion-ready .hero-tagline,
+  html.motion-ready .hero-lead,
+  html.motion-ready .hero-actions,
+  html.motion-ready .hero-meta,
+  html.motion-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .figure-frame img,
+  .quote-bg,
+  .hero-bg {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .slots-grid .slot-btn {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

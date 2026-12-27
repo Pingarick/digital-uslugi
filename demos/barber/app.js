@@ -445,7 +445,7 @@
           selectedServiceId = s.id;
           renderServices();
           updateSummary();
-          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+          scrollToElementFn(document.getElementById('booking'));
         });
         section.appendChild(btn);
       });
@@ -494,7 +494,7 @@
         selectedSlot = null;
         renderBarbers();
         loadSlots();
-        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        scrollToElementFn(document.getElementById('booking'));
       });
 
       body.append(name, role, exp, btn);
@@ -758,7 +758,7 @@
         renderServices();
         updateSummary();
       }
-      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      scrollToElementFn(document.getElementById('booking'));
     });
   });
 
@@ -770,8 +770,16 @@
   const contactPhoneLink = document.getElementById('contact-phone-link');
   const mobPhoneLink = document.getElementById('mob-phone-link');
   const contactBotLink = document.getElementById('contact-bot-link');
+  const siteHeader = document.querySelector('.site-header');
+
+  let scrollToElementFn = (el) => {
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   function updateScrollProgress() {
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 40);
+    }
     if (!scrollProgress) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
@@ -834,4 +842,291 @@
   renderMyBookings();
   updateSummary();
   loadSlots();
+  initMotion();
+
+  function initMotion() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const isDesktopParallax = window.matchMedia('(min-width: 768px)').matches;
+
+    if (prefersReduced) {
+      updateScrollProgress();
+      return;
+    }
+
+    const root = document.documentElement;
+    root.classList.add('motion-ready');
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        root.classList.add('motion-loaded');
+        window.setTimeout(() => {
+          root.classList.add('hero-settled');
+        }, 1250);
+      });
+    });
+
+    // Smooth inertia scroll on desktop (wheel only, native on touch devices)
+    let smoothEnabled = false;
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let rafId = null;
+    let lastTime = 0;
+
+    function getMaxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function stepSmooth(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const lerp = 1 - Math.exp(-10 * dt);
+      const diff = targetY - currentY;
+
+      if (Math.abs(diff) < 0.4) {
+        currentY = targetY;
+        window.scrollTo(0, currentY);
+        rafId = null;
+        lastTime = 0;
+        scheduleParallax();
+        return;
+      }
+
+      currentY += diff * lerp;
+      window.scrollTo(0, currentY);
+      scheduleParallax();
+      rafId = window.requestAnimationFrame(stepSmooth);
+    }
+
+    function startSmooth() {
+      if (!rafId) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(stepSmooth);
+      }
+    }
+
+    if (isFinePointer) {
+      smoothEnabled = true;
+      root.classList.add('has-smooth-scroll');
+
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+        const target = e.target;
+        if (target && target.closest && target.closest('select, textarea, [data-native-scroll]')) {
+          return;
+        }
+        e.preventDefault();
+        const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+        if (!rafId) {
+          currentY = window.scrollY;
+          targetY = currentY;
+        }
+        targetY = Math.max(0, Math.min(getMaxScroll(), targetY + delta));
+        startSmooth();
+      }, { passive: false });
+
+      // Keep internal state synced when user drags scrollbar or uses keyboard
+      window.addEventListener('scroll', () => {
+        if (!rafId) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+      }, { passive: true });
+    }
+
+    scrollToElementFn = (el) => {
+      if (!el) return;
+      if (!smoothEnabled) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const headerOffset = siteHeader ? siteHeader.offsetHeight : 64;
+      const rect = el.getBoundingClientRect();
+      const dest = Math.max(0, Math.min(getMaxScroll(), window.scrollY + rect.top - headerOffset));
+      currentY = window.scrollY;
+      targetY = dest;
+      startSmooth();
+    };
+
+    // Route all internal hash links through scrollToElementFn
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      link.addEventListener('click', (e) => {
+        if (href === '#top') {
+          if (!smoothEnabled) return;
+          e.preventDefault();
+          currentY = window.scrollY;
+          targetY = 0;
+          startSmooth();
+          return;
+        }
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        scrollToElementFn(target);
+      });
+    });
+
+    // Subtle parallax on desktop
+    const heroSection = document.querySelector('.hero');
+    const heroBg = document.querySelector('.hero-bg');
+    const quoteSection = document.querySelector('.quote-band');
+    const quoteBg = document.querySelector('.quote-bg');
+    const galleryImgs = Array.from(document.querySelectorAll('#gallery .figure-frame img'));
+    let parallaxRaf = null;
+
+    function updateParallax() {
+      parallaxRaf = null;
+      if (!isDesktopParallax) return;
+      const vh = window.innerHeight;
+
+      if (heroSection && heroBg) {
+        const rect = heroSection.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height)));
+          heroBg.style.setProperty('--hero-parallax', `${(progress * 44).toFixed(1)}px`);
+        }
+      }
+
+      if (quoteSection && quoteBg) {
+        const rect = quoteSection.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const centerRatio = ((rect.top + rect.height / 2) - vh / 2) / vh;
+          const offset = Math.max(-20, Math.min(20, centerRatio * -28));
+          quoteBg.style.setProperty('--quote-parallax', `${offset.toFixed(1)}px`);
+        }
+      }
+
+      galleryImgs.forEach((img) => {
+        const frame = img.parentElement;
+        if (!frame) return;
+        const rect = frame.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const centerRatio = ((rect.top + rect.height / 2) - vh / 2) / vh;
+          const offset = Math.max(-16, Math.min(16, centerRatio * -24));
+          img.style.transform = `scale(1.08) translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
+      });
+    }
+
+    function scheduleParallax() {
+      if (!isDesktopParallax || parallaxRaf) return;
+      parallaxRaf = window.requestAnimationFrame(updateParallax);
+    }
+
+    window.addEventListener('scroll', scheduleParallax, { passive: true });
+    window.addEventListener('resize', scheduleParallax, { passive: true });
+    updateScrollProgress();
+    scheduleParallax();
+
+    // Scroll reveal with calm stagger
+    function markReveal(selector, staggerMs = 0, capMs = 360) {
+      document.querySelectorAll(selector).forEach((el, idx) => {
+        if (!el.hasAttribute('data-reveal')) {
+          el.setAttribute('data-reveal', '');
+        }
+        if (staggerMs > 0) {
+          el.style.setProperty('--reveal-delay', `${Math.min(capMs, idx * staggerMs)}ms`);
+        }
+      });
+    }
+
+    markReveal('.section-head');
+    markReveal('.about-copy', 0);
+    markReveal('.about-section .craft-figure', 90, 90);
+    markReveal('.master-card', 90, 270);
+    document.querySelectorAll('#price-list .price-group').forEach((group) => {
+      group.querySelectorAll('.price-row').forEach((row, idx) => {
+        row.setAttribute('data-reveal', '');
+        row.style.setProperty('--reveal-delay', `${Math.min(330, idx * 55)}ms`);
+      });
+    });
+    markReveal('.quote-inner');
+    markReveal('.booking-layout');
+    markReveal('#gallery .craft-figure', 100, 200);
+    markReveal('.faq-item', 70, 280);
+    markReveal('.contacts-grid > *', 90, 180);
+
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -36px 0px',
+      });
+
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          el.classList.add('is-visible');
+        } else {
+          observer.observe(el);
+        }
+      });
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Smooth FAQ accordion using Web Animations API
+    document.querySelectorAll('details.faq-item').forEach((details) => {
+      const summary = details.querySelector('summary');
+      const content = details.querySelector('p');
+      if (!summary || !content || typeof details.animate !== 'function') return;
+
+      let anim = null;
+      let isClosing = false;
+      let isExpanding = false;
+
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        details.style.overflow = 'hidden';
+
+        if (isClosing || !details.open) {
+          isClosing = false;
+          isExpanding = true;
+          const startH = `${details.offsetHeight}px`;
+          details.open = true;
+          const endH = `${summary.offsetHeight + content.offsetHeight}px`;
+          if (anim) anim.cancel();
+          anim = details.animate(
+            { height: [startH, endH] },
+            { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+          anim.onfinish = () => {
+            details.style.height = '';
+            details.style.overflow = '';
+            isExpanding = false;
+            anim = null;
+          };
+          anim.oncancel = () => { isExpanding = false; };
+        } else if (isExpanding || details.open) {
+          isExpanding = false;
+          isClosing = true;
+          const startH = `${details.offsetHeight}px`;
+          const endH = `${summary.offsetHeight}px`;
+          if (anim) anim.cancel();
+          anim = details.animate(
+            { height: [startH, endH] },
+            { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+          anim.onfinish = () => {
+            details.open = false;
+            details.style.height = '';
+            details.style.overflow = '';
+            isClosing = false;
+            anim = null;
+          };
+          anim.oncancel = () => { isClosing = false; };
+        }
+      });
+    });
+  }
 })();
