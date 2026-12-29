@@ -766,7 +766,14 @@
     bookingSuccess.hidden = false;
     successMeta.textContent = `${record.box_name || getBox(record.box_id).label} · ${record.service_name} · ${formatShortDate(record.booking_date)} в ${record.slot_time} · ${formatRub(record.price_rub)}`;
     successNote.textContent = note;
-    successTgLink.href = TELEGRAM_URL;
+    const botUsername = String(CONFIG.botUsername || '').trim();
+    if (record.id && botUsername) {
+      successTgLink.href = `https://t.me/${botUsername}?start=cw_${record.id}`;
+      successTgLink.textContent = 'Получить напоминание в боте';
+    } else {
+      successTgLink.href = TELEGRAM_URL;
+      successTgLink.textContent = 'Открыть Telegram';
+    }
   }
 
   newBookingBtn.addEventListener('click', () => {
