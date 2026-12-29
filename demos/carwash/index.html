@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Автомойка КОНТУР в Луганске: онлайн-запись в бокс от 700 ₽</title>
-  <meta name="description" content="Тёплая автомойка на 3 бокса в Луганске. Расчёт цены по типу кузова, двухфазная пена pH 7, осмос без разводов и запись на свободный час без звонков.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312161A'/%3E%3Crect x='4' y='4' width='24' height='24' rx='2' fill='none' stroke='%23FF6B35' stroke-width='2'/%3E%3Cpath d='M9 14c3-2 5 2 8 0s5 2 6 0M9 20c3-2 5 2 8 0s5 2 6 0' fill='none' stroke='%23ECEFF2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Автомойка КОНТУР в Луганске: запись в бокс от 700 ₽</title>
+  <meta name="description" content="Тёплая автомойка на 3 бокса в Луганске. Свободные окна прямо на главном экране, расчёт по типу кузова, двухфазная пена pH 7 и осмос без разводов.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309182B'/%3E%3Cpath d='M7 13.5c3-2 6 2 9 0s6 2 9 0M7 19.5c3-2 6 2 9 0s6 2 9 0' fill='none' stroke='%23C7E832' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
@@ -13,37 +13,29 @@
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Автомойка КОНТУР, на главную">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="32" height="32" rx="3" stroke="#11161B" stroke-width="2"/>
-            <path d="M8 14.5c3.5-2.2 6.5 2.2 10 0s6.5 2.2 10 0" stroke="#C84317" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M8 21.5c3.5-2.2 6.5 2.2 10 0s6.5 2.2 10 0" stroke="#11161B" stroke-width="2" stroke-linecap="round"/>
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#10243E" stroke="#C7E832" stroke-width="2"/>
+            <path d="M8.5 14.5c3-2.2 6 2.2 9.5 0s6.5 2.2 9.5 0" stroke="#C7E832" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8.5 21.5c3-2.2 6 2.2 9.5 0s6.5 2.2 9.5 0" stroke="#F2F7FC" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="brand-stack">
-          <span class="brand-name">КОНТУР</span>
-          <span class="brand-sub">АВТОМОЙКА · 3 БОКСА</span>
-        </span>
+        <span class="brand-name">Контур</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="#prices">РАСЧЁТ И ЦЕНЫ</a>
-        <a href="#result">ДО / ПОСЛЕ</a>
-        <a href="#booking">ЗАПИСЬ</a>
-        <a href="#gallery">БОКСЫ</a>
-        <a href="#contacts">КОНТАКТЫ</a>
+        <a href="#result">До / После</a>
+        <a href="#builder">Собрать мойку</a>
+        <a href="#bays">Боксы</a>
+        <a href="#visit">Как проехать</a>
       </nav>
 
       <div class="header-actions">
-        <span id="header-status" class="header-status" title="Режим работы 08:00-22:00">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="header-status-text">08:00-22:00</span>
-        </span>
         <a id="header-phone" href="tel:+79592401800" class="header-phone">+7 (959) 240-18-00</a>
-        <a href="#booking" class="btn btn-accent header-cta">ЗАПИСАТЬСЯ В БОКС</a>
+        <button type="button" class="btn btn-lime header-cta" data-open-drawer>Записаться · от 700 ₽</button>
         <button
           id="nav-toggle"
           class="nav-toggle"
@@ -53,12 +45,12 @@
           aria-label="Открыть меню навигации"
         >
           <span class="toggle-open" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16"/>
             </svg>
           </span>
           <span class="toggle-close" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18"/>
             </svg>
           </span>
@@ -70,126 +62,61 @@
     <div id="mobile-menu" class="mobile-menu" hidden>
       <div class="container mobile-menu-inner">
         <nav class="mobile-nav" aria-label="Мобильная навигация">
-          <a href="#prices">Расчёт и цены</a>
-          <a href="#result">До / После и боксы</a>
-          <a href="#booking">Запись в бокс</a>
-          <a href="#gallery">Внутри автомойки</a>
-          <a href="#contacts">Контакты</a>
+          <a href="#result">До / После</a>
+          <a href="#builder">Собрать мойку</a>
+          <a href="#bays">Наши 3 бокса</a>
+          <a href="#visit">Вопросы и заезд</a>
         </nav>
-        <a href="#booking" class="btn btn-accent btn-block">ЗАПИСАТЬСЯ В БОКС</a>
+        <button type="button" class="btn btn-lime btn-block" data-open-drawer>Записаться в бокс</button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
     <section id="top" class="hero" aria-labelledby="hero-title">
-      <div class="hero-split">
+      <img
+        class="hero-bg"
+        src="assets/photos/hero-wash.jpg"
+        alt="Автомобиль в тёплом бетонном боксе автомойки КОНТУР под густой пеной и водой"
+        width="1380"
+        height="920"
+        fetchpriority="high"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
         <div class="hero-left">
-          <div class="hero-copy">
-            <p class="hero-eyebrow">ЛУГАНСК · УЛ. ОБОРОННАЯ, 94Б · ЕЖЕДНЕВНО 08:00-22:00</p>
-            <h1 id="hero-title" class="hero-title">Тёплая автомойка на 3 бокса в Луганске от 700 ₽</h1>
-            <p class="hero-lead">Выберите кузов, посчитайте точную сумму заранее и займите свободный час в боксе без очереди и звонков.</p>
-            <div class="hero-actions">
-              <a href="#booking" class="btn btn-accent btn-lg">ЗАПИСАТЬСЯ В БОКС</a>
-              <a href="#prices" class="btn btn-outline btn-lg">РАССЧИТАТЬ ПО КУЗОВУ</a>
-            </div>
-            <p id="hero-live-line" class="hero-live-line">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="hero-live-text">Сейчас открыто · работаем до 22:00</span>
-            </p>
+          <p id="hero-status" class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status-text">Сейчас открыто · Луганск, ул. Оборонная, 94Б</span>
+          </p>
+          <h1 id="hero-title" class="hero-title">
+            Тёплая автомойка в Луганске без очереди <span class="hl-lime">от 700 ₽</span>
+          </h1>
+          <p class="hero-lead">Двухфазная пена pH 7, смыв осмосом без разводов и 3 тёплых бокса с воротами до 2,6 м.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-lime btn-lg" data-open-drawer>Записаться в бокс</button>
+            <a href="#builder" class="btn btn-ghost-light btn-lg">Собрать расчёт</a>
           </div>
         </div>
-        <div class="hero-right">
-          <img
-            class="hero-photo"
-            src="assets/photos/hero-wash.jpg"
-            alt="Тёмный седан в бетонном боксе автомойки КОНТУР под густой пеной и водой"
-            width="1380"
-            height="920"
-            fetchpriority="high"
-          >
-        </div>
-      </div>
 
-      <div class="facts-strip" aria-label="Ключевые факты автомойки">
-        <div class="container facts-grid">
-          <div class="fact-item">
-            <span class="fact-num">3 бокса</span>
-            <span class="fact-label">тёплые посты, ворота 2,6 м</span>
+        <div class="hero-slots-panel" aria-label="Ближайшие свободные окна">
+          <div class="hs-head">
+            <span class="hs-kicker">Ближайшие окна · Бокс 01</span>
+            <span id="hero-slots-date" class="hs-date">Сегодня</span>
           </div>
-          <div class="fact-item">
-            <span class="fact-num">pH 7</span>
-            <span class="fact-label">двухфазная бережная пена</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-num">Осмос</span>
-            <span class="fact-label">финальный смыв без пятен</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-num">Продувка</span>
-            <span class="fact-label">замки, ручки и зеркала сжатым воздухом</span>
-          </div>
+          <div id="hero-slots-grid" class="hs-grid"></div>
+          <button type="button" class="hs-all-btn" data-open-drawer>
+            <span>Все свободные часы и боксы</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <section id="prices" class="section prices-section" aria-labelledby="prices-heading">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">ТОЧНАЯ СМЕТА ЗАРАНЕЕ</p>
-          <h2 id="prices-heading" class="section-title">Расчёт по типу кузова и прайс</h2>
-          <p class="section-sub">Переключите тип автомобиля: все цены в таблице справа пересчитаются автоматически.</p>
-        </div>
-
-        <div class="body-switcher" role="group" aria-label="Тип кузова автомобиля" id="body-switcher"></div>
-
-        <div class="prices-layout">
-          <aside class="calc-panel" aria-labelledby="calc-heading">
-            <div class="calc-tabs" role="tablist" aria-label="Категории услуг" id="cat-tabs"></div>
-
-            <div class="calc-extras">
-              <h3 class="calc-subhead">Дополнительные опции</h3>
-              <div id="extras-list" class="extras-list"></div>
-            </div>
-
-            <div class="calc-summary">
-              <h3 id="calc-heading" class="calc-summary-title">Итог расчёта</h3>
-              <dl class="calc-dl">
-                <div>
-                  <dt>Кузов</dt>
-                  <dd id="calc-sum-body">Седан / Хэтчбек</dd>
-                </div>
-                <div>
-                  <dt>Услуга</dt>
-                  <dd id="calc-sum-service">Комплекс Кузов + Салон</dd>
-                </div>
-                <div>
-                  <dt>Опции</dt>
-                  <dd id="calc-sum-extras">Без доп. опций</dd>
-                </div>
-                <div>
-                  <dt>Время в боксе</dt>
-                  <dd id="calc-sum-dur">55 мин</dd>
-                </div>
-              </dl>
-              <div class="calc-total-row">
-                <span class="calc-total-label">К оплате после мойки</span>
-                <span id="calc-sum-price" class="calc-total-price">1 500 ₽</span>
-              </div>
-              <button id="calc-to-booking-btn" type="button" class="btn btn-accent btn-lg btn-block">ПЕРЕНЕСТИ В ЗАПИСЬ</button>
-            </div>
-          </aside>
-
-          <div class="price-table-wrap">
-            <div id="price-rows" class="price-rows" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="result" class="section dark-section" aria-labelledby="result-heading">
-      <div class="container result-grid">
-        <div class="result-compare-col">
+    <section id="result" class="section section-navy" aria-labelledby="result-heading">
+      <div class="container result-layout">
+        <div class="result-media">
           <div class="compare-widget" id="compare-widget" style="--pos: 50%;">
             <img
               class="compare-img compare-img-after"
@@ -199,22 +126,22 @@
               height="825"
               loading="lazy"
             >
-            <div class="compare-before-wrap" id="compare-before-wrap">
+            <div class="compare-before-wrap">
               <img
                 class="compare-img compare-img-before"
                 src="assets/photos/before-dirty.jpg"
-                alt="Тот же кроссовер с дорожной грязью и солевым налётом до мойки"
+                alt="Тот же кроссовер в дорожной грязи и солевом налёте до мойки"
                 width="1100"
                 height="825"
                 loading="lazy"
               >
             </div>
-            <span class="compare-badge compare-badge-left">ДО</span>
-            <span class="compare-badge compare-badge-right">ПОСЛЕ</span>
+            <span class="compare-tag compare-tag-left">До мойки</span>
+            <span class="compare-tag compare-tag-right">После осмоса</span>
             <div class="compare-divider" aria-hidden="true">
               <span class="compare-handle">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
-                  <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>
                 </svg>
               </span>
             </div>
@@ -228,264 +155,293 @@
               aria-label="Сравнить кузов до и после мойки"
             >
           </div>
-          <p class="compare-caption">Потяните ползунок влево или вправо, чтобы сравнить арку, порог и лак до и после осмоса.</p>
+          <p class="compare-hint">Двигайте ползунок, чтобы увидеть разницу на арке, пороге и лаке.</p>
         </div>
 
-        <div class="result-info-col">
-          <p class="dark-eyebrow">ДО / ПОСЛЕ И РАБОЧИЕ ПОСТЫ</p>
-          <h2 id="result-heading" class="dark-title">Двухфазный цикл без царапин на лаке</h2>
-          <p class="dark-lead">Сначала бесконтактная пена размягчает песок и соль, затем ручная варежка из микрофибры снимает статическую плёнку. Финальный смыв водой после осмоса не оставляет белых разводов даже на тёмном кузове.</p>
+        <div class="result-copy">
+          <p class="eyebrow-lime">Живой результат</p>
+          <h2 id="result-heading" class="title-light">Как работает двухфазная мойка</h2>
+          <p class="lead-light">Убираем зимний реагент и дорожную плёнку без щёток и круговых царапин на лаке.</p>
 
-          <div class="boxes-list" id="boxes-list">
-            <div class="box-row">
-              <div class="box-row-main">
-                <span class="box-code">БОКС 01</span>
-                <h3 class="box-name">Кузов и экспресс</h3>
-                <p class="box-desc">Быстрый сбив, пена и осмос. Идеально на каждый день.</p>
+          <ol class="cycle-steps">
+            <li>
+              <span class="cycle-num">01</span>
+              <div>
+                <h3>Бесконтактная пена</h3>
+                <p>Размягчает песок, глину и соль на арках, порогах и кузове до первого прикосновения.</p>
               </div>
-              <button type="button" class="btn btn-dark-outline box-cta" data-select-box="box1">ЗАПИСАТЬСЯ В БОКС</button>
-            </div>
-            <div class="box-row">
-              <div class="box-row-main">
-                <span class="box-code">БОКС 02</span>
-                <h3 class="box-name">Комплекс кузов + салон</h3>
-                <p class="box-desc">Пылесос, стёкла изнутри, пороги и сушка турбосушилкой.</p>
+            </li>
+            <li>
+              <span class="cycle-num">02</span>
+              <div>
+                <h3>Ручная варежка pH 7</h3>
+                <p>Деликатный нейтральный шампунь снимает статическую плёнку и бережёт воск и резинки.</p>
               </div>
-              <button type="button" class="btn btn-dark-outline box-cta" data-select-box="box2">ЗАПИСАТЬСЯ В БОКС</button>
-            </div>
-            <div class="box-row">
-              <div class="box-row-main">
-                <span class="box-code">БОКС 03</span>
-                <h3 class="box-name">Уход, воск и бусы до 2,6 м</h3>
-                <p class="box-desc">Высокие ворота, кварцевые составы, антидождь и внедорожники.</p>
+            </li>
+            <li>
+              <span class="cycle-num">03</span>
+              <div>
+                <h3>Осмос и продувка</h3>
+                <p>Деионизированная вода высыхает без белых пятен, замки и зеркала продуваем воздухом.</p>
               </div>
-              <button type="button" class="btn btn-dark-outline box-cta" data-select-box="box3">ЗАПИСАТЬСЯ В БОКС</button>
-            </div>
-          </div>
+            </li>
+          </ol>
+
+          <button type="button" class="btn btn-lime btn-lg" data-open-drawer>Занять бокс</button>
         </div>
       </div>
     </section>
 
-    <section id="booking" class="section booking-section" aria-labelledby="booking-heading">
+    <section id="builder" class="section section-ice" aria-labelledby="builder-heading">
       <div class="container">
-        <div class="section-head booking-head">
+        <div class="builder-head">
           <div>
-            <p class="section-eyebrow">БЕЗ ЗВОНКОВ И ПРЕДОПЛАТЫ</p>
-            <h2 id="booking-heading" class="section-title">Онлайн-запись в бокс</h2>
+            <p class="eyebrow-cobalt">Конструктор стоимости</p>
+            <h2 id="builder-heading" class="title-dark">Соберите мойку под свой автомобиль</h2>
           </div>
-          <p id="mode-badge" class="mode-badge" role="status" aria-live="polite">Проверка расписания...</p>
+          <p class="lead-dark">Цены на всех тарифах меняются мгновенно при выборе кузова. Оплата только после осмотра машины.</p>
         </div>
 
-        <div class="booking-layout">
-          <div class="booking-steps">
-            <div class="step-block">
-              <h3 class="step-heading">1. Бокс</h3>
-              <div id="bk-box-grid" class="option-grid option-grid-boxes" role="group" aria-label="Выбор бокса"></div>
-            </div>
+        <div class="body-grid" id="body-grid" role="group" aria-label="Тип кузова"></div>
 
-            <div class="step-block">
-              <h3 class="step-heading">2. Кузов и услуга</h3>
-              <div id="bk-body-grid" class="option-grid option-grid-bodies" role="group" aria-label="Выбор типа кузова"></div>
-              <div id="bk-service-grid" class="option-grid option-grid-services" role="group" aria-label="Выбор услуги"></div>
-            </div>
+        <div class="filter-bar" role="tablist" aria-label="Фильтр услуг" id="filter-bar"></div>
 
-            <div class="step-block">
-              <div class="step-heading-row">
-                <h3 class="step-heading">3. Дата и время</h3>
-                <span id="slots-status" class="slots-status" aria-live="polite"></span>
-              </div>
-              <div id="date-strip" class="date-strip" role="group" aria-label="Выбор даты"></div>
-              <div id="slots-grid" class="slots-grid" role="group" aria-label="Выбор времени"></div>
-              <p class="slots-hint">Занятые часы закрываются сразу после подтверждения, чтобы два автомобиля не попали в один бокс.</p>
-            </div>
+        <div class="packages-grid" id="packages-grid" aria-live="polite"></div>
+
+        <div class="checkout-bar" aria-label="Итог конструктора">
+          <div class="checkout-extras">
+            <p class="checkout-label">Добавить к мойке</p>
+            <div class="extras-chips" id="extras-chips"></div>
           </div>
-
-          <aside class="summary-panel" aria-labelledby="summary-heading">
-            <h3 id="summary-heading" class="summary-title">Ваша бронь</h3>
-            <dl class="summary-dl">
-              <div>
-                <dt>Бокс</dt>
-                <dd id="sum-box">Бокс 01</dd>
-              </div>
-              <div>
-                <dt>Кузов</dt>
-                <dd id="sum-body">Седан / Хэтчбек</dd>
-              </div>
-              <div>
-                <dt>Услуга</dt>
-                <dd id="sum-service">Комплекс Кузов + Салон</dd>
-              </div>
-              <div>
-                <dt>Опции</dt>
-                <dd id="sum-extras">Без доп. опций</dd>
-              </div>
-              <div>
-                <dt>Когда</dt>
-                <dd id="sum-datetime">Выберите время</dd>
-              </div>
-              <div class="summary-total">
-                <dt>К оплате</dt>
-                <dd id="sum-price">1 500 ₽</dd>
-              </div>
-            </dl>
-
-            <form id="booking-form" class="booking-form" novalidate>
-              <div class="field">
-                <label for="client-name">Имя</label>
-                <input id="client-name" name="client_name" type="text" autocomplete="name" maxlength="80" placeholder="Например, Сергей" required>
-                <p id="err-name" class="field-error" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="client-phone">Телефон</label>
-                <input id="client-phone" name="client_phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (959) 000-00-00" required>
-                <p id="err-phone" class="field-error" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="car-info">Марка или госномер (необязательно)</label>
-                <input id="car-info" name="car_info" type="text" maxlength="80" placeholder="Например, Toyota Camry, чёрная">
-              </div>
-
-              <p id="form-error" class="form-banner-error" role="alert" hidden></p>
-
-              <button id="submit-btn" type="submit" class="btn btn-accent btn-lg btn-block">ЗАПИСАТЬСЯ В БОКС</button>
-              <p class="form-note">Оплата на месте после приёмки автомобиля.</p>
-            </form>
-
-            <div id="booking-success" class="booking-success" role="status" aria-live="polite" hidden>
-              <p class="success-kicker">БОКС ЗАБРОНИРОВАН</p>
-              <h4 id="success-title" class="success-title">Ждём вас в «КОНТУРЕ»</h4>
-              <p id="success-meta" class="success-meta"></p>
-              <p id="success-note" class="success-note"></p>
-              <div class="success-actions">
-                <a id="success-tg-link" class="btn btn-accent btn-block" href="https://t.me/Pingachok23" target="_blank" rel="noopener noreferrer">НАПИСАТЬ В TELEGRAM</a>
-                <button id="new-booking-btn" type="button" class="btn btn-outline btn-block">НОВАЯ ЗАПИСЬ</button>
-              </div>
+          <div class="checkout-total">
+            <div class="checkout-meta">
+              <span id="checkout-summary" class="checkout-summary">Седан · Комплекс Кузов + Салон</span>
+              <span class="checkout-nums">
+                <strong id="checkout-price">1 500 ₽</strong>
+                <span id="checkout-dur">55 мин</span>
+              </span>
             </div>
-          </aside>
-        </div>
-
-        <div id="my-bookings-wrap" class="my-bookings" hidden>
-          <div class="my-bookings-head">
-            <h3 class="my-bookings-title">Ваши записи на этом устройстве</h3>
-            <button id="clear-local-btn" type="button" class="text-btn">Очистить список</button>
+            <button id="checkout-cta" type="button" class="btn btn-lime btn-lg checkout-btn">Записаться · 1 500 ₽</button>
           </div>
-          <ul id="my-bookings-list" class="my-bookings-list"></ul>
         </div>
       </div>
     </section>
 
-    <section id="gallery" class="section gallery-section" aria-labelledby="gallery-heading">
+    <section id="bays" class="section section-navy" aria-labelledby="bays-heading">
       <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">ВНУТРИ АВТОМОЙКИ</p>
-          <h2 id="gallery-heading" class="section-title">Процесс, зона ожидания и результат</h2>
+        <div class="bays-head">
+          <p class="eyebrow-lime">3 рабочих поста</p>
+          <h2 id="bays-heading" class="title-light">Отдельный бокс под каждую задачу</h2>
         </div>
 
-        <div class="bento-grid">
-          <figure class="bento-main">
+        <div class="bays-list">
+          <div class="bay-strip">
+            <div class="bay-num">01</div>
+            <div class="bay-info">
+              <h3>Кузов и экспресс</h3>
+              <p>Быстрый сбив, активная пена, арки и осмос. Для тех, кто торопится по делам.</p>
+            </div>
+            <span class="bay-spec">25-40 мин · до 2,2 м</span>
+            <button type="button" class="btn btn-outline-light bay-btn" data-open-drawer data-box="box1">Выбрать время</button>
+          </div>
+
+          <div class="bay-strip">
+            <div class="bay-num">02</div>
+            <div class="bay-info">
+              <h3>Комплекс кузов + салон</h3>
+              <p>Пылесос, стёкла изнутри, пороги, матовый пластик и сушка турбосушилкой.</p>
+            </div>
+            <span class="bay-spec">55-75 мин · до 2,2 м</span>
+            <button type="button" class="btn btn-outline-light bay-btn" data-open-drawer data-box="box2">Выбрать время</button>
+          </div>
+
+          <div class="bay-strip">
+            <div class="bay-num">03</div>
+            <div class="bay-info">
+              <h3>Воск, уход и бусы до 2,6 м</h3>
+              <p>Высокие ворота для внедорожников, пикапов и минивэнов, кварц и антидождь.</p>
+            </div>
+            <span class="bay-spec">45-90 мин · до 2,6 м</span>
+            <button type="button" class="btn btn-outline-light bay-btn" data-open-drawer data-box="box3">Выбрать время</button>
+          </div>
+        </div>
+
+        <div class="diptych">
+          <figure class="diptych-item diptych-wide">
             <div class="photo-frame">
-              <img src="assets/photos/process-foam.jpg" alt="Бережная ручная мойка двери автомобиля варежкой из микрофибры и пеной" width="1100" height="825" loading="lazy">
+              <img src="assets/photos/process-foam.jpg" alt="Бережная ручная мойка кузова варежкой из микрофибры и пеной" width="1100" height="825" loading="lazy">
+              <span class="photo-stamp">Ручная фаза · pH 7</span>
             </div>
-            <figcaption>Ручная фаза варежкой из микрофибры с нейтральным шампунем pH 7.</figcaption>
           </figure>
-
-          <div class="bento-side">
-            <figure class="bento-item">
-              <div class="photo-frame">
-                <img src="assets/photos/lounge-view.jpg" alt="Тёплая зона ожидания с кофе и окном в моечный бокс" width="1100" height="825" loading="lazy">
-              </div>
-              <figcaption>Комната ожидания с кофе и обзором бокса через стекло.</figcaption>
-            </figure>
-
-            <figure class="bento-item">
-              <div class="photo-frame">
-                <img src="assets/photos/after-clean.jpg" alt="Чистый кузов и диски автомобиля после смыва водой после осмоса" width="1100" height="825" loading="lazy">
-              </div>
-              <figcaption>Чистые диски, арки и ровный блеск без разводов после сушки.</figcaption>
-            </figure>
-          </div>
+          <figure class="diptych-item">
+            <div class="photo-frame">
+              <img src="assets/photos/lounge-view.jpg" alt="Зона ожидания с кофе и окном в моечный бокс" width="1100" height="825" loading="lazy">
+              <span class="photo-stamp">Комната ожидания · кофе</span>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="section faq-section" aria-labelledby="faq-heading">
-      <div class="container faq-wrap">
-        <div class="section-head">
-          <p class="section-eyebrow">ЧАСТЫЕ ВОПРОСЫ</p>
-          <h2 id="faq-heading" class="section-title">Перед визитом</h2>
+    <section id="visit" class="section section-ice" aria-labelledby="visit-heading">
+      <div class="container visit-layout">
+        <div class="faq-col">
+          <p class="eyebrow-cobalt">Частые вопросы</p>
+          <h2 id="visit-heading" class="title-dark">Перед приездом</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Нужна ли предоплата за бронь бокса?</summary>
+              <p>Нет. Вы занимаете свободный час без предоплаты и регистрации, оплачиваете работу после осмотра машины.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Сколько времени держится запись, если я в пробке?</summary>
+              <p>Держим бокс за вами 15 минут. Если задерживаетесь сильнее, позвоните или напишите в Telegram, перенесём на ближайший час.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Заедет ли микроавтобус или внедорожник с багажником?</summary>
+              <p>Да, ворота третьего бокса рассчитаны на высоту до 2,6 метра. В конструкторе выберите «Минивэн / Бус до 2,6 м», чтобы увидеть точную цену.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Как бережёте замки и двери в мороз?</summary>
+              <p>После каждой мойки продуваем замки, ручки, зеркала и лючок бака сжатым воздухом. Можно добавить силикон для всех уплотнителей за 200 ₽.</p>
+            </details>
+          </div>
         </div>
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>Сколько времени занимает мойка?</summary>
-            <p>Экспресс-мойка кузова занимает около 25 минут, двухфазная мойка с осмосом 40 минут, комплекс кузов и салон около 55 минут. Если добавляете воск или антидождь, время сразу пересчитывается в калькуляторе.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Что делать, если я опаздываю?</summary>
-            <p>Мы держим забронированный бокс за вами 15 минут. Если задерживаетесь сильнее, просто позвоните или напишите в Telegram, перенесём запись на ближайший свободный час.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Моете ли вы внедорожники, пикапы и микроавтобусы?</summary>
-            <p>Да, бокс 03 оснащён высокими воротами 2,6 метра. В калькуляторе выберите «Внедорожник / Пикап» или «Минивэн / Бус до 2,6 м», чтобы сразу увидеть точную сумму.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Как защищаете замки и резинки зимой?</summary>
-            <p>После каждой мойки продуваем замки, ручки, зеркала и лючок бензобака сжатым воздухом. Дополнительно можно добавить обработку силиконом всех дверных уплотнителей за 200 ₽.</p>
-          </details>
-        </div>
-      </div>
-    </section>
 
-    <section id="contacts" class="section contacts-section" aria-labelledby="contacts-heading">
-      <div class="container contacts-grid">
-        <div>
-          <p class="section-eyebrow">КАК НАС НАЙТИ</p>
-          <h2 id="contacts-heading" class="section-title">Луганск, ул. Оборонная, 94Б</h2>
-          <p class="section-sub">Удобный заезд с первой линии, тёплые боксы и зона ожидания с кофе. Оплата наличными или переводом после осмотра машины.</p>
-          <div class="contacts-actions">
-            <button id="copy-address-btn" type="button" class="btn btn-outline">СКОПИРОВАТЬ АДРЕС</button>
-            <a id="map-link" class="btn btn-outline" href="https://yandex.ru/maps/?text=%D0%9B%D1%83%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%2094%D0%91" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ НА КАРТЕ</a>
+        <aside class="visit-panel" aria-label="Адрес и связь">
+          <p class="eyebrow-lime">Заезд с первой линии</p>
+          <h3 class="visit-addr">Луганск, ул. Оборонная, 94Б</h3>
+          <p class="visit-hours">Ежедневно с 08:00 до 22:00 · 3 тёплых бокса · парковка ожидания</p>
+
+          <a id="visit-phone" href="tel:+79592401800" class="visit-phone">+7 (959) 240-18-00</a>
+
+          <div class="visit-actions">
+            <button type="button" class="btn btn-lime btn-lg btn-block" data-open-drawer>Записаться онлайн</button>
+            <a id="visit-tg" href="https://t.me/Pingachok23" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-lg btn-block">Написать в Telegram</a>
+            <div class="visit-sub-actions">
+              <a id="map-link" href="https://yandex.ru/maps/?text=%D0%9B%D1%83%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%2094%D0%91" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Маршрут</a>
+              <button id="copy-address-btn" type="button" class="btn btn-outline-light">Скопировать адрес</button>
+            </div>
           </div>
+        </aside>
+      </div>
+
+      <div class="container" id="my-bookings-wrap" hidden>
+        <div class="local-bookings">
+          <div class="local-bookings-head">
+            <h3>Ваши записи на этом устройстве</h3>
+            <button id="clear-local-btn" type="button" class="clear-btn">Очистить список</button>
+          </div>
+          <ul id="my-bookings-list" class="local-bookings-list"></ul>
         </div>
-        <dl class="contacts-list">
-          <div>
-            <dt>Телефон</dt>
-            <dd><a id="contact-phone-link" href="tel:+79592401800">+7 (959) 240-18-00</a></dd>
-          </div>
-          <div>
-            <dt>Часы работы</dt>
-            <dd>Ежедневно, 08:00-22:00</dd>
-          </div>
-          <div>
-            <dt>Telegram</dt>
-            <dd><a id="contact-tg-link" href="https://t.me/Pingachok23" target="_blank" rel="noopener noreferrer">@Pingachok23</a></dd>
-          </div>
-          <div>
-            <dt>Ворота бокса 03</dt>
-            <dd>Высота до 2,6 метра</dd>
-          </div>
-        </dl>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-brand">АВТОМОЙКА КОНТУР · ЛУГАНСК · 2026</span>
+      <span class="footer-brand">Автомойка «Контур» · Луганск · 2026</span>
       <nav class="footer-nav" aria-label="Навигация в подвале">
-        <a href="#prices">ЦЕНЫ</a>
-        <a href="#result">ДО / ПОСЛЕ</a>
-        <a href="#booking">ЗАПИСЬ</a>
-        <a href="#contacts">КОНТАКТЫ</a>
-        <a href="#top">НАВЕРХ</a>
+        <a href="#result">До / После</a>
+        <a href="#builder">Калькулятор</a>
+        <a href="#bays">Боксы</a>
+        <a href="#visit">Контакты</a>
+        <a href="#top">Наверх</a>
       </nav>
     </div>
   </footer>
 
-  <div class="mobile-action-bar" role="navigation" aria-label="Быстрые действия">
-    <a id="mob-phone-link" href="tel:+79592401800" class="btn btn-outline mob-bar-btn">ПОЗВОНИТЬ</a>
-    <a href="#booking" class="btn btn-accent mob-bar-btn">ЗАПИСАТЬСЯ</a>
+  <div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+    <a id="mob-phone" href="tel:+79592401800" class="btn btn-outline-light mob-btn">Позвонить</a>
+    <button type="button" class="btn btn-lime mob-btn" data-open-drawer>Записаться</button>
   </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside
+    id="booking-drawer"
+    class="booking-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-head">
+      <div>
+        <p class="drawer-kicker">Онлайн-запись</p>
+        <h2 id="drawer-title" class="drawer-title">Занять время в боксе</h2>
+      </div>
+      <button id="drawer-close" type="button" class="drawer-close" aria-label="Закрыть окно записи">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-order">
+        <div class="drawer-order-info">
+          <strong id="drw-order-title">Комплекс Кузов + Салон</strong>
+          <span id="drw-order-meta">Седан / Хэтчбек · 55 мин</span>
+          <span id="drw-order-extras" class="drawer-order-extras" hidden></span>
+        </div>
+        <div class="drawer-order-right">
+          <span id="drw-order-price" class="drawer-order-price">1 500 ₽</span>
+          <button id="drw-edit-calc" type="button" class="drawer-edit-link">Изменить</button>
+        </div>
+      </div>
+
+      <div id="drawer-form-wrap">
+        <div class="drawer-section">
+          <div class="drawer-label-row">
+            <span class="drawer-label">Выберите бокс</span>
+            <span id="drw-mode-badge" class="drw-mode">Проверка...</span>
+          </div>
+          <div id="drw-box-seg" class="box-seg" role="group" aria-label="Выбор бокса"></div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="drawer-label-row">
+            <span class="drawer-label">Дата и время</span>
+            <span id="drw-slots-status" class="drw-slots-status"></span>
+          </div>
+          <div id="drw-date-strip" class="date-strip" role="group" aria-label="Выбор даты"></div>
+          <div id="drw-slots-grid" class="slots-grid" role="group" aria-label="Выбор времени"></div>
+        </div>
+
+        <form id="booking-form" class="drawer-form" novalidate>
+          <div class="field">
+            <label for="client-name">Ваше имя</label>
+            <input id="client-name" name="client_name" type="text" autocomplete="name" maxlength="80" placeholder="Например, Сергей" required>
+            <p id="err-name" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="client-phone">Телефон</label>
+            <input id="client-phone" name="client_phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (959) 000-00-00" required>
+            <p id="err-phone" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="car-info">Марка или госномер (необязательно)</label>
+            <input id="car-info" name="car_info" type="text" maxlength="80" placeholder="Например, Kia Rio, белая">
+          </div>
+
+          <p id="form-error" class="form-error-banner" role="alert" hidden></p>
+
+          <button id="submit-btn" type="submit" class="btn btn-lime btn-lg btn-block">Подтвердить запись · 1 500 ₽</button>
+          <p class="drawer-note">Без предоплаты. Оплата после приёмки автомобиля.</p>
+        </form>
+      </div>
+
+      <div id="booking-success" class="drawer-success" role="status" aria-live="polite" hidden>
+        <p class="success-kicker">Бокс забронирован</p>
+        <h3 class="success-title">Ждём вас в «Контуре»</h3>
+        <p id="success-meta" class="success-meta"></p>
+        <p id="success-note" class="success-note"></p>
+        <div class="success-actions">
+          <a id="success-tg-link" href="https://t.me/Pingachok23" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-lg btn-block">Открыть Telegram</a>
+          <button id="new-booking-btn" type="button" class="btn btn-outline-light btn-lg btn-block">Сделать ещё запись</button>
+        </div>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>
