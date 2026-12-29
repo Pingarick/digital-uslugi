@@ -806,14 +806,106 @@
     loadHeroSlots();
   });
 
-  // Before / After Slider
+  // Before / After Slider + Mode Switch (Exterior / Interior Detailing)
+  const COMPARE_MODES = {
+    exterior: {
+      afterSrc: 'assets/photos/after-clean.jpg',
+      afterAlt: 'Чистый кузов кроссовера после двухфазной мойки и осмоса',
+      beforeSrc: 'assets/photos/before-dirty.jpg',
+      beforeAlt: 'Тот же кроссовер в дорожной грязи и солевом налёте до мойки',
+      tagLeft: 'До мойки',
+      tagRight: 'После осмоса',
+      hint: 'Двигайте ползунок влево и вправо, чтобы увидеть разницу на арке, пороге и лаке.',
+      heading: 'Как работает двухфазная мойка',
+      lead: 'Убираем зимний реагент и дорожную плёнку без щёток и круговых царапин на лаке.',
+      steps: [
+        ['01', 'Бесконтактная пена', 'Размягчает песок, глину и соль на арках, порогах и кузове до первого прикосновения.'],
+        ['02', 'Ручная варежка pH 7', 'Деликатный нейтральный шампунь снимает статическую плёнку и бережёт воск и резинки.'],
+        ['03', 'Осмос и продувка', 'Деионизированная вода высыхает без белых пятен, замки и зеркала продуваем воздухом.'],
+      ],
+    },
+    interior: {
+      afterSrc: 'assets/photos/interior-after.jpg',
+      afterAlt: 'Чистый салон автомобиля после химчистки и матовой пропитки пластика',
+      beforeSrc: 'assets/photos/interior-before.jpg',
+      beforeAlt: 'Тот же салон до химчистки с песком на ковриках, пылью и пятнами',
+      tagLeft: 'До химчистки',
+      tagRight: 'После химчистки',
+      hint: 'Двигайте ползунок, чтобы сравнить коврики, сиденья и консоль до и после глубокой чистки.',
+      heading: 'Как проходит химчистка салона',
+      lead: 'Возвращаем чистоту без липкого блеска и резкого запаха химии: безопасно для кожи, ткани и детей.',
+      steps: [
+        ['01', 'Сухая уборка и продувка', 'Убираем мусор, пылесосим пол и стыки, выдуваем песок из салазок и воздуховодов.'],
+        ['02', 'Экстрактор и деликатная химия', 'Глубоко вымываем пятна и разводы из ткани и ковриков составами с нейтральным pH.'],
+        ['03', 'Сушка и матовый пластик', 'Просушиваем салон тёплым потоком и защищаем панели матовой пропиткой без жирного глянца.'],
+      ],
+    },
+  };
+
   const compareWidget = document.getElementById('compare-widget');
   const compareRange = document.getElementById('compare-range');
+  const compareImgAfter = document.getElementById('compare-img-after');
+  const compareImgBefore = document.getElementById('compare-img-before');
+  const compareTagLeft = document.getElementById('compare-tag-left');
+  const compareTagRight = document.getElementById('compare-tag-right');
+  const compareHint = document.getElementById('compare-hint');
+  const resultHeading = document.getElementById('result-heading');
+  const resultLead = document.getElementById('result-lead');
+  const cycleSteps = document.getElementById('cycle-steps');
+  const compareTabs = Array.from(document.querySelectorAll('.compare-tab'));
+
   if (compareWidget && compareRange) {
     const syncCompare = () => compareWidget.style.setProperty('--pos', `${compareRange.value}%`);
     compareRange.addEventListener('input', syncCompare);
     compareRange.addEventListener('change', syncCompare);
     syncCompare();
+
+    const setCompareMode = (modeKey) => {
+      const mode = COMPARE_MODES[modeKey];
+      if (!mode) return;
+      compareWidget.classList.toggle('is-interior', modeKey === 'interior');
+      compareTabs.forEach((tab) => {
+        const active = tab.getAttribute('data-compare-mode') === modeKey;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      if (compareImgAfter) {
+        compareImgAfter.src = mode.afterSrc;
+        compareImgAfter.alt = mode.afterAlt;
+      }
+      if (compareImgBefore) {
+        compareImgBefore.src = mode.beforeSrc;
+        compareImgBefore.alt = mode.beforeAlt;
+      }
+      if (compareTagLeft) compareTagLeft.textContent = mode.tagLeft;
+      if (compareTagRight) compareTagRight.textContent = mode.tagRight;
+      if (compareHint) compareHint.textContent = mode.hint;
+      if (resultHeading) resultHeading.textContent = mode.heading;
+      if (resultLead) resultLead.textContent = mode.lead;
+      if (cycleSteps) {
+        cycleSteps.innerHTML = mode.steps
+          .map(([num, title, text]) => `<li><span class="cycle-num">${num}</span><h3>${title}</h3><p>${text}</p></li>`)
+          .join('');
+      }
+      compareRange.value = '50';
+      syncCompare();
+    };
+
+    compareTabs.forEach((tab, idx) => {
+      tab.tabIndex = idx === 0 ? 0 : -1;
+      tab.addEventListener('click', () => {
+        setCompareMode(tab.getAttribute('data-compare-mode'));
+      });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const next = compareTabs[(idx + dir + compareTabs.length) % compareTabs.length];
+          setCompareMode(next.getAttribute('data-compare-mode'));
+          next.focus();
+        }
+      });
+    });
   }
 
   // Mobile Menu

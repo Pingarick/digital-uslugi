@@ -751,7 +751,7 @@ input {
   max-width: 46ch;
 }
 
-/* Section 2: Full-width panoramic Before / After + horizontal 3-step row */
+/* Section 2: Full-width Before / After switcher + horizontal 3-step row */
 .result-layout {
   display: flex;
   flex-direction: column;
@@ -762,6 +762,49 @@ input {
   .result-layout {
     gap: 34px;
   }
+}
+
+.compare-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.compare-top-bar .eyebrow-accent {
+  margin: 0;
+}
+
+.compare-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compare-tab {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid #2A3B52;
+  border-radius: var(--radius-btn);
+  background-color: var(--dark-panel);
+  color: var(--light-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.compare-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.compare-tab[aria-selected="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .compare-widget {
@@ -777,8 +820,8 @@ input {
 
 @media (min-width: 820px) {
   .compare-widget {
-    aspect-ratio: 21 / 9;
-    max-height: 520px;
+    aspect-ratio: 16 / 9;
+    max-height: 640px;
   }
 }
 
@@ -790,6 +833,10 @@ input {
   object-fit: cover;
   object-position: center 62%;
   pointer-events: none;
+}
+
+.compare-widget.is-interior .compare-img {
+  object-position: center 88%;
 }
 
 .compare-before-wrap {

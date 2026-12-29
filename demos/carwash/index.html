@@ -6,9 +6,9 @@
   <title>Автомойка КОНТУР в Луганске: запись в бокс от 700 ₽</title>
   <meta name="description" content="Тёплая автомойка на 3 бокса в Луганске. Свободные окна прямо на главном экране, расчёт по типу кузова, двухфазная пена pH 7 и осмос без разводов.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0E13'/%3E%3Cpath d='M7 13.5c3-2 6 2 9 0s6 2 9 0M7 19.5c3-2 6 2 9 0s6 2 9 0' fill='none' stroke='%2322B8FF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="config.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="config.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -119,8 +119,17 @@
     <section id="result" class="section section-dark" aria-labelledby="result-heading">
       <div class="container result-layout">
         <div class="result-media">
+          <div class="compare-top-bar">
+            <span class="eyebrow-accent">Живой результат до и после</span>
+            <div class="compare-switch" role="tablist" aria-label="Выбор сравнения">
+              <button type="button" class="compare-tab" role="tab" aria-selected="true" data-compare-mode="exterior">Кузов и арки</button>
+              <button type="button" class="compare-tab" role="tab" aria-selected="false" data-compare-mode="interior">Химчистка салона</button>
+            </div>
+          </div>
+
           <div class="compare-widget" id="compare-widget" style="--pos: 50%;">
             <img
+              id="compare-img-after"
               class="compare-img compare-img-after"
               src="assets/photos/after-clean.jpg"
               alt="Чистый кузов кроссовера после двухфазной мойки и осмоса"
@@ -130,6 +139,7 @@
             >
             <div class="compare-before-wrap">
               <img
+                id="compare-img-before"
                 class="compare-img compare-img-before"
                 src="assets/photos/before-dirty.jpg"
                 alt="Тот же кроссовер в дорожной грязи и солевом налёте до мойки"
@@ -138,8 +148,8 @@
                 loading="lazy"
               >
             </div>
-            <span class="compare-tag compare-tag-left">До мойки</span>
-            <span class="compare-tag compare-tag-right">После осмоса</span>
+            <span id="compare-tag-left" class="compare-tag compare-tag-left">До мойки</span>
+            <span id="compare-tag-right" class="compare-tag compare-tag-right">После осмоса</span>
             <div class="compare-divider" aria-hidden="true">
               <span class="compare-handle">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -154,21 +164,20 @@
               min="0"
               max="100"
               value="50"
-              aria-label="Сравнить кузов до и после мойки"
+              aria-label="Сравнить до и после"
             >
           </div>
-          <p class="compare-hint">Двигайте ползунок влево и вправо, чтобы увидеть разницу на арке, пороге и лаке.</p>
+          <p id="compare-hint" class="compare-hint">Двигайте ползунок влево и вправо, чтобы увидеть разницу на арке, пороге и лаке.</p>
         </div>
 
         <div class="result-bottom">
           <div class="result-intro">
-            <p class="eyebrow-accent">Живой результат</p>
             <h2 id="result-heading" class="title-light">Как работает двухфазная мойка</h2>
-            <p class="lead-light">Убираем зимний реагент и дорожную плёнку без щёток и круговых царапин на лаке.</p>
+            <p id="result-lead" class="lead-light">Убираем зимний реагент и дорожную плёнку без щёток и круговых царапин на лаке.</p>
             <button type="button" class="btn btn-accent btn-lg" data-open-drawer>Занять бокс</button>
           </div>
 
-          <ol class="cycle-steps">
+          <ol id="cycle-steps" class="cycle-steps">
             <li>
               <span class="cycle-num">01</span>
               <h3>Бесконтактная пена</h3>
