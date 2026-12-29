@@ -421,25 +421,25 @@
       directContacts.innerHTML = '';
       const c = DATA.contacts;
 
-      const avito = document.createElement('a');
-      avito.className = 'btn btn-primary btn-lg';
-      avito.href = c.avitoUrl || '#request';
       if (c.avitoUrl) {
+        const avito = document.createElement('a');
+        avito.className = 'btn btn-primary btn-lg';
+        avito.href = c.avitoUrl;
         avito.target = '_blank';
         avito.rel = 'noopener noreferrer';
+        avito.textContent = c.avitoLabel;
+        directContacts.appendChild(avito);
       }
-      avito.textContent = c.avitoLabel;
-      directContacts.appendChild(avito);
 
-      const tg = document.createElement('a');
-      tg.className = 'btn btn-secondary btn-lg';
-      tg.href = c.telegramUrl || '#request';
       if (c.telegramUrl) {
+        const tg = document.createElement('a');
+        tg.className = c.avitoUrl ? 'btn btn-secondary btn-lg' : 'btn btn-primary btn-lg';
+        tg.href = c.telegramUrl;
         tg.target = '_blank';
         tg.rel = 'noopener noreferrer';
+        tg.textContent = c.telegramLabel;
+        directContacts.appendChild(tg);
       }
-      tg.textContent = c.telegramLabel;
-      directContacts.appendChild(tg);
 
       if (c.phoneDisplay && c.phoneHref) {
         const phone = document.createElement('a');

@@ -1653,42 +1653,6 @@ textarea {
   margin-top: 20px;
 }
 
-/* Thin mobile sticky action bar */
-.mobile-action-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 55;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background-color: rgba(14, 12, 10, 0.96);
-  border-top: 1px solid var(--line-strong);
-}
-
-.mob-bar-btn {
-  min-height: 44px;
-  padding: 0 10px;
-}
-
-.mobile-action-bar .btn-outline {
-  background-color: var(--surface);
-}
-
-@media (max-width: 779px) {
-  body {
-    padding-bottom: 66px;
-  }
-}
-
-@media (min-width: 780px) {
-  .mobile-action-bar {
-    display: none;
-  }
-}
-
 /* Price list v2: groups, descriptions, included chips, featured combo */
 .price-list {
   display: flex;
