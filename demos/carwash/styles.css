@@ -1644,38 +1644,6 @@ input {
   color: var(--accent);
 }
 
-/* Mobile bottom bar */
-.mobile-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 55;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background-color: var(--dark);
-  border-top: 1px solid var(--dark-line);
-}
-
-.mob-btn {
-  min-height: 44px;
-  padding: 0 12px;
-}
-
-@media (max-width: 779px) {
-  body {
-    padding-bottom: 68px;
-  }
-}
-
-@media (min-width: 780px) {
-  .mobile-bar {
-    display: none;
-  }
-}
-
 /* Slide-over Booking Drawer */
 .drawer-backdrop {
   position: fixed;

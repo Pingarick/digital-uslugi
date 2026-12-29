@@ -958,11 +958,11 @@
   updateShopStatus();
 
   if (CONFIG.phoneDisplay && CONFIG.phoneHref) {
-    ['header-phone', 'visit-phone', 'mob-phone'].forEach((id) => {
+    ['header-phone', 'visit-phone'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.href = CONFIG.phoneHref;
-      if (id !== 'mob-phone') el.textContent = CONFIG.phoneDisplay;
+      el.textContent = CONFIG.phoneDisplay;
     });
   }
   const visitTg = document.getElementById('visit-tg');
