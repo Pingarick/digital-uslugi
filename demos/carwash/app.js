@@ -127,7 +127,7 @@
 
   // State
   let selectedBodyId = 'sedan';
-  let selectedFilter = 'all';
+  let selectedFilter = window.innerWidth < 780 ? 'complex' : 'all';
   let selectedServiceId = 'complex';
   let selectedExtras = new Set();
   let selectedBoxId = 'box1';
@@ -849,13 +849,11 @@
   function updateShopStatus() {
     const hour = new Date(Date.now() + 3 * 60 * 60 * 1000).getUTCHours();
     const isOpen = hour >= 8 && hour < 22;
-    const hs = document.getElementById('hero-status');
-    const hst = document.getElementById('hero-status-text');
-    if (hs && hst) {
-      hs.classList.toggle('is-closed', !isOpen);
-      hst.textContent = isOpen
-        ? 'Сейчас открыто · Луганск, ул. Оборонная, 94Б'
-        : 'Сейчас закрыто · откроемся в 08:00';
+    const line = document.getElementById('hero-meta-line');
+    const txt = document.getElementById('hero-meta-status');
+    if (line && txt) {
+      line.classList.toggle('is-closed', !isOpen);
+      txt.textContent = isOpen ? 'Сейчас открыто до 22:00' : 'Сейчас закрыто · откроемся в 08:00';
     }
   }
   updateShopStatus();
@@ -1052,7 +1050,7 @@
     }
 
     markReveal('.result-media');
-    markReveal('.result-copy', 80, 120);
+    markReveal('.result-bottom', 80, 120);
     markReveal('.builder-head');
     markReveal('.body-grid');
     markReveal('.packages-grid');
