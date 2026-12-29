@@ -1045,7 +1045,7 @@
         if (document.body.classList.contains('drawer-open')) return;
         if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
         const t = e.target;
-        if (t && t.closest && t.closest('select, input[type="range"], [data-native-scroll]')) return;
+        if (t && t.closest && t.closest('select, textarea, [data-native-scroll]')) return;
         e.preventDefault();
         const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
         if (!rafId) {
