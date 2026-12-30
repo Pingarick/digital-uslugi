@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Жар и Тесто: мобильное приложение заказа</title>
-  <meta name="description" content="Мобильное приложение и Telegram Mini App пиццерии Жар и Тесто: быстрый заказ, корзина и статус приготовления.">
-  <meta name="theme-color" content="#B4472F">
+  <meta name="description" content="Мобильное приложение и Telegram Mini App пиццерии Жар и Тесто: акции, конструктор пиццы с допами, корзина и статус заказа.">
+  <meta name="theme-color" content="#181310">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="miniapp.css?v=2">
-  <script src="config.js?v=2" defer></script>
-  <script src="menu-data.js?v=2" defer></script>
-  <script src="miniapp.js?v=2" defer></script>
+  <link rel="stylesheet" href="miniapp.css?v=3">
+  <script src="config.js?v=3" defer></script>
+  <script src="menu-data.js?v=3" defer></script>
+  <script src="miniapp.js?v=3" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -26,10 +26,10 @@
     <header class="app-header">
       <div class="app-brand-row">
         <div class="app-brand">
-          <img src="assets/icon.svg" alt="" width="30" height="30">
+          <img src="assets/icon.svg" alt="" width="32" height="32">
           <div>
             <h1>Жар и Тесто</h1>
-            <p id="app-eta-line">Доставка 40-45 мин · Луганск</p>
+            <p id="app-eta-line">Центр · 40-45 мин</p>
           </div>
         </div>
         <a href="tel:+79590000000" class="app-call-btn" aria-label="Позвонить на кухню">Звонок</a>
@@ -52,6 +52,33 @@
     <main class="app-main">
       <!-- Tab 1: Menu -->
       <section class="app-view is-active" id="view-menu" aria-label="Меню">
+        <div class="promo-strip" aria-label="Акции и подборки">
+          <button type="button" class="story-card" id="story-combo">
+            <img src="assets/photos/combo-hit.jpg" alt="">
+            <div class="story-scrim"></div>
+            <div class="story-copy">
+              <span>Сет дня</span>
+              <strong>2 пиццы + фокачча · 1 490 ₽</strong>
+            </div>
+          </button>
+          <button type="button" class="story-card is-tomato" id="story-promo">
+            <img src="assets/photos/dough-craft.jpg" alt="">
+            <div class="story-scrim is-warm"></div>
+            <div class="story-copy">
+              <span>Промокод</span>
+              <strong>ПЕЧЬ10 · скидка -10%</strong>
+            </div>
+          </button>
+          <button type="button" class="story-card" id="story-pickup">
+            <img src="assets/photos/oven-kitchen.jpg" alt="">
+            <div class="story-scrim"></div>
+            <div class="story-copy">
+              <span>Самовывоз -10%</span>
+              <strong>Готово через 20 мин</strong>
+            </div>
+          </button>
+        </div>
+
         <div class="app-cats" id="app-cats" role="tablist" aria-label="Категории"></div>
         <div class="app-dish-list" id="app-dish-list"></div>
       </section>
@@ -116,7 +143,7 @@
       <section class="app-view" id="view-order" aria-label="Статус заказа" hidden>
         <h2 class="view-title">Текущий заказ</h2>
         <div id="app-order-empty" class="app-empty">
-          <p>Вы ещё не оформили заказ в этом браузере. Как только отправите корзину, здесь появится номер и этап приготовления.</p>
+          <p>Вы ещё не оформили заказ. Как только отправите корзину, здесь появится номер и этап приготовления.</p>
           <button type="button" class="btn-primary" id="app-empty-order-menu">Открыть меню</button>
         </div>
         <div id="app-order-card" class="app-order-card" hidden>
@@ -127,14 +154,12 @@
             </div>
             <span class="app-order-eta" id="ord-eta">40-45 мин</span>
           </div>
-
-          <ol class="app-timeline" id="ord-timeline">
+          <ol class="app-timeline">
             <li class="is-done">Заказ принят на кухню</li>
             <li class="is-current">Раскатываем тесто и ставим в печь 380 °C</li>
             <li>Упаковка в термосумку</li>
             <li>Передан курьеру / готов к выдаче</li>
           </ol>
-
           <div class="app-order-meta" id="ord-meta"></div>
           <div class="app-order-actions">
             <a href="tel:+79590000000" class="btn-soft btn-block">Позвонить на кухню</a>
@@ -143,6 +168,29 @@
         </div>
       </section>
     </main>
+
+    <!-- Bottom sheet for dish customization -->
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+    <div class="dish-sheet" id="dish-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-head">
+        <h2 id="sheet-title">Блюдо</h2>
+        <button type="button" class="sheet-close" id="sheet-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="sheet-body">
+        <img id="sheet-img" src="" alt="" width="400" height="260">
+        <p id="sheet-desc" class="sheet-desc"></p>
+        <div id="sheet-vars" class="app-vars"></div>
+        <div id="sheet-addons-wrap">
+          <p class="sheet-addons-title">Добавить к пицце</p>
+          <div id="sheet-addons" class="sheet-addons"></div>
+        </div>
+        <button type="button" class="btn-primary btn-block" id="sheet-add-btn">
+          Добавить · <span class="mono" id="sheet-price">0 ₽</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="app-toast" id="app-toast" role="status" aria-live="polite" hidden></div>
 
     <nav class="app-tabbar" aria-label="Навигация приложения">
       <button type="button" class="tab-item is-active" data-tab="menu">

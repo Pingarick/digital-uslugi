@@ -5,19 +5,23 @@
   const DATA = window.FOOD_DATA;
   if (!DATA) return;
 
-  const { CartStore, CATEGORIES, TAG_FILTERS, ZONES, MENU_ITEMS, fmtRub, variantFor, liveKitchenStatus, submitFoodOrder } = DATA;
+  const { CartStore, CATEGORIES, TAG_FILTERS, ADDONS, ZONES, MENU_ITEMS, fmtRub, itemById, variantFor, addonById, liveKitchenStatus, submitFoodOrder } = DATA;
 
   let activeCat = 'all';
   let activeTag = 'all';
   const selectedVariant = {};
   let deferredInstallPrompt = null;
   let lastFocused = null;
+  let toastTimer = null;
+
+  let modalItemId = null;
+  let modalVariantId = null;
+  let modalAddons = new Set();
 
   MENU_ITEMS.forEach((item) => {
     selectedVariant[item.id] = item.variants[0].id;
   });
 
-  // Elements
   const statusWrap = document.getElementById('kitchen-status');
   const statusText = document.getElementById('kitchen-status-text');
   const headerCartCount = document.getElementById('header-cart-count');
@@ -27,9 +31,9 @@
   const cartDrawer = document.getElementById('cart-drawer');
   const navToggle = document.getElementById('nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
+  const toastEl = document.getElementById('site-toast');
 
   const heroZones = document.getElementById('hero-zones');
-  const heroWindowGrid = document.getElementById('hero-window-grid');
   const catTabs = document.getElementById('cat-tabs');
   const tagChips = document.getElementById('tag-chips');
   const menuGrid = document.getElementById('menu-grid');
@@ -78,8 +82,28 @@
   const successDesc = document.getElementById('success-desc');
   const successCloseBtn = document.getElementById('success-close-btn');
 
+  const dishBackdrop = document.getElementById('dish-backdrop');
+  const dishModal = document.getElementById('dish-modal');
+  const dishModalClose = document.getElementById('dish-modal-close');
+  const dishModalImg = document.getElementById('dish-modal-img');
+  const dishModalTitle = document.getElementById('dish-modal-title');
+  const dishModalDesc = document.getElementById('dish-modal-desc');
+  const dishModalVariants = document.getElementById('dish-modal-variants');
+  const dishModalAddonsWrap = document.getElementById('dish-modal-addons-wrap');
+  const dishModalAddons = document.getElementById('dish-modal-addons');
+  const dishModalAdd = document.getElementById('dish-modal-add');
+  const dishModalPrice = document.getElementById('dish-modal-price');
+
   const pwaInstallBtn = document.getElementById('pwa-install-btn');
   const installHint = document.getElementById('install-hint');
+
+  function showToast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
+  }
 
   function pluralItems(n) {
     const mod10 = n % 10;
@@ -95,16 +119,7 @@
     if (statusWrap) statusWrap.classList.toggle('is-closed', !st.isOpen);
   }
 
-  function makeQtyControl(itemId, variantId, solid = false) {
-    const qty = CartStore.getQty(itemId, variantId);
-    if (qty <= 0) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = solid ? 'add-btn is-solid' : 'add-btn';
-      btn.textContent = '+ В корзину';
-      btn.addEventListener('click', () => CartStore.changeQty(itemId, variantId, 1));
-      return btn;
-    }
+  function makeStepperByKey(key, qty) {
     const wrap = document.createElement('div');
     wrap.className = 'stepper';
     const minus = document.createElement('button');
@@ -112,7 +127,7 @@
     minus.className = 'step-btn';
     minus.setAttribute('aria-label', 'Убрать одну штуку');
     minus.textContent = '-';
-    minus.addEventListener('click', () => CartStore.changeQty(itemId, variantId, -1));
+    minus.addEventListener('click', () => CartStore.changeKeyQty(key, -1));
 
     const val = document.createElement('span');
     val.className = 'stepper-qty';
@@ -123,13 +138,107 @@
     plus.className = 'step-btn';
     plus.setAttribute('aria-label', 'Добавить ещё одну штуку');
     plus.textContent = '+';
-    plus.addEventListener('click', () => CartStore.changeQty(itemId, variantId, 1));
+    plus.addEventListener('click', () => CartStore.changeKeyQty(key, 1));
 
     wrap.append(minus, val, plus);
     return wrap;
   }
 
-  function renderHeroModesAndZones() {
+  function makeQuickControl(itemId, variantId) {
+    const qty = CartStore.getQty(itemId, variantId);
+    if (qty <= 0) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'add-btn';
+      btn.textContent = '+ В корзину';
+      btn.addEventListener('click', () => {
+        CartStore.addItem(itemId, variantId, []);
+        showToast('Добавлено в корзину');
+      });
+      return btn;
+    }
+    return makeStepperByKey(`${itemId}::${variantId}`, qty);
+  }
+
+  // Dish modal
+  function renderDishModal() {
+    const item = itemById(modalItemId);
+    if (!item) return;
+    const activeVar = variantFor(item, modalVariantId);
+    dishModalImg.src = item.photo;
+    dishModalImg.alt = item.name;
+    dishModalTitle.textContent = item.name;
+    dishModalDesc.textContent = item.desc;
+
+    dishModalVariants.innerHTML = '';
+    if (item.variants.length > 1) {
+      const sw = document.createElement('div');
+      sw.className = 'variant-switch';
+      item.variants.forEach((v) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `variant-btn${v.id === activeVar.id ? ' is-active' : ''}`;
+        b.textContent = `${v.label} · ${v.weight}`;
+        b.addEventListener('click', () => {
+          modalVariantId = v.id;
+          renderDishModal();
+        });
+        sw.appendChild(b);
+      });
+      dishModalVariants.appendChild(sw);
+    }
+
+    const canCustomize = Boolean(item.customizable);
+    dishModalAddonsWrap.hidden = !canCustomize;
+    dishModalAddons.innerHTML = '';
+    let addonsSum = 0;
+    if (canCustomize) {
+      ADDONS.forEach((addon) => {
+        const checked = modalAddons.has(addon.id);
+        if (checked) addonsSum += addon.price;
+        const lbl = document.createElement('label');
+        lbl.className = 'addon-row';
+        lbl.innerHTML = `
+          <span class="addon-left">
+            <input type="checkbox" ${checked ? 'checked' : ''}>
+            <span>${addon.name}</span>
+          </span>
+          <span class="mono">+${addon.price} ₽</span>
+        `;
+        lbl.querySelector('input').addEventListener('change', (e) => {
+          if (e.target.checked) modalAddons.add(addon.id);
+          else modalAddons.delete(addon.id);
+          renderDishModal();
+        });
+        dishModalAddons.appendChild(lbl);
+      });
+    }
+
+    dishModalPrice.textContent = fmtRub(activeVar.price + addonsSum);
+  }
+
+  function openDishModal(itemId) {
+    const item = itemById(itemId);
+    if (!item) return;
+    lastFocused = document.activeElement;
+    modalItemId = item.id;
+    modalVariantId = selectedVariant[item.id] || item.variants[0].id;
+    modalAddons = new Set();
+    renderDishModal();
+    dishBackdrop.hidden = false;
+    dishModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    dishModalClose?.focus();
+  }
+
+  function closeDishModal() {
+    dishBackdrop.hidden = true;
+    dishModal.hidden = true;
+    if (cartDrawer.hidden) document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  function renderModesAndZones() {
     const state = CartStore.getState();
     document.querySelectorAll('[data-mode]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.mode === state.fulfillment);
@@ -141,60 +250,11 @@
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = `zone-pill${state.zoneId === z.id ? ' is-active' : ''}`;
-        pill.textContent = `${z.short} · ${z.eta}`;
+        pill.textContent = `${z.short} · ${z.eta} · от ${fmtRub(z.freeFrom)}`;
         pill.addEventListener('click', () => CartStore.setZone(z.id));
         heroZones.appendChild(pill);
       });
     }
-  }
-
-  function renderHeroWindow() {
-    if (!heroWindowGrid) return;
-    heroWindowGrid.innerHTML = '';
-    const featured = MENU_ITEMS.find((i) => i.featured);
-    const hits = MENU_ITEMS.filter((i) => i.heroSlot).sort((a, b) => a.heroSlot - b.heroSlot);
-    const cards = [featured, ...hits].filter(Boolean);
-
-    cards.forEach((item) => {
-      const variant = item.variants[item.variants.length - 1] || item.variants[0];
-      const article = document.createElement('article');
-      article.className = `window-card${item.featured ? ' is-featured' : ''}`;
-
-      const media = document.createElement('div');
-      media.className = 'window-media';
-      const img = document.createElement('img');
-      img.src = item.photo;
-      img.alt = item.name;
-      img.width = item.featured ? 900 : 750;
-      img.height = item.featured ? 675 : 560;
-      if (item.featured) img.setAttribute('fetchpriority', 'high');
-      media.appendChild(img);
-
-      const tag = document.createElement('span');
-      tag.className = 'window-tag';
-      tag.textContent = item.featured ? 'Сет дня' : 'Хит печи';
-      media.appendChild(tag);
-
-      const body = document.createElement('div');
-      body.className = 'window-body';
-      const copy = document.createElement('div');
-      const heading = document.createElement(item.featured ? 'h2' : 'h3');
-      heading.textContent = item.name;
-      const p = document.createElement('p');
-      p.textContent = item.desc;
-      copy.append(heading, p);
-
-      const foot = document.createElement('div');
-      foot.className = 'window-foot';
-      const price = document.createElement('div');
-      price.className = 'price-block';
-      price.innerHTML = `<span class="price-main">${fmtRub(variant.price)}</span><span class="price-weight">${variant.label} · ${variant.weight}</span>`;
-      foot.append(price, makeQtyControl(item.id, variant.id, Boolean(item.featured)));
-
-      body.append(copy, foot);
-      article.append(media, body);
-      heroWindowGrid.appendChild(article);
-    });
   }
 
   function renderMenuControls() {
@@ -222,8 +282,7 @@
             activeCat = CATEGORIES[next].id;
             renderMenuControls();
             renderMenuGrid();
-            const target = catTabs.querySelectorAll('[role="tab"]')[next];
-            if (target) target.focus();
+            catTabs.querySelectorAll('[role="tab"]')[next]?.focus();
           }
         });
         catTabs.appendChild(btn);
@@ -269,15 +328,12 @@
       const card = document.createElement('article');
       card.className = 'dish-card';
 
-      const media = document.createElement('div');
-      media.className = 'dish-media';
-      const img = document.createElement('img');
-      img.src = item.photo;
-      img.alt = item.name;
-      img.width = 750;
-      img.height = 560;
-      img.loading = 'lazy';
-      media.appendChild(img);
+      const mediaBtn = document.createElement('button');
+      mediaBtn.type = 'button';
+      mediaBtn.className = 'dish-media-btn';
+      mediaBtn.setAttribute('aria-label', `Открыть ${item.name}`);
+      mediaBtn.addEventListener('click', () => openDishModal(item.id));
+      mediaBtn.innerHTML = `<img src="${item.photo}" alt="${item.name}" width="750" height="560" loading="lazy">`;
 
       if (item.tags.length) {
         const badges = document.createElement('div');
@@ -288,18 +344,28 @@
           b.textContent = tag === 'hit' ? 'Хит' : tag === 'spicy' ? 'Острое' : 'Без мяса';
           badges.appendChild(b);
         });
-        media.appendChild(badges);
+        mediaBtn.appendChild(badges);
       }
 
       const body = document.createElement('div');
       body.className = 'dish-body';
-      const title = document.createElement('h3');
-      title.className = 'dish-title';
-      title.textContent = item.name;
+      const titleBtn = document.createElement('button');
+      titleBtn.type = 'button';
+      titleBtn.className = 'dish-title-btn';
+      titleBtn.textContent = item.name;
+      titleBtn.addEventListener('click', () => openDishModal(item.id));
+
       const desc = document.createElement('p');
       desc.className = 'dish-desc';
       desc.textContent = item.desc;
-      body.append(title, desc);
+      body.append(titleBtn, desc);
+
+      if (item.customizable) {
+        const hint = document.createElement('span');
+        hint.className = 'dish-custom-hint';
+        hint.textContent = 'Можно добавить сырный бортик и допы';
+        body.appendChild(hint);
+      }
 
       if (item.variants.length > 1) {
         const sw = document.createElement('div');
@@ -323,10 +389,10 @@
       const priceBlock = document.createElement('div');
       priceBlock.className = 'price-block';
       priceBlock.innerHTML = `<span class="price-main">${fmtRub(activeVar.price)}</span><span class="price-weight">${activeVar.label} · ${activeVar.weight}</span>`;
-      foot.append(priceBlock, makeQtyControl(item.id, activeVar.id, false));
+      foot.append(priceBlock, makeQuickControl(item.id, activeVar.id));
       body.appendChild(foot);
 
-      card.append(media, body);
+      card.append(mediaBtn, body);
       menuGrid.appendChild(card);
     });
   }
@@ -385,7 +451,7 @@
     if (drawerFreeFill) drawerFreeFill.style.width = `${sum.freePct}%`;
     if (drawerFreeText) {
       drawerFreeText.textContent = sum.freeLeft === 0 && sum.subtotal > 0
-        ? 'Поздравляем, доставка бесплатная'
+        ? 'Доставка бесплатная'
         : `Добавьте на ${fmtRub(sum.freeLeft || sum.zone.freeFrom)} для бесплатной доставки`;
     }
 
@@ -405,12 +471,13 @@
             <div>
               <div class="cart-row-name">${r.name}</div>
               <div class="cart-row-meta">${r.variantLabel} · ${r.weight}</div>
+              ${r.addonsText ? `<div class="cart-row-addons">+ ${r.addonsText}</div>` : ''}
             </div>
             <div>
               <div class="cart-row-price">${fmtRub(r.lineTotal)}</div>
             </div>
           `;
-          row.lastElementChild.appendChild(makeQtyControl(r.itemId, r.variantId, false));
+          row.lastElementChild.appendChild(makeStepperByKey(r.key, r.qty));
           cartItemsList.appendChild(row);
         });
       }
@@ -419,9 +486,8 @@
     if (utensilsVal) utensilsVal.textContent = String(state.utensils);
     if (promoInput && document.activeElement !== promoInput) promoInput.value = state.promoCode;
     if (promoStatus) {
-      if (!state.promoCode) {
-        promoStatus.hidden = true;
-      } else if (sum.isPickup) {
+      if (!state.promoCode) promoStatus.hidden = true;
+      else if (sum.isPickup) {
         promoStatus.hidden = false;
         promoStatus.classList.remove('is-err');
         promoStatus.textContent = 'При самовывозе уже действует максимальная скидка 10%.';
@@ -468,11 +534,30 @@
     cartBackdrop.hidden = true;
     cartDrawer.hidden = true;
     cartOpenBtn?.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    if (dishModal.hidden) document.body.style.overflow = '';
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
   // Events
+  document.getElementById('hero-combo-add')?.addEventListener('click', () => {
+    CartStore.addItem('combo-duo', 'std', []);
+    showToast('Сет добавлен в корзину');
+  });
+  document.getElementById('apply-promo-shortcut')?.addEventListener('click', () => {
+    CartStore.setFulfillment('delivery');
+    CartStore.setPromo(CONFIG.promoCode || 'ПЕЧЬ10');
+    showToast(`Промокод ${CONFIG.promoCode || 'ПЕЧЬ10'} применён (-10%)`);
+  });
+
+  dishModalClose?.addEventListener('click', closeDishModal);
+  dishBackdrop?.addEventListener('click', closeDishModal);
+  dishModalAdd?.addEventListener('click', () => {
+    if (!modalItemId) return;
+    CartStore.addItem(modalItemId, modalVariantId, Array.from(modalAddons));
+    closeDishModal();
+    showToast('Блюдо добавлено в корзину');
+  });
+
   document.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => CartStore.setFulfillment(btn.dataset.mode));
   });
@@ -490,7 +575,10 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && cartDrawer && !cartDrawer.hidden) closeDrawer();
+    if (e.key === 'Escape') {
+      if (!dishModal.hidden) closeDishModal();
+      else if (!cartDrawer.hidden) closeDrawer();
+    }
   });
 
   navToggle?.addEventListener('click', () => {
@@ -508,7 +596,6 @@
   utensilsMinus?.addEventListener('click', () => CartStore.setUtensils(CartStore.getState().utensils - 1));
   utensilsPlus?.addEventListener('click', () => CartStore.setUtensils(CartStore.getState().utensils + 1));
   orderZone?.addEventListener('change', () => CartStore.setZone(orderZone.value));
-
   promoForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     CartStore.setPromo(promoInput.value);
@@ -516,9 +603,7 @@
 
   checkoutForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!checkoutError) return;
     checkoutError.hidden = true;
-
     const sum = CartStore.getSummary();
     const name = orderName.value.trim();
     const phone = orderPhone.value.trim();
@@ -560,21 +645,17 @@
       checkoutError.hidden = false;
       return;
     }
-
     const ord = result.order;
-    if (cartItemsList) cartItemsList.innerHTML = '';
-    if (cartEmpty) cartEmpty.hidden = true;
-    if (cartExtras) cartExtras.hidden = true;
-    if (orderSuccess) {
-      orderSuccess.hidden = false;
-      successCode.textContent = ord.order_code;
-      successDesc.textContent = ord.demoMode
-        ? `Заказ на сумму ${fmtRub(ord.total_rub)} сохранён локально (демо-режим без сети). Статус можно посмотреть в приложении.`
-        : `Заказ на сумму ${fmtRub(ord.total_rub)} передан на кухню (${ord.zone_name}, ориентир ${ord.eta}).`;
-    }
+    cartItemsList.innerHTML = '';
+    cartEmpty.hidden = true;
+    cartExtras.hidden = true;
+    orderSuccess.hidden = false;
+    successCode.textContent = ord.order_code;
+    successDesc.textContent = ord.demoMode
+      ? `Заказ на сумму ${fmtRub(ord.total_rub)} сохранён локально (демо-режим без сети).`
+      : `Заказ на сумму ${fmtRub(ord.total_rub)} передан на кухню (${ord.zone_name}, ориентир ${ord.eta}).`;
   });
 
-  // PWA install & Service Worker (only on http/https)
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
@@ -595,7 +676,6 @@
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  // Reveal observer with 2.5s safety fallback
   const revealEls = document.querySelectorAll('.rv');
   const showAll = () => revealEls.forEach((el) => el.classList.add('is-visible'));
   if ('IntersectionObserver' in window) {
@@ -613,10 +693,8 @@
     showAll();
   }
 
-  // Sync UI on cart updates
   function syncAll() {
-    renderHeroModesAndZones();
-    renderHeroWindow();
+    renderModesAndZones();
     renderMenuGrid();
     renderCartAndMeters();
   }

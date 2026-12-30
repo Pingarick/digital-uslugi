@@ -1,10 +1,10 @@
-/* Единый каталог блюд, зоны доставки, хранилище корзины и отправка заказа для сайта и Mini App. */
+/* Единый каталог блюд, допы, зоны доставки, хранилище корзины и отправка заказа для сайта и Mini App. */
 (function () {
   'use strict';
 
   const CONFIG = window.FOOD_CONFIG || {};
-  const CART_KEY = 'jt.cart.v1';
-  const LAST_ORDER_KEY = 'jt.last_order.v1';
+  const CART_KEY = 'jt.cart.v2';
+  const LAST_ORDER_KEY = 'jt.last_order.v2';
   const IS_FILE = window.location.protocol === 'file:';
 
   const CATEGORIES = [
@@ -22,6 +22,13 @@
     { id: 'veggie', label: 'Без мяса' },
   ];
 
+  const ADDONS = [
+    { id: 'cheese_crust', name: 'Сырный бортик', price: 120 },
+    { id: 'extra_mozzarella', name: 'Двойная моцарелла', price: 90 },
+    { id: 'jalapeno', name: 'Халапеньо', price: 70 },
+    { id: 'garlic_sauce', name: 'Чесночный соус к бортикам', price: 60 },
+  ];
+
   const ZONES = [
     { id: 'center', name: 'Центр и Коцюбинского', short: 'Центр', eta: '40-45 мин', fee: 150, freeFrom: 1200 },
     { id: 'east', name: 'Восточные кварталы и Городок', short: 'Восток', eta: '50-55 мин', fee: 200, freeFrom: 1500 },
@@ -37,6 +44,7 @@
       photo: 'assets/photos/combo-hit.jpg',
       tags: ['hit'],
       featured: true,
+      customizable: false,
       variants: [{ id: 'std', label: 'на 3-4 чел.', weight: '1 420 г', price: 1490 }],
     },
     {
@@ -46,7 +54,7 @@
       desc: 'Острые ломтики пепперони, моцарелла фьор ди латте, томатный соус, свежий базилик.',
       photo: 'assets/photos/pizza-pepperoni.jpg',
       tags: ['hit', 'spicy'],
-      heroSlot: 1,
+      customizable: true,
       variants: [
         { id: '25', label: '25 см', weight: '410 г', price: 540 },
         { id: '33', label: '33 см', weight: '620 г', price: 790 },
@@ -59,7 +67,7 @@
       desc: 'Сливочный соус, мортаделла, свежая страчателла, дроблёная фисташка и оливковое масло.',
       photo: 'assets/photos/pizza-stracciatella.jpg',
       tags: ['hit'],
-      heroSlot: 2,
+      customizable: true,
       variants: [
         { id: '25', label: '25 см', weight: '430 г', price: 620 },
         { id: '33', label: '33 см', weight: '650 г', price: 890 },
@@ -72,6 +80,7 @@
       desc: 'Моцарелла, горгонзола, чеддер, пармезан, свежемолотый перец и капля цветочного мёда.',
       photo: 'assets/photos/pizza-fourcheese.jpg',
       tags: ['veggie'],
+      customizable: true,
       variants: [
         { id: '25', label: '25 см', weight: '400 г', price: 580 },
         { id: '33', label: '33 см', weight: '610 г', price: 840 },
@@ -84,6 +93,7 @@
       desc: 'Рваная говядина из печи, красный лук, маринованный халапеньо, сыр и томатная база.',
       photo: 'assets/photos/pizza-bbqbeef.jpg',
       tags: ['spicy'],
+      customizable: true,
       variants: [
         { id: '25', label: '25 см', weight: '440 г', price: 650 },
         { id: '33', label: '33 см', weight: '670 г', price: 940 },
@@ -96,6 +106,7 @@
       desc: 'Любая сырная или мясная база 33 см, запечённые крылышки 8 шт. и два морса.',
       photo: 'assets/photos/wings-baked.jpg',
       tags: ['hit'],
+      customizable: false,
       variants: [{ id: 'std', label: 'на 2 чел.', weight: '1 380 г', price: 1290 }],
     },
     {
@@ -105,6 +116,7 @@
       desc: 'Пышная лепёшка из теста 48 часов выдержки с оливковым маслом и крупной морской солью.',
       photo: 'assets/photos/focaccia-rosemary.jpg',
       tags: ['veggie'],
+      customizable: false,
       variants: [
         { id: 'std', label: '4 куска', weight: '260 г', price: 290 },
         { id: 'lg', label: '8 кусков', weight: '510 г', price: 480 },
@@ -117,6 +129,7 @@
       desc: 'Запечены до хрустящей корочки в паприке и мёде. Подаются с соусом ранч.',
       photo: 'assets/photos/wings-baked.jpg',
       tags: ['spicy', 'hit'],
+      customizable: false,
       variants: [
         { id: '6', label: '6 шт.', weight: '320 г', price: 390 },
         { id: '12', label: '12 шт.', weight: '620 г', price: 690 },
@@ -129,6 +142,7 @@
       desc: 'Собственная варка без красителей и лишнего сахара. Подаём охлаждённым в стекле.',
       photo: 'assets/photos/drink-berry.jpg',
       tags: ['veggie'],
+      customizable: false,
       variants: [
         { id: '05', label: '0,5 л', weight: '500 мл', price: 190 },
         { id: '10', label: '1,0 л', weight: '1 000 мл', price: 340 },
@@ -141,6 +155,7 @@
       desc: 'Сырный с травами и чесночно-томатный домашней варки в удобных соусниках.',
       photo: 'assets/photos/focaccia-rosemary.jpg',
       tags: ['veggie'],
+      customizable: false,
       variants: [{ id: 'std', label: '2 × 50 г', weight: '100 г', price: 120 }],
     },
   ];
@@ -158,17 +173,40 @@
     return item.variants.find((v) => v.id === variantId) || item.variants[0] || null;
   }
 
+  function addonById(addonId) {
+    return ADDONS.find((a) => a.id === addonId) || null;
+  }
+
   function zoneById(zoneId) {
     return ZONES.find((z) => z.id === zoneId) || ZONES[0];
   }
 
+  function normalizeAddons(addonIds) {
+    if (!Array.isArray(addonIds)) return [];
+    const seen = new Set();
+    const out = [];
+    addonIds.forEach((raw) => {
+      const id = String(raw || '').trim();
+      if (addonById(id) && !seen.has(id)) {
+        seen.add(id);
+        out.push(id);
+      }
+    });
+    return out.sort();
+  }
+
+  function cartKey(itemId, variantId, addonIds = []) {
+    const clean = normalizeAddons(addonIds);
+    return clean.length ? `${itemId}::${variantId}::${clean.join(',')}` : `${itemId}::${variantId}`;
+  }
+
   function defaultState() {
     return {
-      fulfillment: 'delivery', // 'delivery' | 'pickup'
+      fulfillment: 'delivery',
       zoneId: 'center',
       promoCode: '',
       utensils: 2,
-      items: {}, // { "itemId::variantId": qty }
+      items: {},
     };
   }
 
@@ -228,24 +266,31 @@
     });
   }
 
-  function cartKey(itemId, variantId) {
-    return `${itemId}::${variantId}`;
+  function getQty(itemId, variantId, addonIds = []) {
+    return Number(state.items[cartKey(itemId, variantId, addonIds)] || 0);
   }
 
-  function getQty(itemId, variantId) {
-    return Number(state.items[cartKey(itemId, variantId)] || 0);
-  }
-
-  function setQty(itemId, variantId, qty) {
-    const key = cartKey(itemId, variantId);
+  function setKeyQty(key, qty) {
     const next = Math.max(0, Math.min(30, Math.round(Number(qty) || 0)));
     if (next <= 0) delete state.items[key];
     else state.items[key] = next;
     emit();
   }
 
+  function changeKeyQty(key, delta) {
+    setKeyQty(key, Number(state.items[key] || 0) + delta);
+  }
+
+  function setQty(itemId, variantId, qty) {
+    setKeyQty(cartKey(itemId, variantId), qty);
+  }
+
   function changeQty(itemId, variantId, delta) {
-    setQty(itemId, variantId, getQty(itemId, variantId) + delta);
+    changeKeyQty(cartKey(itemId, variantId), delta);
+  }
+
+  function addItem(itemId, variantId, addonIds = []) {
+    changeKeyQty(cartKey(itemId, variantId, addonIds), 1);
   }
 
   function clearCart() {
@@ -282,22 +327,32 @@
     Object.entries(state.items).forEach(([key, qtyRaw]) => {
       const qty = Number(qtyRaw || 0);
       if (qty <= 0) return;
-      const [itemId, variantId] = key.split('::');
+      const parts = key.split('::');
+      const itemId = parts[0];
+      const variantId = parts[1];
+      const addonIds = parts[2] ? normalizeAddons(parts[2].split(',')) : [];
       const item = itemById(itemId);
       const variant = variantFor(item, variantId);
       if (!item || !variant) return;
-      const lineTotal = variant.price * qty;
+
+      const addonsObjs = addonIds.map(addonById).filter(Boolean);
+      const addonsPrice = addonsObjs.reduce((acc, a) => acc + a.price, 0);
+      const addonsText = addonsObjs.map((a) => a.name).join(', ');
+      const unitPrice = variant.price + addonsPrice;
+      const lineTotal = unitPrice * qty;
       count += qty;
       subtotal += lineTotal;
       rows.push({
         key,
         itemId: item.id,
         variantId: variant.id,
+        addonIds,
+        addonsText,
         name: item.name,
         variantLabel: variant.label,
         weight: variant.weight,
         photo: item.photo,
-        unitPrice: variant.price,
+        unitPrice,
         qty,
         lineTotal,
       });
@@ -340,7 +395,7 @@
     const isOpen = decHour >= (CONFIG.openHour || 10) && decHour < (CONFIG.closeHour || 22.5);
     return {
       isOpen,
-      label: isOpen ? 'Печь горячая · принимаем до 22:30' : 'Сейчас закрыто · откроемся в 10:00',
+      label: isOpen ? 'Печь 380 °C · принимаем до 22:30' : 'Сейчас закрыто · откроемся в 10:00',
     };
   }
 
@@ -355,7 +410,12 @@
       zone_id: sum.isPickup ? 'pickup' : sum.zone.id,
       promo_code: sum.promoValid ? state.promoCode : '',
       utensils: state.utensils,
-      items: sum.rows.map((r) => ({ item_id: r.itemId, variant_id: r.variantId, qty: r.qty })),
+      items: sum.rows.map((r) => ({
+        item_id: r.itemId,
+        variant_id: r.variantId,
+        addons: r.addonIds,
+        qty: r.qty,
+      })),
       client_name: String(extra.name || '').trim(),
       client_phone: String(extra.phone || '').trim(),
       client_address: sum.isPickup ? CONFIG.address : String(extra.address || '').trim(),
@@ -426,11 +486,13 @@
     IS_FILE,
     CATEGORIES,
     TAG_FILTERS,
+    ADDONS,
     ZONES,
     MENU_ITEMS,
     fmtRub,
     itemById,
     variantFor,
+    addonById,
     zoneById,
     liveKitchenStatus,
     loadLastOrder,
@@ -446,6 +508,8 @@
       getQty,
       setQty,
       changeQty,
+      changeKeyQty,
+      addItem,
       clearCart,
       setFulfillment,
       setZone,

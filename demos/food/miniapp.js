@@ -5,24 +5,29 @@
   const DATA = window.FOOD_DATA;
   if (!DATA) return;
 
-  const { CartStore, CATEGORIES, ZONES, MENU_ITEMS, fmtRub, variantFor, loadLastOrder, submitFoodOrder, IS_FILE } = DATA;
+  const { CartStore, CATEGORIES, ADDONS, ZONES, MENU_ITEMS, fmtRub, itemById, variantFor, loadLastOrder, submitFoodOrder, IS_FILE } = DATA;
 
   let activeTab = 'menu';
   let activeCat = 'all';
   const selectedVariant = {};
   let tgWebApp = null;
   let tgUserId = null;
+  let toastTimer = null;
+
+  let sheetItemId = null;
+  let sheetVariantId = null;
+  let sheetAddons = new Set();
 
   MENU_ITEMS.forEach((item) => {
     selectedVariant[item.id] = item.variants[0].id;
   });
 
-  // Elements
   const etaLine = document.getElementById('app-eta-line');
   const freeBar = document.getElementById('app-free-bar');
   const freeText = document.getElementById('app-free-text');
   const zoneCycleBtn = document.getElementById('app-zone-cycle');
   const meterFill = document.getElementById('app-meter-fill');
+  const toastEl = document.getElementById('app-toast');
 
   const catsWrap = document.getElementById('app-cats');
   const dishList = document.getElementById('app-dish-list');
@@ -53,15 +58,30 @@
   const ordMeta = document.getElementById('ord-meta');
   const tabCartBadge = document.getElementById('tab-cart-badge');
 
+  const sheetBackdrop = document.getElementById('sheet-backdrop');
+  const dishSheet = document.getElementById('dish-sheet');
+  const sheetClose = document.getElementById('sheet-close');
+  const sheetTitle = document.getElementById('sheet-title');
+  const sheetImg = document.getElementById('sheet-img');
+  const sheetDesc = document.getElementById('sheet-desc');
+  const sheetVars = document.getElementById('sheet-vars');
+  const sheetAddonsWrap = document.getElementById('sheet-addons-wrap');
+  const sheetAddonsEl = document.getElementById('sheet-addons');
+  const sheetAddBtn = document.getElementById('sheet-add-btn');
+  const sheetPrice = document.getElementById('sheet-price');
+
   function haptic() {
-    try {
-      tgWebApp?.HapticFeedback?.impactOccurred('light');
-    } catch {
-      // ignore
-    }
+    try { tgWebApp?.HapticFeedback?.impactOccurred('light'); } catch { /* ignore */ }
   }
 
-  // Optional Telegram Mini App SDK (only loaded when opened inside Telegram context, never on file://)
+  function showToast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2100);
+  }
+
   function initTelegramMiniAppIfPresent() {
     const looksLikeTg = !IS_FILE && (
       window.location.hash.includes('tgWebAppData') ||
@@ -80,9 +100,8 @@
         if (nameInput && !nameInput.value && user.first_name) nameInput.value = user.first_name;
       }
     };
-    if (window.Telegram && window.Telegram.WebApp) {
-      attach();
-    } else {
+    if (window.Telegram && window.Telegram.WebApp) attach();
+    else {
       const s = document.createElement('script');
       s.src = 'https://telegram.org/js/telegram-web-app.js';
       s.async = true;
@@ -105,19 +124,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  function makeStepper(itemId, variantId, compact = false) {
-    const qty = CartStore.getQty(itemId, variantId);
-    if (qty <= 0) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'app-add-btn';
-      btn.textContent = '+ Добавить';
-      btn.addEventListener('click', () => {
-        haptic();
-        CartStore.changeQty(itemId, variantId, 1);
-      });
-      return btn;
-    }
+  function makeStepperByKey(key, qty) {
     const wrap = document.createElement('div');
     wrap.className = 'app-stepper';
     const minus = document.createElement('button');
@@ -125,13 +132,10 @@
     minus.className = 'app-step-btn';
     minus.textContent = '-';
     minus.setAttribute('aria-label', 'Меньше');
-    minus.addEventListener('click', () => {
-      haptic();
-      CartStore.changeQty(itemId, variantId, -1);
-    });
+    minus.addEventListener('click', () => { haptic(); CartStore.changeKeyQty(key, -1); });
     const val = document.createElement('span');
     val.className = 'mono';
-    val.style.minWidth = compact ? '16px' : '18px';
+    val.style.minWidth = '16px';
     val.style.textAlign = 'center';
     val.style.fontWeight = '700';
     val.textContent = String(qty);
@@ -140,12 +144,85 @@
     plus.className = 'app-step-btn';
     plus.textContent = '+';
     plus.setAttribute('aria-label', 'Больше');
-    plus.addEventListener('click', () => {
-      haptic();
-      CartStore.changeQty(itemId, variantId, 1);
-    });
+    plus.addEventListener('click', () => { haptic(); CartStore.changeKeyQty(key, 1); });
     wrap.append(minus, val, plus);
     return wrap;
+  }
+
+  function makeQuickControl(itemId, variantId) {
+    const qty = CartStore.getQty(itemId, variantId);
+    if (qty <= 0) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'app-add-btn';
+      btn.textContent = '+ Добавить';
+      btn.addEventListener('click', () => {
+        haptic();
+        CartStore.addItem(itemId, variantId, []);
+        showToast('Добавлено в корзину');
+      });
+      return btn;
+    }
+    return makeStepperByKey(`${itemId}::${variantId}`, qty);
+  }
+
+  // Bottom sheet customization
+  function renderSheet() {
+    const item = itemById(sheetItemId);
+    if (!item) return;
+    const v = variantFor(item, sheetVariantId);
+    sheetTitle.textContent = item.name;
+    sheetImg.src = item.photo;
+    sheetImg.alt = item.name;
+    sheetDesc.textContent = item.desc;
+
+    sheetVars.innerHTML = '';
+    if (item.variants.length > 1) {
+      item.variants.forEach((vr) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `app-var-btn${vr.id === v.id ? ' is-active' : ''}`;
+        b.textContent = `${vr.label} · ${vr.weight}`;
+        b.addEventListener('click', () => { sheetVariantId = vr.id; renderSheet(); });
+        sheetVars.appendChild(b);
+      });
+    }
+
+    sheetAddonsWrap.hidden = !item.customizable;
+    sheetAddonsEl.innerHTML = '';
+    let addonsSum = 0;
+    if (item.customizable) {
+      ADDONS.forEach((a) => {
+        const checked = sheetAddons.has(a.id);
+        if (checked) addonsSum += a.price;
+        const lbl = document.createElement('label');
+        lbl.className = 'sheet-addon-row';
+        lbl.innerHTML = `<span class="sheet-addon-left"><input type="checkbox" ${checked ? 'checked' : ''}><span>${a.name}</span></span><span class="mono">+${a.price} ₽</span>`;
+        lbl.querySelector('input').addEventListener('change', (e) => {
+          if (e.target.checked) sheetAddons.add(a.id);
+          else sheetAddons.delete(a.id);
+          renderSheet();
+        });
+        sheetAddonsEl.appendChild(lbl);
+      });
+    }
+    sheetPrice.textContent = fmtRub(v.price + addonsSum);
+  }
+
+  function openSheet(itemId) {
+    const item = itemById(itemId);
+    if (!item) return;
+    sheetItemId = item.id;
+    sheetVariantId = selectedVariant[item.id] || item.variants[0].id;
+    sheetAddons = new Set();
+    renderSheet();
+    sheetBackdrop.hidden = false;
+    dishSheet.hidden = false;
+  }
+
+  function closeSheet() {
+    sheetBackdrop.hidden = true;
+    dishSheet.hidden = true;
   }
 
   function renderCats() {
@@ -158,11 +235,7 @@
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', String(activeCat === cat.id));
       btn.textContent = cat.label;
-      btn.addEventListener('click', () => {
-        activeCat = cat.id;
-        renderCats();
-        renderDishes();
-      });
+      btn.addEventListener('click', () => { activeCat = cat.id; renderCats(); renderDishes(); });
       catsWrap.appendChild(btn);
     });
   }
@@ -176,21 +249,32 @@
       const card = document.createElement('article');
       card.className = 'app-dish';
 
-      const img = document.createElement('img');
-      img.src = item.photo;
-      img.alt = item.name;
-      img.width = 96;
-      img.height = 96;
+      const imgBtn = document.createElement('button');
+      imgBtn.type = 'button';
+      imgBtn.className = 'app-dish-img-btn';
+      imgBtn.setAttribute('aria-label', `Настроить ${item.name}`);
+      imgBtn.innerHTML = `<img src="${item.photo}" alt="${item.name}" width="100" height="100">`;
+      imgBtn.addEventListener('click', () => openSheet(item.id));
 
       const info = document.createElement('div');
       info.className = 'app-dish-info';
-      const title = document.createElement('h3');
-      title.className = 'app-dish-name';
-      title.textContent = item.name;
+      const titleBtn = document.createElement('button');
+      titleBtn.type = 'button';
+      titleBtn.className = 'app-dish-name-btn';
+      titleBtn.textContent = item.name;
+      titleBtn.addEventListener('click', () => openSheet(item.id));
+
       const desc = document.createElement('p');
       desc.className = 'app-dish-desc';
       desc.textContent = item.desc;
-      info.append(title, desc);
+      info.append(titleBtn, desc);
+
+      if (item.customizable) {
+        const hint = document.createElement('span');
+        hint.className = 'app-custom-hint';
+        hint.textContent = 'Нажмите для допов и бортика';
+        info.appendChild(hint);
+      }
 
       if (item.variants.length > 1) {
         const sw = document.createElement('div');
@@ -200,10 +284,7 @@
           b.type = 'button';
           b.className = `app-var-btn${vr.id === v.id ? ' is-active' : ''}`;
           b.textContent = vr.label;
-          b.addEventListener('click', () => {
-            selectedVariant[item.id] = vr.id;
-            renderDishes();
-          });
+          b.addEventListener('click', () => { selectedVariant[item.id] = vr.id; renderDishes(); });
           sw.appendChild(b);
         });
         info.appendChild(sw);
@@ -214,10 +295,10 @@
       const price = document.createElement('span');
       price.className = 'app-price';
       price.textContent = fmtRub(v.price);
-      foot.append(price, makeStepper(item.id, v.id, true));
+      foot.append(price, makeQuickControl(item.id, v.id));
       info.appendChild(foot);
 
-      card.append(img, info);
+      card.append(imgBtn, info);
       dishList.appendChild(card);
     });
   }
@@ -257,12 +338,11 @@
           <div>
             <div class="app-cart-title">${r.name}</div>
             <div class="app-cart-sub">${r.variantLabel} · ${r.weight}</div>
+            ${r.addonsText ? `<div class="app-cart-addons">+ ${r.addonsText}</div>` : ''}
           </div>
-          <div>
-            <div class="app-cart-price mono">${fmtRub(r.lineTotal)}</div>
-          </div>
+          <div><div class="app-cart-price mono">${fmtRub(r.lineTotal)}</div></div>
         `;
-        row.lastElementChild.appendChild(makeStepper(r.itemId, r.variantId, true));
+        row.lastElementChild.appendChild(makeStepperByKey(r.key, r.qty));
         cartList.appendChild(row);
       });
     }
@@ -310,28 +390,48 @@
     if (ordEta) ordEta.textContent = last.eta || '40-45 мин';
     if (ordMeta) {
       const itemsHtml = Array.isArray(last.items)
-        ? last.items.map((it) => `${it.name} (${it.variantLabel}) × ${it.qty}`).join('<br>')
+        ? last.items.map((it) => `${it.name} (${it.variantLabel})${it.addonsText ? ` [+ ${it.addonsText}]` : ''} × ${it.qty}`).join('<br>')
         : '';
-      ordMeta.innerHTML = `
-        <strong>Получение:</strong> ${last.zone_name || ''}<br>
-        <strong>Сумма:</strong> <span class="mono">${fmtRub(last.total_rub || 0)}</span><br>
-        <strong>Состав:</strong><br>${itemsHtml}
-      `;
+      ordMeta.innerHTML = `<strong>Получение:</strong> ${last.zone_name || ''}<br><strong>Сумма:</strong> <span class="mono">${fmtRub(last.total_rub || 0)}</span><br><strong>Состав:</strong><br>${itemsHtml}`;
     }
   }
 
-  // Events
+  // Stories quick actions
+  document.getElementById('story-combo')?.addEventListener('click', () => {
+    haptic();
+    CartStore.addItem('combo-duo', 'std', []);
+    showToast('Сет дня добавлен');
+    switchTab('cart');
+  });
+  document.getElementById('story-promo')?.addEventListener('click', () => {
+    haptic();
+    CartStore.setFulfillment('delivery');
+    CartStore.setPromo(CONFIG.promoCode || 'ПЕЧЬ10');
+    showToast(`Промокод ${CONFIG.promoCode || 'ПЕЧЬ10'} применён`);
+  });
+  document.getElementById('story-pickup')?.addEventListener('click', () => {
+    haptic();
+    CartStore.setFulfillment('pickup');
+    showToast('Включён самовывоз (-10%)');
+  });
+
+  // Bottom sheet events
+  sheetClose?.addEventListener('click', closeSheet);
+  sheetBackdrop?.addEventListener('click', closeSheet);
+  sheetAddBtn?.addEventListener('click', () => {
+    if (!sheetItemId) return;
+    haptic();
+    CartStore.addItem(sheetItemId, sheetVariantId, Array.from(sheetAddons));
+    closeSheet();
+    showToast('Блюдо добавлено в корзину');
+  });
+
+  // Tabs & controls
   document.querySelectorAll('.tab-item').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      haptic();
-      switchTab(btn.dataset.tab);
-    });
+    btn.addEventListener('click', () => { haptic(); switchTab(btn.dataset.tab); });
   });
   document.querySelectorAll('.app-mode-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      haptic();
-      CartStore.setFulfillment(btn.dataset.mode);
-    });
+    btn.addEventListener('click', () => { haptic(); CartStore.setFulfillment(btn.dataset.mode); });
   });
   zoneCycleBtn?.addEventListener('click', () => {
     const cur = CartStore.getState().zoneId;
@@ -344,10 +444,7 @@
 
   utensilsMinus?.addEventListener('click', () => CartStore.setUtensils(CartStore.getState().utensils - 1));
   utensilsPlus?.addEventListener('click', () => CartStore.setUtensils(CartStore.getState().utensils + 1));
-  promoForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    CartStore.setPromo(promoInput.value);
-  });
+  promoForm?.addEventListener('submit', (e) => { e.preventDefault(); CartStore.setPromo(promoInput.value); });
 
   checkoutForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -357,21 +454,9 @@
     const phone = phoneInput.value.trim();
     const address = addressInput.value.trim();
 
-    if (name.length < 2) {
-      errorEl.textContent = 'Укажите ваше имя.';
-      errorEl.hidden = false;
-      return;
-    }
-    if (phone.replace(/\D/g, '').length < 7) {
-      errorEl.textContent = 'Укажите корректный номер телефона.';
-      errorEl.hidden = false;
-      return;
-    }
-    if (!sum.isPickup && address.length < 5) {
-      errorEl.textContent = 'Укажите адрес доставки.';
-      errorEl.hidden = false;
-      return;
-    }
+    if (name.length < 2) { errorEl.textContent = 'Укажите ваше имя.'; errorEl.hidden = false; return; }
+    if (phone.replace(/\D/g, '').length < 7) { errorEl.textContent = 'Укажите корректный номер телефона.'; errorEl.hidden = false; return; }
+    if (!sum.isPickup && address.length < 5) { errorEl.textContent = 'Укажите адрес доставки.'; errorEl.hidden = false; return; }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Отправляем...';
@@ -386,11 +471,7 @@
     submitBtn.disabled = false;
     submitBtn.innerHTML = `Оформить заказ · <span class="mono" id="app-submit-total">${fmtRub(CartStore.getSummary().total)}</span>`;
 
-    if (!res.ok) {
-      errorEl.textContent = res.error;
-      errorEl.hidden = false;
-      return;
-    }
+    if (!res.ok) { errorEl.textContent = res.error; errorEl.hidden = false; return; }
     haptic();
     switchTab('order');
   });
