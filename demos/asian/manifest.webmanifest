@@ -1,0 +1,22 @@
+{
+  "name": "ЮДЗУ: доставка роллов, рамена и вока",
+  "short_name": "ЮДЗУ",
+  "description": "Роллы, рамен тонкоцу 12 часов и вок с доставкой по Луганску за 45 минут. Промокод ЮДЗУ10.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#110E10",
+  "theme_color": "#110E10",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

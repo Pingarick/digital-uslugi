@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЮДЗУ: роллы, рамен и вок с доставкой в Луганске</title>
+  <meta name="description" content="Авторские роллы с обожжённым лососем, рамен тонкоцу 12 часов в раздельных термоконтейнерах и вок с доставкой по Луганску за 45 минут. Промокод ЮДЗУ10.">
+  <meta name="theme-color" content="#110E10">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="config.js?v=1" defer></script>
+  <script src="menu-data.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к меню</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ЮДЗУ, на главную">
+        <img src="assets/icon.svg" alt="" width="34" height="34" class="brand-mark">
+        <span class="brand-copy">
+          <span class="brand-name">ЮДЗУ</span>
+          <span class="brand-sub">Азия · Луганск</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#sets">Сеты</a>
+        <a href="#menu">Меню</a>
+        <a href="#kitchen">Кухня</a>
+        <a href="#delivery">Доставка</a>
+        <a href="app.html">Приложение</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="header-phone" href="tel:+79590000000" class="header-phone">+7 (959) 000-00-00</a>
+        <button type="button" class="btn btn-vermilion header-cart-btn" id="cart-open-btn" aria-controls="cart-drawer" aria-expanded="false">
+          <span>Заказ</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="toggle-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </span>
+          <span class="toggle-close" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+          <a href="#sets">Сеты для компании</a>
+          <a href="#menu">Меню и цены</a>
+          <a href="#kitchen">Кухня и термоподача</a>
+          <a href="#delivery">Зоны доставки</a>
+          <a href="app.html">Открыть приложение</a>
+        </nav>
+        <a href="tel:+79590000000" class="btn btn-outline btn-block">+7 (959) 000-00-00</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero-split" aria-labelledby="hero-title">
+      <div class="container hero-split-grid">
+        <div class="hero-col-copy">
+          <div class="hero-copy-main">
+            <p class="hero-status" id="kitchen-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="kitchen-status-text">Кухня открыта · 11:00-23:00</span>
+            </p>
+            <h1 id="hero-title" class="hero-title">Роллы, рамен и вок с доставкой за&nbsp;45&nbsp;минут</h1>
+            <p class="hero-lead">Тонкоцу варим 12 часов и везём бульон отдельно от лапши. Бесплатная доставка от 1&nbsp;400&nbsp;₽, самовывоз -10%.</p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-vermilion btn-lg">Выбрать блюда</a>
+              <a href="app.html" class="btn btn-outline btn-lg">Приложение</a>
+            </div>
+          </div>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Адрес самовывоза</dt>
+              <dd>ул. Советская, 48</dd>
+            </div>
+            <div>
+              <dt>Промокод на доставку</dt>
+              <dd class="mono">ЮДЗУ10 (-10%)</dd>
+            </div>
+            <div>
+              <dt>Палочки к заказу</dt>
+              <dd>Обычные и учебные</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-col-media">
+          <img
+            src="assets/photos/hero-asian-plating.jpg"
+            alt="Шеф пинцетом выкладывает икру тобико на авторский ролл с обожжённым лососем в бордово-чёрной керамической чаше"
+            width="980"
+            height="1180"
+            fetchpriority="high"
+          >
+          <div class="hero-media-scrim" aria-hidden="true"></div>
+          <div class="hanko-stamp" aria-hidden="true">
+            <span class="hanko-main">ЮДЗУ</span>
+            <span class="hanko-line"></span>
+            <span class="hanko-sub mono">11:00-23:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sets" class="sets-section rv" aria-labelledby="sets-heading">
+      <div class="container">
+        <p class="section-index"><span>01 / Сеты для компании</span></p>
+        <h2 id="sets-heading" class="section-title">Две подачи на вечер</h2>
+
+        <div class="sets-grid">
+          <article class="set-card">
+            <div class="set-media">
+              <img src="assets/photos/set-yuzu.jpg" alt="Сет из 24 роллов с обожжённым лососем, угрём унаги и креветкой темпура на сланце" width="900" height="670" loading="lazy">
+            </div>
+            <div class="set-body">
+              <p class="set-kicker mono">24 шт. · 740 г · на 2-3 человек</p>
+              <h3>Сет «Юдзу на троих»</h3>
+              <p>Филадельфия с обожжённым лососем, чёрный дракон с угрём унаги и темпура с тигровой креветкой. Имбирь, васаби и соевый соус в комплекте.</p>
+              <div class="set-foot">
+                <span class="set-price mono">1 890 ₽</span>
+                <button type="button" class="btn btn-vermilion set-add-btn" data-quick-add="set-yuzu" data-quick-variant="std">+ В заказ</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="set-card">
+            <div class="set-media">
+              <img src="assets/photos/ramen-tonkotsu.jpg" alt="Две порции рамена тонкоцу с яйцом аджитама и свининой чашу" width="900" height="670" loading="lazy">
+            </div>
+            <div class="set-body">
+              <p class="set-kicker mono">2 рамена + 8 роллов · 1 120 г</p>
+              <h3>Сет «Рамен + Роллы на двоих»</h3>
+              <p>Две порции тонкоцу 12 часов в раздельных термоконтейнерах и порция Филадельфии 8 шт. с обожжённым лососем и цедрой юдзу.</p>
+              <div class="set-foot">
+                <span class="set-price mono">1 390 ₽</span>
+                <button type="button" class="btn btn-vermilion set-add-btn" data-quick-add="set-duo" data-quick-variant="std">+ В заказ</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="promo-bar">
+          <div class="promo-bar-copy">
+            <span class="promo-bar-tag mono">ЮДЗУ10</span>
+            <p>Скидка 10% на весь заказ при доставке. При самовывозе с ул. Советская, 48 скидка 10% включается автоматически.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="apply-promo-shortcut">Применить ЮДЗУ10</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section" aria-labelledby="menu-heading">
+      <div class="container">
+        <p class="section-index"><span>02 / Меню кухни</span></p>
+
+        <div class="menu-head">
+          <div>
+            <h2 id="menu-heading" class="section-title">Роллы, рамен, вок</h2>
+            <p class="section-sub">Нажмите на блюдо, чтобы выбрать порцию, остроту, основу лапши или добавить соусы и топпинги.</p>
+          </div>
+
+          <div class="menu-mode-panel">
+            <div class="mode-switch" role="group" aria-label="Способ получения">
+              <button type="button" class="mode-btn is-active" data-mode="delivery">Доставка</button>
+              <button type="button" class="mode-btn" data-mode="pickup">Самовывоз -10%</button>
+            </div>
+            <div class="free-meter" id="inline-free-meter">
+              <div class="free-meter-top">
+                <span id="inline-free-text">До бесплатной доставки: 1 400 ₽</span>
+                <span class="mono" id="inline-free-zone">Центр</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="inline-free-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zones-pills" id="hero-zones" role="group" aria-label="Район доставки"></div>
+
+        <div class="menu-controls" id="menu-controls">
+          <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Категории меню"></div>
+          <div class="tag-chips" id="tag-chips" role="group" aria-label="Фильтры блюд"></div>
+        </div>
+
+        <div class="catalog-grid" id="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="kitchen" class="kitchen-section rv" aria-labelledby="kitchen-heading">
+      <div class="container kitchen-grid">
+        <div class="kitchen-media">
+          <img
+            src="assets/photos/ramen-tonkotsu.jpg"
+            alt="Наваристый рамен тонкоцу с яйцом аджитама, свининой чашу и нори в чёрной чаше"
+            width="900"
+            height="670"
+            loading="lazy"
+          >
+        </div>
+        <div class="kitchen-copy">
+          <p class="section-index"><span>03 / Кухня и термоподача</span></p>
+          <h2 id="kitchen-heading" class="section-title">Бульон не размокает в дороге</h2>
+          <p class="kitchen-text">
+            Лапшу, свинину чашу и яйцо аджитама упаковываем в сухую чашу, а горячий бульон наливаем в отдельный запаянный термостакан. Дома достаточно соединить за десять секунд и получить живую текстуру лапши.
+          </p>
+          <dl class="kitchen-facts">
+            <div>
+              <dt>Варка тонкоцу</dt>
+              <dd class="mono">12 ч</dd>
+            </div>
+            <div>
+              <dt>Раздельная тара</dt>
+              <dd class="mono">2 ёмкости</dd>
+            </div>
+            <div>
+              <dt>До выезда курьера</dt>
+              <dd class="mono">15 мин</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery" class="delivery-section rv" aria-labelledby="delivery-heading">
+      <div class="container delivery-grid">
+        <div class="zones-panel">
+          <p class="section-index"><span>04 / Доставка и приложение</span></p>
+          <h2 id="delivery-heading" class="section-title">Зоны и сроки по Луганску</h2>
+          <p class="section-sub">Суммируем блюда, пересчитываем скидку и доставку на сервере и сразу передаём чек на кухню в Telegram.</p>
+          <div class="table-wrap">
+            <table class="zones-table">
+              <thead>
+                <tr>
+                  <th scope="col">Район Луганска</th>
+                  <th scope="col">Время</th>
+                  <th scope="col">Цена</th>
+                  <th scope="col">Бесплатно от</th>
+                </tr>
+              </thead>
+              <tbody id="zones-tbody"></tbody>
+            </table>
+          </div>
+          <p class="pickup-note">
+            <strong>Самовывоз:</strong> Луганск, ул. Советская, 48. Ежедневно 11:00-23:00.
+            <a id="map-link" href="https://yandex.ru/maps/?text=%D0%9B%D1%83%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2048" target="_blank" rel="noopener">Открыть на карте</a>
+          </p>
+        </div>
+
+        <aside class="app-promo-card" aria-labelledby="app-promo-title">
+          <div class="app-promo-head">
+            <img src="assets/icon.svg" alt="" width="44" height="44">
+            <div>
+              <h3 id="app-promo-title">Мобильное приложение ЮДЗУ</h3>
+              <p>Открывается в Telegram или ставится на главный экран телефона без магазина приложений.</p>
+            </div>
+          </div>
+          <ul class="app-promo-list">
+            <li>Лента акций и сезонных сетов вверху экрана.</li>
+            <li>Выбор остроты, основы вока и допов одним касанием.</li>
+            <li>Общая корзина и история последнего заказа с сайтом.</li>
+          </ul>
+          <div class="app-promo-actions">
+            <a href="app.html" class="btn btn-vermilion btn-block">Открыть приложение</a>
+            <button type="button" class="btn btn-outline btn-block" id="pwa-install-btn">Установить на телефон</button>
+          </div>
+          <p class="install-hint" id="install-hint" hidden></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">ЮДЗУ · Азиатская кухня</strong>
+        <p class="footer-meta">Луганск, ул. Советская, 48 · ежедневно 11:00-23:00</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#sets">Сеты</a>
+        <a href="#menu">Меню</a>
+        <a href="#kitchen">Кухня</a>
+        <a href="app.html">Приложение</a>
+        <a href="tel:+79590000000">+7 (959) 000-00-00</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="mobile-cart-bar" id="mobile-cart-bar" hidden>
+    <button type="button" class="mobile-cart-trigger" id="mobile-cart-open">
+      <span class="mobile-cart-left">
+        <strong id="mobile-cart-count">0 позиций</strong>
+        <span id="mobile-cart-sub">Центр · 40-45 мин</span>
+      </span>
+      <span class="mobile-cart-total mono" id="mobile-cart-total">0 ₽</span>
+    </button>
+  </div>
+
+  <!-- Dish customization modal -->
+  <div class="modal-backdrop" id="dish-backdrop" hidden></div>
+  <div class="dish-modal" id="dish-modal" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title" hidden>
+    <button type="button" class="modal-close" id="dish-modal-close" aria-label="Закрыть карточку блюда">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="dish-modal-grid">
+      <div class="dish-modal-media">
+        <img id="dish-modal-img" src="" alt="" width="750" height="560">
+      </div>
+      <div class="dish-modal-body">
+        <div class="dish-modal-meta">
+          <span class="mono" id="dish-modal-weight"></span>
+          <span id="dish-modal-spice" class="spice-meter"></span>
+        </div>
+        <h2 id="dish-modal-title"></h2>
+        <p class="dish-modal-desc" id="dish-modal-desc"></p>
+        <div class="dish-modal-variants" id="dish-modal-variants"></div>
+        <div class="dish-modal-addons" id="dish-modal-addons-wrap">
+          <p class="addons-title">Дополнительно к блюду</p>
+          <div id="dish-modal-addons" class="addons-list"></div>
+        </div>
+        <button type="button" class="btn btn-vermilion btn-lg btn-block" id="dish-modal-add">
+          Добавить в заказ · <span class="mono" id="dish-modal-price">0 ₽</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Slide-over cart drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="cart-title">Ваш заказ</h2>
+        <p class="drawer-sub" id="drawer-eta">Доставка 40-45 мин</p>
+      </div>
+      <button type="button" class="drawer-close" id="cart-close-btn" aria-label="Закрыть корзину">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <div class="drawer-mode-bar">
+        <button type="button" class="mode-btn is-active" data-mode="delivery">Доставка</button>
+        <button type="button" class="mode-btn" data-mode="pickup">Самовывоз -10%</button>
+      </div>
+
+      <div class="drawer-free-meter" id="drawer-free-meter">
+        <div class="free-meter-top">
+          <span id="drawer-free-text">До бесплатной доставки: 1 400 ₽</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="drawer-free-fill"></div></div>
+      </div>
+
+      <div id="cart-items-list" class="cart-items-list"></div>
+
+      <div id="cart-empty" class="cart-empty" hidden>
+        <p>Заказ пока пуст. Добавьте сет, роллы, рамен или вок из меню.</p>
+        <button type="button" class="btn btn-outline" id="empty-browse-btn">Перейти к меню</button>
+      </div>
+
+      <div id="cart-extras" class="cart-extras">
+        <div class="chopsticks-box">
+          <div class="utensils-row">
+            <span>Обычные палочки</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="chop-reg-minus" aria-label="Меньше обычных палочек">-</button>
+              <span class="mono stepper-qty" id="chop-reg-val">2</span>
+              <button type="button" class="step-btn" id="chop-reg-plus" aria-label="Больше обычных палочек">+</button>
+            </div>
+          </div>
+          <div class="utensils-row">
+            <span>Учебные палочки</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="chop-trn-minus" aria-label="Меньше учебных палочек">-</button>
+              <span class="mono stepper-qty" id="chop-trn-val">0</span>
+              <button type="button" class="step-btn" id="chop-trn-plus" aria-label="Больше учебных палочек">+</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="promo-row" id="promo-form" novalidate>
+          <label class="sr-only" for="promo-input">Промокод</label>
+          <input id="promo-input" type="text" placeholder="Промокод (ЮДЗУ10)" autocomplete="off">
+          <button type="submit" class="btn btn-outline">Применить</button>
+        </form>
+        <p class="promo-status" id="promo-status" hidden></p>
+
+        <dl class="receipt-summary" id="receipt-summary"></dl>
+
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <div class="field">
+            <label for="order-name">Имя</label>
+            <input id="order-name" name="name" type="text" required minlength="2" maxlength="80" placeholder="Как к вам обращаться">
+          </div>
+          <div class="field">
+            <label for="order-phone">Телефон</label>
+            <input id="order-phone" name="phone" type="tel" required placeholder="+7 (959) 000-00-00">
+          </div>
+          <div class="field" id="order-address-wrap">
+            <label for="order-address">Адрес доставки</label>
+            <input id="order-address" name="address" type="text" maxlength="160" placeholder="Улица, дом, подъезд, квартира">
+          </div>
+          <div class="field" id="order-zone-wrap">
+            <label for="order-zone">Район доставки</label>
+            <select id="order-zone" name="zone"></select>
+          </div>
+          <div class="field">
+            <label for="order-comment">Комментарий курьеру или кухне</label>
+            <textarea id="order-comment" name="comment" rows="2" maxlength="260" placeholder="Код домофона, без кинзы, оплата картой"></textarea>
+          </div>
+          <p class="form-error" id="checkout-error" hidden></p>
+          <button type="submit" class="btn btn-vermilion btn-lg btn-block" id="checkout-submit">
+            Оформить заказ · <span class="mono" id="checkout-submit-total">0 ₽</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="order-success" class="order-success" hidden>
+        <p class="success-kicker mono">Заказ передан на кухню</p>
+        <h3 id="success-code">ЮД-000</h3>
+        <p id="success-desc"></p>
+        <div class="success-actions">
+          <a href="app.html" class="btn btn-vermilion btn-block">Открыть статус в приложении</a>
+          <button type="button" class="btn btn-outline btn-block" id="success-close-btn">Вернуться к меню</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

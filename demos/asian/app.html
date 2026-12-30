@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ЮДЗУ: приложение доставки</title>
+  <meta name="theme-color" content="#110E10">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    if (/(?:tgWebApp|__telegram__)/i.test(location.search + location.hash)) {
+      var s = document.createElement('script');
+      s.src = 'https://telegram.org/js/telegram-web-app.js';
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script src="config.js?v=1" defer></script>
+  <script src="menu-data.js?v=1" defer></script>
+  <style>
+    @font-face {
+      font-family: 'Lora';
+      src: url('assets/fonts/lora-cyrillic-400-600.woff2') format('woff2');
+      font-weight: 400 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('assets/fonts/ibm-plex-sans-cyrillic-400.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('assets/fonts/ibm-plex-sans-cyrillic-500.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      src: url('assets/fonts/ibm-plex-sans-cyrillic-600.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+    :root {
+      --bg: #110E10;
+      --surface: #1A1417;
+      --surface-2: #241C20;
+      --ink: #F4EFEA;
+      --muted: #B5AAA3;
+      --line: rgba(244, 239, 234, 0.13);
+      --line-strong: rgba(244, 239, 234, 0.24);
+      --vermilion: #B8333A;
+      --sand: #C9B596;
+      --font-display: 'Lora', Cambria, serif;
+      --font-ui: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); overflow-x: clip; }
+    [hidden] { display: none !important; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    .app-shell { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--bg); }
+    .app-top { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .top-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .top-brand h1 { margin: 0; font-family: var(--font-display); font-size: 18px; letter-spacing: 0.08em; line-height: 1.05; }
+    .top-brand span { display: block; font-size: 11px; color: var(--sand); }
+    .top-link { min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 2px; font-size: 12.5px; text-decoration: none; color: var(--ink); }
+    .app-main { flex: 1; padding: 14px 16px 88px; }
+    .stories { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; margin-bottom: 12px; }
+    .stories::-webkit-scrollbar { display: none; }
+    .story { flex: 0 0 198px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--vermilion); padding: 10px 12px; text-align: left; cursor: pointer; min-height: 66px; }
+    .story strong { display: block; font-family: var(--font-display); font-size: 14px; font-weight: 500; }
+    .story span { display: block; font-size: 12px; color: var(--sand); margin-top: 2px; }
+    .cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat { min-height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13.5px; white-space: nowrap; cursor: pointer; }
+    .cat.is-active { color: var(--ink); border-bottom-color: var(--vermilion); }
+    .list { display: flex; flex-direction: column; }
+    .row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .row-img { width: 88px; height: 88px; padding: 0; border: 1px solid var(--line); background: var(--surface); cursor: pointer; overflow: hidden; }
+    .row-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .row-title { display: flex; align-items: center; min-height: 40px; width: 100%; font-family: var(--font-display); font-size: 15.5px; font-weight: 500; line-height: 1.22; margin: 0 0 4px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--ink); }
+    .row-desc { font-size: 12px; color: var(--muted); margin: 0 0 8px; line-height: 1.38; }
+    .row-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-family: var(--font-mono); font-size: 15px; font-weight: 600; }
+    .btn { min-height: 40px; padding: 0 14px; border-radius: 2px; border: 1px solid transparent; font-weight: 500; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-red { background: var(--vermilion); color: #FBF7F4; }
+    .btn-line { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+    .btn-block { width: 100%; }
+    .mode-bar { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 12px; }
+    .mode-b { min-height: 40px; border: 0; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; }
+    .mode-b.is-active { background: var(--surface-2); color: var(--ink); }
+    .panel { background: var(--surface); border: 1px solid var(--line); padding: 12px; margin-bottom: 12px; }
+    .chop-line { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; font-size: 13.5px; }
+    .chop-line + .chop-line { border-top: 1px solid var(--line); }
+    .stepper { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); padding: 1px; background: var(--bg); }
+    .step { width: 36px; height: 36px; border: 0; background: var(--surface-2); color: var(--ink); font-size: 16px; cursor: pointer; }
+    .qty { min-width: 18px; text-align: center; font-family: var(--font-mono); font-size: 13.5px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; color: var(--sand); }
+    .field input, .field select, .field textarea { min-height: 42px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--bg); }
+    .summary-line { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); padding: 3px 0; }
+    .summary-line.is-total { color: var(--ink); font-size: 16px; font-weight: 600; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; }
+    .bottom-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; z-index: 40; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line); border-right: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+    .nav-btn { min-height: 58px; padding-top: 10px; border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 500; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; }
+    .nav-btn.is-active { color: var(--ink); border-top: 2px solid var(--vermilion); }
+    .nav-badge { font-family: var(--font-mono); font-size: 11px; color: var(--sand); }
+    .sheet-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); }
+    .sheet { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto; z-index: 65; background: var(--surface); border-top: 2px solid var(--vermilion); padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+    .sheet h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 20px; }
+    .opt-row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface-2); margin-bottom: 6px; font-size: 13.5px; }
+    .opt-row input { width: 18px; height: 18px; accent-color: var(--vermilion); }
+    .var-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .var-btn { min-height: 40px; padding: 0 11px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 12.5px; cursor: pointer; }
+    .var-btn.is-active { border-color: var(--sand); background: var(--surface-2); color: var(--ink); }
+    .err { color: #F08A8F; font-size: 13px; margin: 6px 0; }
+    .ok-card { border: 1px solid var(--sand); background: var(--surface); padding: 18px; }
+    .ok-code { font-family: var(--font-mono); font-size: 28px; margin: 4px 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-top">
+      <a class="top-brand" href="index.html">
+        <img src="assets/icon.svg" alt="" width="32" height="32">
+        <div>
+          <h1>ЮДЗУ</h1>
+          <span>11:00-23:00 · Луганск</span>
+        </div>
+      </a>
+      <a href="index.html" class="top-link">Полный сайт</a>
+    </header>
+
+    <main class="app-main">
+      <section id="tab-menu">
+        <div class="stories">
+          <button type="button" class="story" data-promo="1">
+            <strong>Промокод ЮДЗУ10</strong>
+            <span>-10% на доставку в 1 тап</span>
+          </button>
+          <button type="button" class="story" data-quick="set-yuzu">
+            <strong>Сет «Юдзу» · 1 890 ₽</strong>
+            <span>24 шт. · лосось, угорь, креветка</span>
+          </button>
+          <button type="button" class="story" data-quick="set-duo">
+            <strong>Рамен + Роллы · 1 390 ₽</strong>
+            <span>2 тонкоцу + Филадельфия 8 шт.</span>
+          </button>
+        </div>
+
+        <div class="cats" id="app-cats"></div>
+        <div class="list" id="app-list"></div>
+      </section>
+
+      <section id="tab-cart" hidden>
+        <div class="mode-bar">
+          <button type="button" class="mode-b is-active" data-mode="delivery">Доставка</button>
+          <button type="button" class="mode-b" data-mode="pickup">Самовывоз -10%</button>
+        </div>
+        <div id="app-cart-items"></div>
+        <div id="app-cart-empty" class="panel" hidden>
+          <p style="margin:0 0 10px;color:var(--muted);font-size:14px;">Корзина пуста. Выберите блюда в меню.</p>
+          <button type="button" class="btn btn-red btn-block" id="go-menu-btn">Перейти в меню</button>
+        </div>
+        <div id="app-checkout-wrap">
+          <div class="panel">
+            <div class="chop-line">
+              <span>Обычные палочки</span>
+              <div class="stepper">
+                <button type="button" class="step" id="a-reg-m">-</button>
+                <span class="qty" id="a-reg-v">2</span>
+                <button type="button" class="step" id="a-reg-p">+</button>
+              </div>
+            </div>
+            <div class="chop-line">
+              <span>Учебные палочки</span>
+              <div class="stepper">
+                <button type="button" class="step" id="a-trn-m">-</button>
+                <span class="qty" id="a-trn-v">0</span>
+                <button type="button" class="step" id="a-trn-p">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input id="a-promo" placeholder="Промокод ЮДЗУ10" style="flex:1;min-height:40px;padding:0 10px;background:var(--bg);border:1px solid var(--line-strong);border-radius:2px;">
+              <button type="button" class="btn btn-line" id="a-promo-btn">ОК</button>
+            </div>
+            <div id="app-summary"></div>
+          </div>
+          <form class="panel" id="app-form" novalidate>
+            <div class="field"><label for="a-name">Имя</label><input id="a-name" required placeholder="Ваше имя"></div>
+            <div class="field"><label for="a-phone">Телефон</label><input id="a-phone" type="tel" required placeholder="+7 (959) 000-00-00"></div>
+            <div class="field" id="a-addr-wrap"><label for="a-addr">Адрес доставки</label><input id="a-addr" placeholder="Улица, дом, квартира"></div>
+            <div class="field" id="a-zone-wrap"><label for="a-zone">Район</label><select id="a-zone"></select></div>
+            <p class="err" id="a-err" hidden></p>
+            <button type="submit" class="btn btn-red btn-block" id="a-submit">Оформить заказ</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="tab-order" hidden>
+        <div id="app-order-content"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Разделы приложения">
+      <button type="button" class="nav-btn is-active" data-tab="menu"><span>Меню</span></button>
+      <button type="button" class="nav-btn" data-tab="cart"><span>Корзина</span><span class="nav-badge" id="nav-cart-badge">0 ₽</span></button>
+      <button type="button" class="nav-btn" data-tab="order"><span>Заказ</span></button>
+    </nav>
+  </div>
+
+  <div class="sheet-bg" id="sheet-bg" hidden></div>
+  <div class="sheet" id="sheet" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+      <h3 id="sh-title"></h3>
+      <button type="button" class="btn btn-line" id="sh-close" style="min-height:40px;padding:0 12px;">Закрыть</button>
+    </div>
+    <p id="sh-desc" style="margin:0 0 8px;font-size:13px;color:var(--muted);"></p>
+    <div class="var-grid" id="sh-vars"></div>
+    <div id="sh-addons"></div>
+    <button type="button" class="btn btn-red btn-block" id="sh-add" style="margin-top:10px;">Добавить</button>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const CFG = window.YUZU_CONFIG || {};
+      const MENU = window.YUZU_MENU || { zones: [], categories: [], addons: [], items: [] };
+      const KEY = CFG.storageKey || 'yuzu_cart_v1';
+      if (window.Telegram?.WebApp) {
+        try { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } catch {}
+      }
+
+      const st = { tab: 'menu', cat: 'all', fulfillment: 'delivery', zoneId: 'center', promoCode: '', chopRegular: 2, chopTraining: 0, cart: [], lastOrder: null, shItem: null, shVar: null, shAddons: [] };
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (raw) Object.assign(st, { fulfillment: raw.fulfillment || 'delivery', zoneId: raw.zoneId || 'center', promoCode: raw.promoCode || '', chopRegular: Number.isFinite(raw.chopRegular) ? raw.chopRegular : 2, chopTraining: Number.isFinite(raw.chopTraining) ? raw.chopTraining : 0, cart: Array.isArray(raw.cart) ? raw.cart : [], lastOrder: raw.lastOrder || null });
+      } catch {}
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ fulfillment: st.fulfillment, zoneId: st.zoneId, promoCode: st.promoCode, chopRegular: st.chopRegular, chopTraining: st.chopTraining, cart: st.cart, lastOrder: st.lastOrder })); } catch {} };
+      const fmt = (n) => `${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₽`;
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const getItem = (id) => MENU.items.find((i) => i.id === id);
+      const getVar = (it, vid) => it.variants.find((v) => v.id === vid) || it.variants[0];
+      const getAddon = (id) => MENU.addons.find((a) => a.id === id);
+      const keyOf = (i, v, a) => `${i}|${v}|${[...(a || [])].sort().join(',')}`;
+      const unitOf = (e) => { const it = getItem(e.itemId); if (!it) return 0; return getVar(it, e.variantId).price + (e.addons || []).reduce((s, id) => s + (getAddon(id)?.price || 0), 0); };
+      const totals = () => {
+        const z = MENU.zones.find((x) => x.id === st.zoneId) || MENU.zones[0];
+        const sub = st.cart.reduce((s, e) => s + unitOf(e) * e.qty, 0);
+        const promoOk = st.promoCode.toUpperCase() === (CFG.promoCode || 'ЮДЗУ10');
+        const pct = st.fulfillment === 'pickup' ? 10 : promoOk ? 10 : 0;
+        const disc = Math.round((sub * pct) / 100);
+        const after = Math.max(0, sub - disc);
+        const fee = st.fulfillment === 'pickup' || sub === 0 || after >= z.freeFrom ? 0 : z.fee;
+        return { z, sub, pct, disc, fee, total: after + fee, promoOk };
+      };
+      const add = (itemId, varId, addons = []) => {
+        const it = getItem(itemId); if (!it) return;
+        const v = getVar(it, varId);
+        const clean = [...new Set(addons)].sort();
+        const k = keyOf(it.id, v.id, clean);
+        const ex = st.cart.find((e) => keyOf(e.itemId, e.variantId, e.addons) === k);
+        if (ex) ex.qty += 1; else st.cart.push({ itemId: it.id, variantId: v.id, addons: clean, qty: 1 });
+        save(); render();
+      };
+      const openSheet = (id) => {
+        const it = getItem(id); if (!it) return;
+        st.shItem = it.id; st.shVar = it.variants[0].id; st.shAddons = [];
+        renderSheet();
+        document.getElementById('sheet-bg').hidden = false;
+        document.getElementById('sheet').hidden = false;
+      };
+      const closeSheet = () => { document.getElementById('sheet-bg').hidden = true; document.getElementById('sheet').hidden = true; };
+      const renderSheet = () => {
+        const it = getItem(st.shItem); if (!it) return;
+        const v = getVar(it, st.shVar);
+        document.getElementById('sh-title').textContent = it.name;
+        document.getElementById('sh-desc').textContent = it.desc;
+        document.getElementById('sh-vars').innerHTML = it.variants.map((x) => `<button type="button" class="var-btn${x.id === v.id ? ' is-active' : ''}" data-sv="${x.id}">${esc(x.label)} · ${fmt(x.price)}</button>`).join('');
+        const ad = it.addonGroup ? MENU.addons.filter((a) => a.groups.includes(it.addonGroup)) : [];
+        document.getElementById('sh-addons').innerHTML = ad.map((a) => `<label class="opt-row"><span><input type="checkbox" data-sa="${a.id}"${st.shAddons.includes(a.id) ? ' checked' : ''}> ${esc(a.name)}</span><span class="mono">+${fmt(a.price)}</span></label>`).join('');
+        const extra = st.shAddons.reduce((s, id) => s + (getAddon(id)?.price || 0), 0);
+        document.getElementById('sh-add').textContent = `Добавить · ${fmt(v.price + extra)}`;
+      };
+      const render = () => {
+        const t = totals();
+        document.getElementById('nav-cart-badge').textContent = fmt(t.total);
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === st.tab));
+        ['menu', 'cart', 'order'].forEach((k) => { document.getElementById(`tab-${k}`).hidden = st.tab !== k; });
+        document.getElementById('app-cats').innerHTML = MENU.categories.map((c) => `<button type="button" class="cat${c.id === st.cat ? ' is-active' : ''}" data-cat="${c.id}">${esc(c.label)}</button>`).join('');
+        const list = MENU.items.filter((i) => st.cat === 'all' || i.category === st.cat);
+        document.getElementById('app-list').innerHTML = list.map((i) => {
+          const v = i.variants[0];
+          return `<div class="row">
+            <button type="button" class="row-img" data-open="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.alt)}" loading="lazy"></button>
+            <div>
+              <button type="button" class="row-title" data-open="${i.id}">${esc(i.name)}</button>
+              <p class="row-desc">${esc(i.desc)}</p>
+              <div class="row-foot">
+                <span class="price">${fmt(v.price)}</span>
+                <button type="button" class="btn btn-red" data-open="${i.id}">Выбрать</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+        document.querySelectorAll('.mode-b').forEach((b) => b.classList.toggle('is-active', b.dataset.mode === st.fulfillment));
+        document.getElementById('app-cart-empty').hidden = st.cart.length > 0;
+        document.getElementById('app-checkout-wrap').hidden = st.cart.length === 0;
+        document.getElementById('app-cart-items').innerHTML = st.cart.map((e) => {
+          const it = getItem(e.itemId); if (!it) return '';
+          const v = getVar(it, e.variantId);
+          const k = keyOf(e.itemId, e.variantId, e.addons);
+          const ad = (e.addons || []).map((id) => getAddon(id)?.name).filter(Boolean).join(', ');
+          return `<div class="panel" style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+            <div style="min-width:0;">
+              <div style="font-size:14px;font-weight:500;">${esc(it.name)}</div>
+              <div style="font-size:12px;color:var(--muted);">${esc(v.label)}${ad ? ` · + ${esc(ad)}` : ''}</div>
+              <div class="mono" style="font-size:13px;color:var(--sand);margin-top:2px;">${fmt(unitOf(e) * e.qty)}</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step" data-qk="${esc(k)}" data-qd="-1">-</button>
+              <span class="qty">${e.qty}</span>
+              <button type="button" class="step" data-qk="${esc(k)}" data-qd="1">+</button>
+            </div>
+          </div>`;
+        }).join('');
+        document.getElementById('a-reg-v').textContent = String(st.chopRegular);
+        document.getElementById('a-trn-v').textContent = String(st.chopTraining);
+        document.getElementById('a-promo').value = st.promoCode;
+        document.getElementById('a-addr-wrap').hidden = st.fulfillment === 'pickup';
+        document.getElementById('a-zone-wrap').hidden = st.fulfillment === 'pickup';
+        document.getElementById('a-zone').innerHTML = MENU.zones.map((z) => `<option value="${z.id}"${z.id === st.zoneId ? ' selected' : ''}>${esc(z.name)} (${esc(z.eta)})</option>`).join('');
+        document.getElementById('app-summary').innerHTML = [
+          `<div class="summary-line"><span>Блюда</span><span class="mono">${fmt(t.sub)}</span></div>`,
+          t.disc > 0 ? `<div class="summary-line"><span>Скидка ${t.pct}%</span><span class="mono">-${fmt(t.disc)}</span></div>` : '',
+          `<div class="summary-line"><span>${st.fulfillment === 'pickup' ? 'Самовывоз' : 'Доставка'}</span><span class="mono">${t.fee === 0 ? 'Бесплатно' : fmt(t.fee)}</span></div>`,
+          `<div class="summary-line is-total"><span>Итого</span><span class="mono">${fmt(t.total)}</span></div>`,
+        ].join('');
+        document.getElementById('app-order-content').innerHTML = st.lastOrder
+          ? `<div class="ok-card"><div class="mono" style="font-size:12px;color:var(--sand);">Последний заказ</div><div class="ok-code">${esc(st.lastOrder.order_code)}</div><p style="margin:0;color:var(--muted);font-size:14px;">Сумма: ${fmt(st.lastOrder.total_rub)}. ${st.lastOrder.fulfillment === 'pickup' ? 'Самовывоз ул. Советская, 48.' : `Доставка ${esc(st.lastOrder.eta)}.`}</p></div>`
+          : `<div class="panel"><p style="margin:0;color:var(--muted);font-size:14px;">Активных заказов пока нет. Оформите корзину, и здесь появится номер заказа.</p></div>`;
+      };
+      document.addEventListener('click', (e) => {
+        const nb = e.target.closest('.nav-btn'); if (nb) { st.tab = nb.dataset.tab; render(); return; }
+        const cb = e.target.closest('.cat'); if (cb) { st.cat = cb.dataset.cat; render(); return; }
+        const op = e.target.closest('[data-open]'); if (op) { openSheet(op.dataset.open); return; }
+        const sv = e.target.closest('[data-sv]'); if (sv) { st.shVar = sv.dataset.sv; renderSheet(); return; }
+        const qk = e.target.closest('[data-qk]'); if (qk) {
+          const i = st.cart.findIndex((x) => keyOf(x.itemId, x.variantId, x.addons) === qk.dataset.qk);
+          if (i >= 0) { st.cart[i].qty += Number(qk.dataset.qd); if (st.cart[i].qty <= 0) st.cart.splice(i, 1); save(); render(); }
+          return;
+        }
+        const mb = e.target.closest('.mode-b'); if (mb) { st.fulfillment = mb.dataset.mode; save(); render(); return; }
+        const pr = e.target.closest('[data-promo]'); if (pr) { st.promoCode = CFG.promoCode || 'ЮДЗУ10'; st.tab = 'cart'; save(); render(); return; }
+        const qu = e.target.closest('[data-quick]'); if (qu) { add(qu.dataset.quick, 'std', []); st.tab = 'cart'; render(); return; }
+      });
+      document.addEventListener('change', (e) => {
+        if (e.target.matches('[data-sa]')) {
+          const id = e.target.dataset.sa;
+          st.shAddons = e.target.checked ? [...new Set([...st.shAddons, id])] : st.shAddons.filter((x) => x !== id);
+          renderSheet();
+        }
+        if (e.target.id === 'a-zone') { st.zoneId = e.target.value; save(); render(); }
+      });
+      document.getElementById('sheet-bg').onclick = closeSheet;
+      document.getElementById('sh-close').onclick = closeSheet;
+      document.getElementById('sh-add').onclick = () => { if (st.shItem) { add(st.shItem, st.shVar, st.shAddons); closeSheet(); } };
+      document.getElementById('go-menu-btn').onclick = () => { st.tab = 'menu'; render(); };
+      document.getElementById('a-reg-m').onclick = () => { st.chopRegular = Math.max(0, st.chopRegular - 1); save(); render(); };
+      document.getElementById('a-reg-p').onclick = () => { st.chopRegular = Math.min(20, st.chopRegular + 1); save(); render(); };
+      document.getElementById('a-trn-m').onclick = () => { st.chopTraining = Math.max(0, st.chopTraining - 1); save(); render(); };
+      document.getElementById('a-trn-p').onclick = () => { st.chopTraining = Math.min(20, st.chopTraining + 1); save(); render(); };
+      document.getElementById('a-promo-btn').onclick = () => { st.promoCode = document.getElementById('a-promo').value.trim().toUpperCase(); save(); render(); };
+      document.getElementById('app-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('a-err'); err.hidden = true;
+        const name = document.getElementById('a-name').value.trim();
+        const phone = document.getElementById('a-phone').value.trim();
+        const addr = document.getElementById('a-addr').value.trim();
+        if (name.length < 2 || phone.replace(/\D/g, '').length < 7 || (st.fulfillment === 'delivery' && addr.length < 5)) {
+          err.textContent = 'Проверьте имя, телефон и адрес доставки.'; err.hidden = false; return;
+        }
+        const t = totals();
+        const btn = document.getElementById('a-submit'); btn.disabled = true; btn.textContent = 'Отправляем...';
+        try {
+          const resp = await fetch(`${CFG.supabaseUrl}/functions/v1/create-food-order`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseAnonKey },
+            body: JSON.stringify({ brand: 'yuzu', fulfillment: st.fulfillment, zone_id: st.zoneId, promo_code: st.promoCode, chopsticks_regular: st.chopRegular, chopsticks_training: st.chopTraining, client_name: name, client_phone: phone, client_address: addr, source: 'miniapp', items: st.cart.map((c) => ({ item_id: c.itemId, variant_id: c.variantId, addons: c.addons, qty: c.qty })) }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) throw new Error(data.error || 'Ошибка сервера');
+          st.lastOrder = { order_code: data.order.order_code, total_rub: data.order.total_rub, fulfillment: st.fulfillment, eta: t.z.eta };
+        } catch (ex) {
+          if (/Failed to fetch|NetworkError/i.test(String(ex))) {
+            st.lastOrder = { order_code: `ЮД-${Math.floor(100 + Math.random() * 900)}`, total_rub: t.total, fulfillment: st.fulfillment, eta: t.z.eta };
+          } else {
+            err.textContent = ex.message || 'Ошибка отправки'; err.hidden = false; btn.disabled = false; btn.textContent = 'Оформить заказ'; return;
+          }
+        }
+        st.cart = []; save(); st.tab = 'order'; btn.disabled = false; btn.textContent = 'Оформить заказ'; render();
+      };
+      render();
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => undefined);
+    });
+  </script>
+</body>
+</html>
