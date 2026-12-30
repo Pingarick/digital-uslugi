@@ -1,6 +1,6 @@
 /* Единственный файл с данными сайта digital:uslugi.
  * Чтобы поменять контакты, добавить услугу или новый пример работы,
- * редактируйте только этот файл — HTML и JS подхватят изменения сами.
+ * редактируйте только этот файл: HTML и JS подхватят изменения сами.
  */
 window.SITE_DATA = {
   brand: {
@@ -56,6 +56,26 @@ window.SITE_DATA = {
       price: '20 000-30 000 ₽',
     },
     {
+      id: 'site-system',
+      category: 'sites',
+      categoryLabel: 'Сайты',
+      name: 'Сайт + онлайн-запись + БД',
+      shortLabel: 'Сайт + запись + БД',
+      desc: 'Калькулятор, защита от двойной брони, панель заявок, без абонплаты',
+      term: '3-5 дней',
+      price: '14 000-22 000 ₽',
+    },
+    {
+      id: 'site-pwa',
+      category: 'sites',
+      categoryLabel: 'Сайты',
+      name: 'Доставка + PWA / Mini App',
+      shortLabel: 'Доставка + PWA',
+      desc: 'Каталог, корзина, установка на телефон как приложение и чеки в Telegram',
+      term: '4-6 дней',
+      price: '18 000-28 000 ₽',
+    },
+    {
       id: 'bot-leads',
       category: 'bots',
       categoryLabel: 'Боты и автоматизация',
@@ -64,6 +84,16 @@ window.SITE_DATA = {
       desc: 'Приём заявок и записи в Telegram, фото-карточки, напоминания за 2 часа, отчёты и выгрузка в Excel',
       term: '2-4 дня',
       price: 'от 6 000 ₽',
+    },
+    {
+      id: 'bot-vps',
+      category: 'bots',
+      categoryLabel: 'Боты и автоматизация',
+      name: 'Запуск на российском VPS (152-ФЗ)',
+      shortLabel: 'Российский VPS',
+      desc: 'Оформление сервера на клиента: SSL, база данных, бот и автобэкапы',
+      term: '1 день',
+      price: 'от 4 000 ₽',
     },
     {
       id: 'bot-rag',
@@ -97,18 +127,108 @@ window.SITE_DATA = {
     },
   ],
 
+  packages: [
+    {
+      id: 'pkg-start',
+      num: '01',
+      name: 'Старт',
+      price: '10 000-14 000 ₽',
+      term: '2-3 дня',
+      serviceId: 'site-landing',
+      items: [
+        'Сайт с калькулятором или прайсом',
+        'Мобильная версия и быстрая загрузка',
+        'Форма заявок с отправкой в Telegram',
+        'Виджет правок по клику прямо на сайте',
+      ],
+    },
+    {
+      id: 'pkg-system',
+      num: '02',
+      name: 'Сайт + Запись + Бот',
+      price: '18 000-25 000 ₽',
+      term: '4-6 дней',
+      serviceId: 'site-system',
+      items: [
+        'Сайт и база данных без двойной брони',
+        'Telegram-бот с фото и напоминаниями за 2 часа',
+        'Отчёты по выручке и выгрузка в Excel',
+        '2 раунда правок и инструкция по работе',
+      ],
+    },
+    {
+      id: 'pkg-vps',
+      num: '03',
+      name: 'Под ключ на российском VPS',
+      price: 'от 24 000 ₽',
+      term: '5-7 дней',
+      serviceId: 'bot-vps',
+      items: [
+        'Сайт + Telegram-бот + мини-CRM для владельца',
+        'Сервер и домен оформляются на клиента (152-ФЗ)',
+        'Автобэкапы базы данных и SSL-сертификат',
+        'Полная автономия без конструкторов и подписок',
+      ],
+    },
+  ],
+
+  workFilters: [
+    { id: 'all', label: 'Все' },
+    { id: 'delivery', label: 'Доставка + PWA' },
+    { id: 'booking', label: 'Запись + БД + Бот' },
+    { id: 'tools', label: 'Калькуляторы и CRM' },
+    { id: 'landing', label: 'Лендинги' },
+  ],
+
   /* Примеры работ: чтобы добавить новый кейс, скопируйте любой объект ниже
    * и положите картинку в assets/works/.
    */
   works: [
     {
+      id: 'crm',
+      category: 'bots',
+      group: 'tools',
+      tag: 'CRM + Канбан + Excel',
+      kind: 'browser',
+      frameLabel: 'demos/crm',
+      demoUrl: 'demos/crm/',
+      featured: true,
+      img: 'assets/works/work-crm.jpg',
+      alt: 'Интерфейс мини-CRM Пульт владельца с KPI, графиком выручки, таблицей и канбан-доской',
+      width: 1120,
+      height: 700,
+      title: 'Мини-CRM «Пульт владельца» (таблица + канбан + Excel)',
+      meta: 'Светло-графитовая консоль · 4 бизнеса · CSV для Excel · 88 КБ',
+      summary: 'Рабочая панель владельца без абонплаты: переключение между 4 проектами, KPI и график выручки за 7 дней, режимы Таблица и Канбан, ручное добавление заявок и выгрузка CSV для Excel.',
+      detail: 'Лёгкая автономная мини-CRM (светло-графитовая консоль #F5F6F8 + #151A21 + #0F766E, локальные Onest + Consolas, 88 КБ): переключение между 4 проектами (СРЕЗ, КОНТУР, ДОСТАВКА, ГРАНЬ), 4 динамических KPI, живой SVG-график выручки за 7 дней, фильтр по статусу и поиск, переключение Таблица/Канбан, модальное окно создания заявки и выгрузка UTF-8 BOM CSV с разделителем «;» прямо в Excel.',
+    },
+    {
+      id: 'driving',
+      category: 'sites',
+      group: 'tools',
+      tag: 'Регламент + рассрочка',
+      kind: 'browser',
+      frameLabel: 'demos/driving',
+      demoUrl: 'demos/driving/',
+      featured: false,
+      img: 'assets/works/work-driving.jpg',
+      alt: 'Главный экран автошколы КУРС со штампом лицензии, таблицей тарифов и формой записи',
+      width: 1120,
+      height: 700,
+      title: 'Автошкола «КУРС» (таблица тарифов + рассрочка 0%)',
+      meta: 'Архетип Регламент + штамп лицензии + чек-лист · 256 КБ',
+      summary: 'Светлый табличный стиль для услуг и обучения: штамп лицензии под углом -4°, запись сразу в первом экране, сравнительная таблица тарифов, расчёт рассрочки на 3 платежа и чек-лист документов.',
+      detail: 'Сайт автошколы (архетип «Регламент», #FFFFFF + #1F3A8A, локальные IBM Plex Sans + Consolas, 256 КБ, без AI-фото): чёткая таблица категорий с правым выравниванием цифр, калькулятор рассрочки 0% на 3 платежа, интерактивный чек-лист документов с сохранением и FAQ без лишних рамок. Подключён виджет правок ?review=pravki26.',
+    },
+    {
       id: 'repair',
       category: 'sites',
+      group: 'tools',
       tag: 'Терминал + поиск + трекер',
       kind: 'browser',
       frameLabel: 'demos/repair',
       demoUrl: 'demos/repair/',
-      featured: true,
+      featured: false,
       img: 'assets/works/work-repair.jpg',
       alt: 'Главный экран сервиса ремонта ПОРТ с поиском моделей, консолью и SVG-схемой устройства',
       width: 1120,
@@ -121,6 +241,7 @@ window.SITE_DATA = {
     {
       id: 'kitchen',
       category: 'sites',
+      group: 'tools',
       tag: 'Чертёж + расчёт + БД',
       kind: 'browser',
       frameLabel: 'demos/kitchen',
@@ -138,6 +259,7 @@ window.SITE_DATA = {
     {
       id: 'asian',
       category: 'sites',
+      group: 'delivery',
       tag: 'Сплит + PWA + бот',
       kind: 'browser',
       frameLabel: 'demos/asian',
@@ -155,6 +277,7 @@ window.SITE_DATA = {
     {
       id: 'food',
       category: 'sites',
+      group: 'delivery',
       tag: 'Витрина + PWA + бот',
       kind: 'browser',
       frameLabel: 'demos/food',
@@ -172,6 +295,7 @@ window.SITE_DATA = {
     {
       id: 'carwash',
       category: 'sites',
+      group: 'booking',
       tag: 'Сайт + БД + бот',
       kind: 'browser',
       frameLabel: 'demos/carwash',
@@ -189,6 +313,7 @@ window.SITE_DATA = {
     {
       id: 'barber',
       category: 'sites',
+      group: 'booking',
       tag: 'Сайт + БД + бот',
       kind: 'browser',
       frameLabel: 'demos/barber',
@@ -206,6 +331,7 @@ window.SITE_DATA = {
     {
       id: 'stroy',
       category: 'sites',
+      group: 'landing',
       tag: 'Сайты',
       kind: 'browser',
       frameLabel: 'demos/stroy',
@@ -223,6 +349,7 @@ window.SITE_DATA = {
     {
       id: 'korka',
       category: 'sites',
+      group: 'landing',
       tag: 'Сайты',
       kind: 'browser',
       frameLabel: 'demos/korka',
@@ -240,6 +367,7 @@ window.SITE_DATA = {
     {
       id: 'banya',
       category: 'sites',
+      group: 'landing',
       tag: 'Сайты',
       kind: 'browser',
       frameLabel: 'demos/banya',
@@ -257,6 +385,7 @@ window.SITE_DATA = {
     {
       id: 'potolki',
       category: 'sites',
+      group: 'landing',
       tag: 'Сайты',
       kind: 'browser',
       frameLabel: 'potolki-demo.local',
@@ -274,6 +403,7 @@ window.SITE_DATA = {
     {
       id: 'svod',
       category: 'bots',
+      group: 'tools',
       tag: 'Автоматизация',
       kind: 'doc',
       frameLabel: 'свод-отчётов.xlsx',

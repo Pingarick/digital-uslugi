@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пульт владельца: мини-CRM для сайтов и Telegram-ботов</title>
+  <meta name="description" content="Веб-админка без абонплаты для заявок с сайта и Telegram-бота: статусы, канбан, график выручки за 7 дней и экспорт в Excel CSV.">
+  <meta name="theme-color" content="#151A21">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="data.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <div class="crm-shell">
+    <!-- Top / Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <img src="assets/icon.svg" alt="" width="34" height="34">
+        <div>
+          <strong class="brand-name">Пульт владельца</strong>
+          <span class="brand-sub">мини-CRM без абонплаты</span>
+        </div>
+      </div>
+
+      <p class="side-kicker mono">ПРОЕКТЫ</p>
+      <nav class="proj-nav" id="proj-nav" aria-label="Выбор проекта"></nav>
+
+      <div class="side-foot">
+        <button type="button" class="side-btn" id="open-api-btn">Настройки API</button>
+        <button type="button" class="side-btn is-muted" id="reset-demo-btn">Сбросить демо</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="proj-title">Барбершоп «СРЕЗ»</h1>
+          <p class="page-sub" id="proj-sub">Онлайн-запись к мастерам · локальный демо-режим</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline" id="export-csv-btn">Выгрузить Excel (CSV)</button>
+          <button type="button" class="btn btn-primary" id="new-lead-btn">+ Новая заявка</button>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Сводка показателей">
+        <div class="kpi-card">
+          <span class="kpi-label">Выручка (выполнено)</span>
+          <strong class="kpi-val mono" id="kpi-rev">0 ₽</strong>
+          <span class="kpi-note" id="kpi-rev-note">по текущему проекту</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Новые и в работе</span>
+          <strong class="kpi-val mono" id="kpi-open">0</strong>
+          <span class="kpi-note" id="kpi-open-note">требуют действия</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Средний чек</span>
+          <strong class="kpi-val mono" id="kpi-avg">0 ₽</strong>
+          <span class="kpi-note">без отменённых</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Из Telegram / Mini App</span>
+          <strong class="kpi-val mono" id="kpi-tg">0%</strong>
+          <span class="kpi-note">остальные с сайта</span>
+        </div>
+      </section>
+
+      <!-- Revenue SVG Chart -->
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="chart-title" class="panel-title">Выручка за последние 7 дней</h2>
+            <p class="panel-sub">Сегодняшний столбец обновляется автоматически при смене статуса заявки на «Выполнено».</p>
+          </div>
+          <span class="mono chart-total" id="chart-week-total">0 ₽</span>
+        </div>
+        <div class="chart-host" id="chart-host"></div>
+      </section>
+
+      <!-- Orders / Leads Controls -->
+      <section class="panel orders-panel" aria-label="Заявки и заказы">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="view-switch" role="group" aria-label="Вид списка">
+              <button type="button" class="view-btn is-active" data-view="table">Таблица</button>
+              <button type="button" class="view-btn" data-view="kanban">Канбан</button>
+            </div>
+            <div class="status-filters" role="group" aria-label="Фильтр по статусу">
+              <button type="button" class="f-btn is-active" data-st="all">Все</button>
+              <button type="button" class="f-btn" data-st="new">Новые</button>
+              <button type="button" class="f-btn" data-st="work">В работе</button>
+              <button type="button" class="f-btn" data-st="done">Выполнено</button>
+            </div>
+          </div>
+
+          <label class="search-box">
+            <span class="sr-only">Поиск по имени, телефону или коду</span>
+            <input id="search-input" type="search" placeholder="Поиск: имя, телефон, код">
+          </label>
+        </div>
+
+        <div id="table-view" class="table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th scope="col">Код</th>
+                <th scope="col">Клиент</th>
+                <th scope="col">Услуга / заказ</th>
+                <th scope="col">Время</th>
+                <th scope="col">Источник</th>
+                <th scope="col" class="num">Сумма</th>
+                <th scope="col">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="crm-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="kanban-view" class="kanban-grid" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add New Lead Modal -->
+  <div class="modal-bg" id="lead-bg" hidden></div>
+  <div class="modal" id="lead-modal" role="dialog" aria-modal="true" aria-labelledby="lm-title" hidden>
+    <div class="modal-head">
+      <h2 id="lm-title">Новая заявка вручную</h2>
+      <button type="button" class="close-btn" id="lm-close" aria-label="Закрыть">x</button>
+    </div>
+    <form id="lead-form" class="modal-body" novalidate>
+      <div class="field"><label for="m-client">Имя клиента</label><input id="m-client" required placeholder="Сергей Иванов"></div>
+      <div class="field"><label for="m-phone">Телефон</label><input id="m-phone" required placeholder="+7 (959) 000-00-00"></div>
+      <div class="field"><label for="m-service">Услуга или состав заказа</label><input id="m-service" required placeholder="Комплекс / позиция"></div>
+      <div class="field-row">
+        <div class="field"><label for="m-amount">Сумма, ₽</label><input id="m-amount" type="number" min="0" step="50" value="1500"></div>
+        <div class="field">
+          <label for="m-source">Источник</label>
+          <select id="m-source">
+            <option value="Telegram-бот">Telegram-бот</option>
+            <option value="Сайт">Сайт</option>
+            <option value="Mini App">Mini App</option>
+            <option value="Телефон">Телефон</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Добавить заявку</button>
+    </form>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div class="modal-bg" id="api-bg" hidden></div>
+  <div class="modal" id="api-modal" role="dialog" aria-modal="true" aria-labelledby="am-title" hidden>
+    <div class="modal-head">
+      <h2 id="am-title">Подключение живого API</h2>
+      <button type="button" class="close-btn" id="am-close" aria-label="Закрыть">x</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-size:14px;color:var(--muted);">Этот интерфейс подключается к вашей базе Supabase (Edge Function) или автономному российскому VPS (`vps-booking-kit`) без абонплаты за Битрикс или YCLIENTS.</p>
+      <div class="field">
+        <label for="api-endpoint">Эндпоинт текущего проекта</label>
+        <input id="api-endpoint" class="mono" type="text" readonly>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--muted);">Сейчас включён интерактивный демо-режим: любые изменения статусов и новые заявки сохраняются локально в браузере и пересчитывают график выручки и Excel-выгрузку.</p>
+      <button type="button" class="btn btn-primary btn-block" id="am-ok">Понятно</button>
+    </div>
+  </div>
+  <script src="../../review/review.js?v=1" data-review-token="pravki26" data-api="https://czeyvipdgokrbwyjhybk.supabase.co/functions/v1/review-comment" data-anon-key="sb_publishable_lkwhvPkFO8aAK0jhLEzxuA_aUXYoEkI"></script>
+</body>
+</html>

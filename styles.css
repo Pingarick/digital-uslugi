@@ -1001,6 +1001,184 @@ img {
   color: var(--ink-muted);
 }
 
+/* Turnkey Packages (flat architectural columns) */
+.packages-block {
+  margin-bottom: 36px;
+}
+
+.packages-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background-color: var(--surface);
+}
+
+@media (min-width: 900px) {
+  .packages-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.package-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background-color: var(--bg);
+}
+
+.package-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.package-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.package-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.package-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.package-price {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.package-term {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.package-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.package-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.package-list li::before {
+  content: "+";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.package-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Live review callout strip */
+.review-callout {
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  background-color: var(--dark-bg);
+  background-image: var(--paper-grain-dark);
+  color: var(--dark-text);
+  border: 1px solid var(--dark-line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .review-callout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+}
+
+.review-callout-copy {
+  max-width: 64ch;
+}
+
+.review-callout-kicker {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-bright);
+}
+
+.review-callout-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dark-text);
+}
+
+.review-callout-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--dark-muted);
+}
+
+.review-callout-actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .review-callout {
+    padding: 20px;
+  }
+  .review-callout-actions .btn {
+    width: 100%;
+  }
+}
+
 /* Works Gallery with framed presentation plates */
 .works-section {
   background-color: var(--surface-warm);
@@ -1108,7 +1286,7 @@ img {
 
 .work-img-box {
   width: 100%;
-  flex: 1;
+  flex: 0 0 auto;
   overflow: hidden;
   background-color: var(--surface);
   border-bottom: 1px solid var(--line);
@@ -1116,15 +1294,15 @@ img {
 
 .work-img-box img {
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
   transition: transform 360ms ease;
 }
 
 .work-img-box.is-featured img {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 
 .work-img-box.is-doc img {
@@ -1148,6 +1326,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1;
 }
 
 .work-meta-row {

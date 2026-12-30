@@ -1,0 +1,75 @@
+/* Демо-данные для мини-CRM «Пульт владельца».
+ * Подключается к Supabase Edge Functions или российскому VPS (см. кнопку «Настройки API»).
+ */
+window.CRM_SEED = {
+  projects: [
+    {
+      id: 'barber',
+      name: 'Барбершоп «СРЕЗ»',
+      short: 'СРЕЗ',
+      niche: 'Онлайн-запись к мастерам',
+      apiHint: 'https://czeyvipdgokrbwyjhybk.supabase.co/functions/v1/telegram-bot',
+      days: ['24 дек', '25 дек', '26 дек', '27 дек', '28 дек', '29 дек', '30 дек'],
+      baseRevenue: [6800, 8200, 9500, 11200, 7400, 10800, 0],
+      items: [
+        { id: 'SZ-104', client: 'Артём Волков', phone: '+7 (959) 114-22-01', service: 'Комплекс: стрижка + борода (Максим)', slot: '30 дек, 14:00', amount: 1800, source: 'Telegram-бот', status: 'done' },
+        { id: 'SZ-105', client: 'Кирилл Савин', phone: '+7 (959) 288-10-44', service: 'Мужская стрижка (Артём)', slot: '30 дек, 15:30', amount: 1200, source: 'Сайт', status: 'done' },
+        { id: 'SZ-106', client: 'Олег Миронов', phone: '+7 (959) 340-51-19', service: 'Моделирование бороды (Денис)', slot: '30 дек, 17:00', amount: 900, source: 'Telegram-бот', status: 'work' },
+        { id: 'SZ-107', client: 'Илья Громов', phone: '+7 (959) 412-09-77', service: 'Комплекс: стрижка + борода (Артём)', slot: '30 дек, 18:00', amount: 1800, source: 'Сайт', status: 'new' },
+        { id: 'SZ-108', client: 'Денис Новиков', phone: '+7 (959) 521-33-08', service: 'Стрижка машинкой + окантовка (Максим)', slot: '31 дек, 11:00', amount: 800, source: 'Telegram-бот', status: 'new' },
+        { id: 'SZ-109', client: 'Максим Руднев', phone: '+7 (959) 607-48-12', service: 'Мужская стрижка (Денис)', slot: '29 дек, 16:00', amount: 1200, source: 'Сайт', status: 'done' },
+        { id: 'SZ-110', client: 'Павел Кузин', phone: '+7 (959) 701-16-25', service: 'Опасное бритьё (Максим)', slot: '30 дек, 12:00', amount: 1000, source: 'Сайт', status: 'cancel' },
+      ],
+    },
+    {
+      id: 'carwash',
+      name: 'Автомойка «КОНТУР»',
+      short: 'КОНТУР',
+      niche: 'Боксы, калькулятор кузова и бот',
+      apiHint: 'https://czeyvipdgokrbwyjhybk.supabase.co/functions/v1/carwash-telegram-bot',
+      days: ['24 дек', '25 дек', '26 дек', '27 дек', '28 дек', '29 дек', '30 дек'],
+      baseRevenue: [14200, 16800, 19400, 22100, 15900, 20400, 0],
+      items: [
+        { id: 'CW-211', client: 'Сергей Дронов', phone: '+7 (959) 210-44-09', service: 'Кроссовер · Комплекс + воск (Бокс 01)', slot: '30 дек, 13:00', amount: 2100, source: 'Telegram-бот', status: 'done' },
+        { id: 'CW-212', client: 'Наталья Орлова', phone: '+7 (959) 334-18-55', service: 'Седан · 2-фазная + осмос (Бокс 02)', slot: '30 дек, 14:00', amount: 1100, source: 'Сайт', status: 'done' },
+        { id: 'CW-213', client: 'Виктор Песков', phone: '+7 (959) 480-72-14', service: 'Внедорожник · Химчистка салона (Бокс 03)', slot: '30 дек, 15:00', amount: 6800, source: 'Telegram-бот', status: 'work' },
+        { id: 'CW-214', client: 'Роман Ежов', phone: '+7 (959) 519-06-30', service: 'Кроссовер · Салон + полировка фар', slot: '30 дек, 16:30', amount: 3400, source: 'Сайт', status: 'new' },
+        { id: 'CW-215', client: 'Андрей Белый', phone: '+7 (959) 622-89-01', service: 'Седан · Быстрая мойка арок (Бокс 01)', slot: '30 дек, 18:00', amount: 850, source: 'Telegram-бот', status: 'new' },
+        { id: 'CW-216', client: 'Евгений Котов', phone: '+7 (959) 733-15-42', service: 'Минивэн · Комплекс + антидождь', slot: '29 дек, 17:00', amount: 2900, source: 'Сайт', status: 'done' },
+      ],
+    },
+    {
+      id: 'food',
+      name: 'Доставка «ЮДЗУ / Жар и Тесто»',
+      short: 'ДОСТАВКА',
+      niche: 'Корзина, PWA Mini App и кухня',
+      apiHint: 'https://czeyvipdgokrbwyjhybk.supabase.co/functions/v1/create-food-order',
+      days: ['24 дек', '25 дек', '26 дек', '27 дек', '28 дек', '29 дек', '30 дек'],
+      baseRevenue: [21400, 24900, 28600, 34200, 31800, 26500, 0],
+      items: [
+        { id: 'ЮД-742', client: 'Марина Литвин', phone: '+7 (959) 144-90-11', service: 'Сет «Юдзу» + Том Ям (ЮДЗУ10)', slot: '30 дек, 16:12', amount: 2277, source: 'Mini App', status: 'done' },
+        { id: 'ЖТ-318', client: 'Игорь Панов', phone: '+7 (959) 256-31-80', service: 'Сет «Две из печи» + сырный бортик', slot: '30 дек, 16:35', amount: 1610, source: 'Сайт', status: 'done' },
+        { id: 'ЮД-748', client: 'Ольга Ткач', phone: '+7 (959) 391-04-62', service: 'Рамен Тонкоцу x2 + Филадельфия 8 шт.', slot: '30 дек, 17:08', amount: 1870, source: 'Mini App', status: 'work' },
+        { id: 'ЖТ-321', client: 'Дарья Смирнова', phone: '+7 (959) 402-77-15', service: 'Пепперони 33 см + крылышки 12 шт.', slot: '30 дек, 17:20', amount: 1480, source: 'Сайт', status: 'new' },
+        { id: 'ЮД-750', client: 'Никита Лебедев', phone: '+7 (959) 588-40-29', service: 'Вок говядина + гёдза 10 шт. + юдзу-матча', slot: '30 дек, 17:32', amount: 1470, source: 'Mini App', status: 'new' },
+        { id: 'ЖТ-311', client: 'Алина Соколова', phone: '+7 (959) 615-22-94', service: 'Самовывоз (-10%): Четыре сыра + фокачча', slot: '29 дек, 19:15', amount: 1017, source: 'Сайт', status: 'done' },
+      ],
+    },
+    {
+      id: 'kitchen',
+      name: 'Мебель «ГРАНЬ»',
+      short: 'ГРАНЬ',
+      niche: 'Калькулятор кухонь и выезд на замер',
+      apiHint: 'https://czeyvipdgokrbwyjhybk.supabase.co/functions/v1/create-kitchen-lead',
+      days: ['24 дек', '25 дек', '26 дек', '27 дек', '28 дек', '29 дек', '30 дек'],
+      baseRevenue: [0, 204000, 0, 124000, 0, 268000, 0],
+      items: [
+        { id: 'ГР-265', client: 'Елена Мороз', phone: '+7 (959) 190-14-33', service: 'Прямая кухня 3600 мм, Софт-тач Шалфей', slot: '29 дек · сдача', amount: 204000, source: 'Сайт', status: 'done' },
+        { id: 'ГР-268', client: 'Алексей Жук', phone: '+7 (959) 244-68-02', service: 'Угловая 3400x2200 мм, Эмаль + Blum', slot: '30 дек · раскрой', amount: 268000, source: 'Telegram-бот', status: 'work' },
+        { id: 'ГР-270', client: 'Ирина Власова', phone: '+7 (959) 377-55-18', service: 'Кухня с островом 3200 мм, Фарфор', slot: '04 янв · замер', amount: 332000, source: 'Сайт', status: 'new' },
+        { id: 'ГР-271', client: 'Михаил Кравчук', phone: '+7 (959) 466-91-70', service: 'Шкаф в прихожую 2800x580 мм', slot: '05 янв · замер', amount: 124000, source: 'Telegram-бот', status: 'new' },
+        { id: 'ГР-260', client: 'Татьяна Руснак', phone: '+7 (959) 510-03-88', service: 'Гардеробная со стеклянным профилем', slot: '28 дек · монтаж', amount: 138000, source: 'Сайт', status: 'done' },
+      ],
+    },
+  ],
+};

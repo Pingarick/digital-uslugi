@@ -26,6 +26,7 @@
   const calcDesc = document.getElementById('calc-desc');
   const calcApplyBtn = document.getElementById('calc-apply-btn');
 
+  const packagesGrid = document.getElementById('packages-grid');
   const serviceTabs = document.getElementById('service-tabs');
   const servicesPanel = document.getElementById('services-panel');
   const servicesTbody = document.getElementById('services-tbody');
@@ -250,14 +251,84 @@
     });
   }
 
-  /* Works showcase + category filter + framed presentation plates */
+  /* Turnkey packages (flat architectural columns) */
+  function renderPackages() {
+    if (!packagesGrid || !Array.isArray(DATA.packages)) return;
+    packagesGrid.innerHTML = '';
+    DATA.packages.forEach((pkg) => {
+      const col = document.createElement('article');
+      col.className = 'package-col';
+
+      const top = document.createElement('div');
+      top.className = 'package-top';
+
+      const num = document.createElement('span');
+      num.className = 'package-num';
+      num.textContent = pkg.num;
+
+      const name = document.createElement('h4');
+      name.className = 'package-name';
+      name.textContent = pkg.name;
+
+      top.append(num, name);
+
+      const priceRow = document.createElement('div');
+      priceRow.className = 'package-price-row';
+
+      const price = document.createElement('strong');
+      price.className = 'package-price';
+      price.textContent = pkg.price;
+
+      const term = document.createElement('span');
+      term.className = 'package-term';
+      term.textContent = pkg.term;
+
+      priceRow.append(price, term);
+
+      const ul = document.createElement('ul');
+      ul.className = 'package-list';
+      (pkg.items || []).forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-secondary btn-sm package-btn';
+      btn.textContent = 'Выбрать пакет';
+      btn.addEventListener('click', () => {
+        const svc = DATA.services.find((s) => s.id === pkg.serviceId);
+        if (svc && briefService) briefService.value = formatServiceOptionValue(svc);
+        if (briefNote) briefNote.value = `Интересует пакет: ${pkg.name} (${pkg.price}). `;
+        const reqSection = document.getElementById('request');
+        if (reqSection) reqSection.scrollIntoView({ behavior: 'smooth' });
+        window.setTimeout(() => {
+          if (briefName) briefName.focus();
+        }, 350);
+      });
+
+      col.append(top, priceRow, ul, btn);
+      packagesGrid.appendChild(col);
+    });
+  }
+
+  /* Works showcase + format filter + framed presentation plates */
   function renderWorkTabs() {
     if (!workTabs) return;
-    const usedCats = new Set(DATA.works.map((w) => w.category));
-    const tabs = [
-      { id: 'all', label: `Все (${DATA.works.length})` },
-      ...DATA.categories.filter((c) => usedCats.has(c.id)).map((c) => ({ id: c.id, label: c.label })),
-    ];
+    const filters = Array.isArray(DATA.workFilters) && DATA.workFilters.length
+      ? DATA.workFilters
+      : [{ id: 'all', label: 'Все' }];
+
+    const tabs = filters
+      .map((f) => {
+        const count =
+          f.id === 'all'
+            ? DATA.works.length
+            : DATA.works.filter((w) => w.group === f.id).length;
+        return { id: f.id, label: `${f.label} (${count})`, count };
+      })
+      .filter((t) => t.id === 'all' || t.count > 0);
 
     workTabs.innerHTML = '';
     tabs.forEach((t) => {
@@ -287,7 +358,7 @@
     const list =
       activeWorkFilter === 'all'
         ? DATA.works
-        : DATA.works.filter((w) => w.category === activeWorkFilter);
+        : DATA.works.filter((w) => w.group === activeWorkFilter);
 
     list.forEach((work, idx) => {
       const article = document.createElement('article');
@@ -680,6 +751,7 @@
 
   renderStaticSections();
   renderCalc();
+  renderPackages();
   renderServiceTabs();
   renderServiceRows();
   renderWorkTabs();
