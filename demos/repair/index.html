@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ПОРТ: сервис ремонта смартфонов, ноутбуков и консолей в Луганске</title>
+  <meta name="description" content="Точная цена ремонта до разбора: iPhone, Samsung, Xiaomi, MacBook, ноутбуки и PlayStation 5 в Луганске. Живой поиск модели, склад запчастей и трекер статуса квитанции.">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="config.js?v=1" defer></script>
+  <script src="repair-data.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к прайсу</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ПОРТ, на главную">
+        <img src="assets/icon.svg" alt="" width="32" height="32" class="brand-icon">
+        <span class="brand-copy">
+          <span class="brand-name mono">ПОРТ</span>
+          <span class="brand-status" id="lab-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="lab-status-text">Пн-Вс, 10:00-20:00</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#catalog">Прайс и поиск</a>
+        <a href="#tracker">Статус ремонта</a>
+        <a href="#lab">Стандарты</a>
+        <a href="#book">Запись</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79590000000" class="header-phone mono">+7 (959) 000-00-00</a>
+        <a href="#book" class="btn btn-accent header-cta">Сдать устройство</a>
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="toggle-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </span>
+          <span class="toggle-close" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+          <a href="#catalog">Прайс и поиск модели</a>
+          <a href="#tracker">Проверить статус ремонта</a>
+          <a href="#lab">Оборудование и стандарты</a>
+          <a href="#book">Запись в мастерскую</a>
+        </nav>
+        <a href="tel:+79590000000" class="btn btn-outline btn-block mono">+7 (959) 000-00-00</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Terminal Split -->
+    <section id="top" class="hero-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="grid-box hero-frame">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+
+          <div class="hero-grid">
+            <div class="hero-left">
+              <p class="prompt-line mono">&gt; сервис · Луганск · ул. Демёхина, 22</p>
+              <h1 id="hero-title" class="hero-title">Ремонт телефонов и ноутбуков <span class="hl">с точной ценой</span> до разбора</h1>
+              <p class="hero-lead">Найдите модель прямо здесь, посмотрите наличие детали на складе и зафиксируйте смету. Диагностика бесплатна при ремонте.</p>
+
+              <form class="hero-search" id="hero-search-form" autocomplete="off">
+                <label class="sr-only" for="hero-search-input">Поиск модели</label>
+                <span class="search-prefix mono" aria-hidden="true">$</span>
+                <input id="hero-search-input" type="text" placeholder="Модель: iPhone 15 Pro, MacBook M2, PS5..." aria-controls="hero-search-results">
+                <button type="submit" class="btn btn-accent">Найти</button>
+              </form>
+              <div class="search-suggest" id="hero-search-results" hidden></div>
+
+              <div class="quick-chips" role="group" aria-label="Популярные модели">
+                <button type="button" class="chip mono" data-pick-model="iphone-15-pro">iPhone 15 Pro</button>
+                <button type="button" class="chip mono" data-pick-model="macbook-air-m2">MacBook Air M2</button>
+                <button type="button" class="chip mono" data-pick-model="samsung-s24">Samsung S24</button>
+                <button type="button" class="chip mono" data-pick-model="ps5">PlayStation 5</button>
+              </div>
+
+              <dl class="hero-stats">
+                <div>
+                  <dt class="mono">45 мин</dt>
+                  <dd>замена экрана или АКБ</dd>
+                </div>
+                <div>
+                  <dt class="mono">0 ₽</dt>
+                  <dd>диагностика узлов</dd>
+                </div>
+                <div>
+                  <dt class="mono">12 мес</dt>
+                  <dd>гарантия на пайку</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Live Diagnostic Console -->
+            <div class="hero-right">
+              <div class="console-win">
+                <div class="console-head mono">
+                  <span>port-diag v2.4</span>
+                  <span id="console-stock-pill" class="stock-pill is-ok">склад: готов</span>
+                </div>
+                <div class="console-cmd mono">
+                  <span class="cmd-prompt">$</span>
+                  <span id="console-cmd-text">port check --model "iPhone 15 Pro"</span><span class="cursor" aria-hidden="true"></span>
+                </div>
+
+                <div class="console-schematic" id="console-schematic" aria-label="Схема диагностируемых узлов"></div>
+
+                <div class="console-rows" id="console-rows"></div>
+
+                <div class="console-foot">
+                  <button type="button" class="btn btn-accent btn-block" id="console-jump-btn">Открыть полный прайс модели</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Live Price Table -->
+    <section id="catalog" class="section-block rv" aria-labelledby="catalog-heading">
+      <div class="container">
+        <p class="prompt-line mono">&gt; прайс и наличие запчастей</p>
+        <h2 id="catalog-heading" class="section-title">Точная стоимость по моделям</h2>
+        <p class="section-sub">Отметьте нужные работы: при двух и более позициях скидка 10% начисляется автоматически.</p>
+
+        <div class="cat-bar" id="cat-tabs" role="tablist" aria-label="Категории устройств"></div>
+
+        <div class="catalog-tools">
+          <div class="model-chips" id="model-chips" role="group" aria-label="Выбор модели"></div>
+          <label class="filter-input-wrap">
+            <span class="mono">$</span>
+            <input id="catalog-filter" type="text" placeholder="Фильтр по работе или модели">
+          </label>
+        </div>
+
+        <div class="grid-box table-box">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <div class="table-wrap">
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th scope="col">Работа / <span id="active-model-label" class="mono">iPhone 15 Pro</span></th>
+                  <th scope="col">Склад</th>
+                  <th scope="col">Срок</th>
+                  <th scope="col">Гарантия</th>
+                  <th scope="col" class="num-col">Цена</th>
+                  <th scope="col" class="act-col">Смета</th>
+                </tr>
+              </thead>
+              <tbody id="price-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="estimate-strip" id="estimate-strip" hidden>
+          <div class="estimate-info">
+            <span class="mono estimate-tag" id="est-count">0 работ</span>
+            <strong class="mono estimate-sum" id="est-total">0 ₽</strong>
+            <span class="estimate-note" id="est-discount-note"></span>
+          </div>
+          <div class="estimate-actions">
+            <button type="button" class="btn btn-outline" id="est-clear-btn">Сбросить</button>
+            <button type="button" class="btn btn-accent" id="est-book-btn">Оформить заявку с расчётом</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticket Status Tracker -->
+    <section id="tracker" class="section-block rv" aria-labelledby="tracker-heading">
+      <div class="container">
+        <p class="prompt-line mono">&gt; проверка статуса ремонта</p>
+        <h2 id="tracker-heading" class="section-title">Трекер по номеру квитанции</h2>
+        <p class="section-sub">Введите номер со стойки приёмки или нажмите на пример ниже, чтобы увидеть этапы и журнал мастера.</p>
+
+        <div class="grid-box tracker-box">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+
+          <div class="tracker-controls">
+            <form id="tracker-form" class="tracker-form" autocomplete="off">
+              <label class="sr-only" for="tracker-input">Номер квитанции</label>
+              <input id="tracker-input" class="mono" type="text" value="ПР-402" placeholder="ПР-402">
+              <button type="submit" class="btn btn-accent">Проверить</button>
+            </form>
+            <div class="tracker-samples" id="tracker-samples" role="group" aria-label="Примеры квитанций"></div>
+          </div>
+
+          <div class="tracker-result" id="tracker-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab Standards -->
+    <section id="lab" class="section-block rv" aria-labelledby="lab-heading">
+      <div class="container">
+        <p class="prompt-line mono">&gt; оборудование и стандарты</p>
+        <h2 id="lab-heading" class="section-title">Инженерный подход без воды</h2>
+
+        <div class="standards-grid" id="standards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="book" class="section-block rv" aria-labelledby="book-heading">
+      <div class="container">
+        <p class="prompt-line mono">&gt; запись в мастерскую</p>
+
+        <div class="grid-box book-box">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+
+          <div class="book-grid">
+            <div class="book-info">
+              <h2 id="book-heading" class="section-title">Забронируйте деталь и время приёмки</h2>
+              <p class="section-sub">После отправки выдаём номер квитанции: его сразу можно отследить в блоке статуса выше.</p>
+
+              <div class="attached-calc" id="attached-calc">
+                <div class="attached-head mono">
+                  <span>ВЫБРАННАЯ СМЕТА</span>
+                  <button type="button" class="link-btn" id="book-clear-sel">Очистить</button>
+                </div>
+                <div id="attached-list" class="attached-list"></div>
+              </div>
+
+              <dl class="contacts-dl">
+                <div><dt>Адрес</dt><dd>Луганск, ул. Демёхина, 22</dd></div>
+                <div><dt>График</dt><dd class="mono">Пн-Вс, 10:00-20:00</dd></div>
+                <div><dt>Телефон</dt><dd><a class="mono" href="tel:+79590000000">+7 (959) 000-00-00</a></dd></div>
+              </dl>
+            </div>
+
+            <div class="book-form-wrap">
+              <form id="book-form" class="book-form" novalidate>
+                <div class="visit-switch" role="group" aria-label="Способ сдачи">
+                  <button type="button" class="visit-btn is-active" data-visit="shop">Принесу в сервис</button>
+                  <button type="button" class="visit-btn" data-visit="courier">Выезд курьера</button>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="f-name">Имя</label>
+                    <input id="f-name" type="text" required minlength="2" maxlength="80" placeholder="Игорь">
+                  </div>
+                  <div class="field">
+                    <label for="f-phone">Телефон</label>
+                    <input id="f-phone" type="tel" required placeholder="+7 (959) 000-00-00">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-model">Устройство и модель</label>
+                  <input id="f-model" type="text" required maxlength="120" value="iPhone 15 Pro" placeholder="Например: iPhone 15 Pro / ASUS ROG">
+                </div>
+
+                <div class="field">
+                  <label for="f-comment">Описание неисправности</label>
+                  <textarea id="f-comment" rows="3" maxlength="300" placeholder="Упал, нет изображения / не держит заряд / шумит кулер"></textarea>
+                </div>
+
+                <p class="form-error" id="f-error" hidden></p>
+                <button type="submit" class="btn btn-accent btn-lg btn-block">Получить номер квитанции</button>
+              </form>
+
+              <div id="book-success" class="book-success" hidden>
+                <p class="mono ok-tag">КВИТАНЦИЯ СОЗДАНА</p>
+                <h3 class="mono" id="ok-code">ПР-000</h3>
+                <p id="ok-desc"></p>
+                <div class="ok-actions">
+                  <button type="button" class="btn btn-accent" id="ok-open-tracker">Открыть в трекере статуса</button>
+                  <button type="button" class="btn btn-outline" id="ok-new-btn">Новая заявка</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="mono footer-brand">&gt;_ ПОРТ</span>
+        <span class="footer-meta">Луганск, ул. Демёхина, 22 · Пн-Вс, 10:00-20:00</span>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#catalog">Прайс и поиск</a>
+        <a href="#tracker">Статус ремонта</a>
+        <a href="#lab">Стандарты</a>
+        <a href="#book">Запись</a>
+        <a href="tel:+79590000000" class="mono">+7 (959) 000-00-00</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../../review/review.js?v=1" data-review-token="pravki26" data-api="https://czeyvipdgokrbwyjhybk.supabase.co/functions/v1/review-comment" data-anon-key="sb_publishable_lkwhvPkFO8aAK0jhLEzxuA_aUXYoEkI"></script>
+</body>
+</html>
