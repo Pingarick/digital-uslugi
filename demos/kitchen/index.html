@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ГРАНЬ: кухни и шкафы на заказ по чертежу в Луганске</title>
+  <meta name="description" content="Кухни и встроенные шкафы по индивидуальным размерам в Луганске. Живой расчёт с чертежом, ЧПУ-присадка с допуском 0,1 мм, PUR-кромка и бесплатный лазерный замер.">
+  <meta name="theme-color" content="#F4F7FA">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="config.js?v=1" defer></script>
+  <script src="catalog-data.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ГРАНЬ, на главную">
+        <span class="brand-box">ГРАНЬ</span>
+        <span class="brand-meta">
+          <span class="brand-sub">Мебельный цех · Луганск</span>
+          <span class="brand-status" id="shop-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="shop-status-text">Пн-Сб, 09:00-19:00</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#calc">Чертёж и смета</a>
+        <a href="#projects">Объекты</a>
+        <a href="#specs">Допуски и цех</a>
+        <a href="#steps">Этапы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79590000000" class="header-phone mono">+7 (959) 000-00-00</a>
+        <a href="#measure" class="btn btn-primary header-cta">Записаться на замер</a>
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="toggle-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </span>
+          <span class="toggle-close" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+          <a href="#calc">Чертёж и расчёт сметы</a>
+          <a href="#projects">Паспорта объектов</a>
+          <a href="#specs">Допуски и цех ЧПУ</a>
+          <a href="#steps">Этапы изготовления</a>
+          <a href="#measure">Бесплатный замер</a>
+        </nav>
+        <a href="tel:+79590000000" class="btn btn-outline btn-block mono">+7 (959) 000-00-00</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Sheet 01: Drafting Stand Hero -->
+    <section id="top" class="hero-sheet-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="sheet-frame hero-sheet">
+          <div class="sheet-bar">
+            <span class="mono sheet-tag" id="hero-sheet-code">ЛИСТ 01 / КУХНЯ</span>
+            <span class="mono sheet-coords">ШОУРУМ: УЛ. ОБОРОННАЯ, 112 · МАСШТАБ 1:25</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-copy-col">
+              <div class="hero-tabs" role="tablist" aria-label="Тип планировки">
+                <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-hero-mode="kitchen">Угловые и в потолок</button>
+                <button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-mode="island">Кухни с островом</button>
+              </div>
+
+              <h1 id="hero-title" class="hero-title">Кухни и шкафы в размер до миллиметра в Луганске</h1>
+              <p class="hero-lead">Собственный цех с ЧПУ-присадкой и влагостойкой PUR-кромкой. Сначала выпускаем рабочий чертёж со схемой розеток, потом пилим.</p>
+
+              <div class="hero-actions">
+                <a href="#calc" class="btn btn-primary btn-lg">Собрать чертёж и смету</a>
+                <a href="#projects" class="btn btn-outline btn-lg">Смотреть объекты</a>
+              </div>
+
+              <dl class="hero-metrics">
+                <div>
+                  <dt class="mono">25 дней</dt>
+                  <dd>средний цикл в цеху</dd>
+                </div>
+                <div>
+                  <dt class="mono">2 мм</dt>
+                  <dd>зазор к потолку по лазеру</dd>
+                </div>
+                <div>
+                  <dt class="mono">3 года</dt>
+                  <dd>гарантия на корпус и монтаж</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero-blueprint-col">
+              <div class="dim-stage">
+                <div class="dim-top" aria-hidden="true">
+                  <span class="dim-line-h"></span>
+                  <span class="dim-val mono" id="hero-dim-top">3 400 мм</span>
+                  <span class="dim-line-h"></span>
+                </div>
+
+                <div class="dim-center-row">
+                  <div class="dim-photo-wrap" id="hero-photo-wrap">
+                    <img
+                      id="hero-img"
+                      src="assets/photos/hero-kitchen.jpg"
+                      alt="Угловая кухня до потолка: матовая графитовая эмаль, пеналы в дубовом шпоне и тонкая каменная столешница"
+                      width="1040"
+                      height="760"
+                      fetchpriority="high"
+                    >
+                    <div id="hero-hotspots" class="hotspots-layer" aria-label="Узлы конструкции"></div>
+                  </div>
+                  <div class="dim-right" aria-hidden="true">
+                    <span class="dim-line-v"></span>
+                    <span class="dim-val-v mono" id="hero-dim-right">2 720 мм</span>
+                    <span class="dim-line-v"></span>
+                  </div>
+                </div>
+
+                <div class="dim-bottom" aria-hidden="true">
+                  <span class="dim-line-h"></span>
+                  <span class="dim-val mono" id="hero-dim-bottom">глубина 600 мм</span>
+                  <span class="dim-line-h"></span>
+                </div>
+              </div>
+
+              <div class="node-readout" id="node-readout" aria-live="polite">
+                <span class="node-badge mono" id="node-badge">УЗЕЛ 01</span>
+                <div class="node-text">
+                  <strong id="node-title">Фасады МДФ эмаль 19 мм</strong>
+                  <p id="node-spec">Двусторонняя матовая окраска, фрезеровка под J-профиль, влагостойкая основа без плёнки.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet 02: Interactive SVG Blueprint Calculator -->
+    <section id="calc" class="section-block rv" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="sheet-kicker mono">ЛИСТ 02 / КОНСТРУКТОР И ВЕДОМОСТЬ</p>
+          <h2 id="calc-heading" class="section-title">Живой чертёж и предварительная смета</h2>
+          <p class="section-sub">Задайте форму, размеры стен и оттенок фасадов: план сверху перестроится в миллиметрах, а справа обновится ведомость с ценой монтажа.</p>
+        </div>
+
+        <div class="sheet-frame calc-sheet">
+          <div class="calc-grid">
+            <!-- Controls -->
+            <div class="calc-controls">
+              <div class="ctrl-group">
+                <p class="ctrl-label mono">1. Тип и конфигурация</p>
+                <div class="seg-grid" id="calc-layouts" role="group" aria-label="Планировка"></div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="range-head">
+                  <label class="ctrl-label mono" for="range-a" id="label-a">Сторона А (основная стена)</label>
+                  <span class="mono range-val" id="val-a">3 400 мм</span>
+                </div>
+                <input id="range-a" class="bp-range" type="range" min="1800" max="4800" step="100" value="3400">
+              </div>
+
+              <div class="ctrl-group" id="group-b">
+                <div class="range-head">
+                  <label class="ctrl-label mono" for="range-b" id="label-b">Сторона Б (примыкание)</label>
+                  <span class="mono range-val" id="val-b">2 200 мм</span>
+                </div>
+                <input id="range-b" class="bp-range" type="range" min="1400" max="3200" step="100" value="2200">
+              </div>
+
+              <label class="check-line">
+                <input id="check-ceiling" type="checkbox" checked>
+                <span>Верхние антресоли до потолка (высота 2 720 мм)</span>
+              </label>
+
+              <div class="ctrl-group">
+                <p class="ctrl-label mono">2. Оттенок фасадов на плане</p>
+                <div class="swatch-row" id="calc-swatches" role="group" aria-label="Оттенок фасадов"></div>
+                <p class="swatch-caption" id="swatch-caption">Графит матовый</p>
+              </div>
+
+              <div class="ctrl-group">
+                <label class="ctrl-label mono" for="sel-facade">3. Основа фасадов</label>
+                <select id="sel-facade" class="bp-select"></select>
+              </div>
+
+              <div class="ctrl-pair">
+                <div class="ctrl-group" id="group-countertop">
+                  <label class="ctrl-label mono" for="sel-countertop">4. Столешница</label>
+                  <select id="sel-countertop" class="bp-select"></select>
+                </div>
+                <div class="ctrl-group">
+                  <label class="ctrl-label mono" for="sel-hardware">5. Фурнитура</label>
+                  <select id="sel-hardware" class="bp-select"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live SVG plan + Stamp -->
+            <div class="calc-output">
+              <div class="blueprint-box">
+                <div class="blueprint-box-head">
+                  <span class="mono">ПЛАН СВЕРХУ · ВИД А-А</span>
+                  <span class="mono" id="svg-scale-note">мм</span>
+                </div>
+                <div class="svg-canvas" id="svg-plan-host" aria-label="Интерактивный чертёж планировки"></div>
+                <div class="blueprint-legend mono">
+                  <span><i class="lg-solid"></i> Нижние базы / пеналы</span>
+                  <span><i class="lg-dash"></i> Верх / антресоли</span>
+                  <span><i class="lg-sink"></i> Мойка / варочная</span>
+                </div>
+              </div>
+
+              <aside class="stamp-card" aria-label="Ведомость расчёта">
+                <div class="stamp-head">
+                  <span class="mono">ВЕДОМОСТЬ РАСЧЁТА</span>
+                  <span class="mono" id="stamp-meters">5.0 п.м.</span>
+                </div>
+                <dl class="stamp-table">
+                  <div>
+                    <dt>Габариты</dt>
+                    <dd class="mono" id="stamp-dims">3 400 x 2 200 мм</dd>
+                  </div>
+                  <div>
+                    <dt>Фасады</dt>
+                    <dd id="stamp-facade">МДФ Эмаль матовая 19 мм</dd>
+                  </div>
+                  <div>
+                    <dt>Оттенок</dt>
+                    <dd id="stamp-swatch">Графит матовый</dd>
+                  </div>
+                  <div>
+                    <dt>Столешница</dt>
+                    <dd id="stamp-top">Компакт-плита HPL 12 мм</dd>
+                  </div>
+                  <div>
+                    <dt>Фурнитура</dt>
+                    <dd id="stamp-hw">Blum / Hettich</dd>
+                  </div>
+                  <div>
+                    <dt>Срок в цеху</dt>
+                    <dd class="mono" id="stamp-term">22-28 дней</dd>
+                  </div>
+                </dl>
+                <div class="stamp-total">
+                  <span class="mono stamp-total-label">ОРИЕНТИР С МОНТАЖОМ</span>
+                  <strong class="mono stamp-price" id="stamp-price">320 000 - 368 000 ₽</strong>
+                </div>
+                <button type="button" class="btn btn-primary btn-block" id="btn-transfer-calc">
+                  Перенести чертёж в заявку на замер
+                </button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet 03: Completed Project Passports -->
+    <section id="projects" class="section-block rv" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <p class="sheet-kicker mono">ЛИСТ 03 / АЛЬБОМ ОБЪЕКТОВ</p>
+            <h2 id="projects-heading" class="section-title">Паспорта реализованных серий</h2>
+          </div>
+          <div class="filter-bar" id="proj-filters" role="group" aria-label="Фильтр объектов">
+            <button type="button" class="filter-btn is-active" data-filter="all">Все серии</button>
+            <button type="button" class="filter-btn" data-filter="straight">Прямые</button>
+            <button type="button" class="filter-btn" data-filter="combo">Угловые и с островом</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Sheet 04: Specs & Workshop -->
+    <section id="specs" class="section-block rv" aria-labelledby="specs-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="sheet-kicker mono">ЛИСТ 04 / ДОПУСКИ И ПРОИЗВОДСТВО</p>
+          <h2 id="specs-heading" class="section-title">Технический регламент цеха</h2>
+          <p class="section-sub">Без общих обещаний: конкретные материалы, толщины и допуски, которые закладываем в каждую спецификацию.</p>
+        </div>
+
+        <div class="specs-layout">
+          <div class="specs-photos">
+            <figure class="spec-fig">
+              <div class="spec-svg-wrap">
+                <svg viewBox="0 0 460 280" role="img" aria-label="Чертёж разреза узла примыкания шкафа к потолку и PUR-кромки">
+                  <!-- Ceiling slab -->
+                  <rect x="20" y="16" width="240" height="22" fill="#DCE4EE" stroke="#101720" stroke-width="1.5"/>
+                  <line x1="20" y1="38" x2="260" y2="38" stroke="#101720" stroke-width="2"/>
+                  <!-- Shadow gap 2mm -->
+                  <rect x="44" y="42" width="160" height="18" fill="#E4ECF7" stroke="#1F477A" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <!-- Upper cabinet carcass -->
+                  <rect x="44" y="60" width="160" height="162" fill="#FFFFFF" stroke="#101720" stroke-width="1.6"/>
+                  <!-- MDF Door 19mm -->
+                  <rect x="208" y="60" width="20" height="162" fill="#2F363E" stroke="#101720" stroke-width="1.6"/>
+                  <!-- PUR edge highlight -->
+                  <rect x="206" y="60" width="3" height="162" fill="#1F477A"/>
+                  <!-- Shelf -->
+                  <rect x="44" y="138" width="156" height="14" fill="#E9EEF4" stroke="#101720" stroke-width="1.2"/>
+                  <!-- LED profile -->
+                  <rect x="176" y="214" width="22" height="8" fill="#1F477A"/>
+                  <line x1="187" y1="224" x2="187" y2="254" stroke="#1F477A" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <!-- Wall -->
+                  <rect x="20" y="38" width="24" height="226" fill="#E9EEF4" stroke="#101720" stroke-width="1.5"/>
+                  <!-- Callouts -->
+                  <polyline points="204,48 278,48" fill="none" stroke="#1F477A" stroke-width="1.2"/>
+                  <circle cx="204" cy="48" r="3" fill="#1F477A"/>
+                  <text x="284" y="52" fill="#101720" font-family="Consolas, monospace" font-size="12" font-weight="700">зазор 2 мм</text>
+                  <text x="284" y="67" fill="#4F5E70" font-family="Consolas, monospace" font-size="12">лазерная подгонка</text>
+
+                  <polyline points="228,112 278,112" fill="none" stroke="#1F477A" stroke-width="1.2"/>
+                  <circle cx="228" cy="112" r="3" fill="#1F477A"/>
+                  <text x="284" y="116" fill="#101720" font-family="Consolas, monospace" font-size="12" font-weight="700">МДФ 19 мм</text>
+                  <text x="284" y="131" fill="#4F5E70" font-family="Consolas, monospace" font-size="12">кромка PUR 1,0 мм</text>
+
+                  <polyline points="124,145 278,168" fill="none" stroke="#1F477A" stroke-width="1.2"/>
+                  <circle cx="124" cy="145" r="3" fill="#1F477A"/>
+                  <text x="284" y="172" fill="#101720" font-family="Consolas, monospace" font-size="12" font-weight="700">Egger 18 мм</text>
+                  <text x="284" y="187" fill="#4F5E70" font-family="Consolas, monospace" font-size="12">ЧПУ-присадка 0,1 мм</text>
+
+                  <polyline points="198,218 278,224" fill="none" stroke="#1F477A" stroke-width="1.2"/>
+                  <circle cx="198" cy="218" r="3" fill="#1F477A"/>
+                  <text x="284" y="228" fill="#101720" font-family="Consolas, monospace" font-size="12" font-weight="700">LED-профиль</text>
+                  <text x="284" y="243" fill="#4F5E70" font-family="Consolas, monospace" font-size="12">тёплый свет 3000K</text>
+                </svg>
+              </div>
+              <figcaption class="mono">УЗЕЛ А-А: ПРИМЫКАНИЕ К ПОТОЛКУ И PUR-КРОМКА · М 1:5</figcaption>
+            </figure>
+            <figure class="spec-fig">
+              <img src="assets/photos/detail-joinery.jpg" alt="Крупный план стыка дубового пенала, графитовых фасадов и тонкой каменной столешницы с подсветкой" width="750" height="560" loading="lazy">
+              <figcaption class="mono">УЗЕЛ Б: СТЫК ШПОНА ДУБА, ЭМАЛИ И СТОЛЕШНИЦЫ</figcaption>
+            </figure>
+          </div>
+
+          <div class="sheet-frame table-frame">
+            <table class="specs-table">
+              <thead>
+                <tr>
+                  <th scope="col">Параметр</th>
+                  <th scope="col">Стандарт «ГРАНЬ»</th>
+                  <th scope="col">Зачем это нужно</th>
+                </tr>
+              </thead>
+              <tbody id="specs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet 05: Process Timeline -->
+    <section id="steps" class="section-block rv" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="sheet-kicker mono">ЛИСТ 05 / ПОРЯДОК РАБОТЫ</p>
+          <h2 id="steps-heading" class="section-title">От эскиза до чистого монтажа</h2>
+        </div>
+
+        <ol class="steps-grid" id="steps-grid"></ol>
+      </div>
+    </section>
+
+    <!-- Sheet 06: Laser Measurement Form -->
+    <section id="measure" class="section-block rv" aria-labelledby="measure-heading">
+      <div class="container">
+        <div class="sheet-frame measure-sheet">
+          <div class="sheet-bar">
+            <span class="mono sheet-tag">ЛИСТ 06 / ЗАЯВКА НА ЗАМЕР</span>
+            <span class="mono sheet-coords">ВЫЕЗД ПО ЛУГАНСКУ БЕСПЛАТНО</span>
+          </div>
+
+          <div class="measure-grid">
+            <div class="measure-info">
+              <h2 id="measure-heading" class="section-title">Вызовите инженера с лазерным уровнем и образцами</h2>
+              <p class="section-sub">Снимем точные углы стен, выводы труб и вентиляции, привезём живые выкрасы эмали, шпона и компакт-плит. После замера пришлём 3D-проект и фиксированную смету.</p>
+
+              <div class="attached-spec" id="attached-spec">
+                <div class="attached-head">
+                  <span class="mono">ПРИКРЕПЛЁННЫЙ ЧЕРТЁЖ</span>
+                  <button type="button" class="link-btn" id="toggle-attach-btn">Убрать</button>
+                </div>
+                <p id="attached-summary" class="mono"></p>
+              </div>
+
+              <dl class="contacts-list">
+                <div>
+                  <dt>Цех и шоурум</dt>
+                  <dd>Луганск, ул. Оборонная, 112 <a id="map-link" href="https://yandex.ru/maps/?text=%D0%9B%D1%83%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%20112" target="_blank" rel="noopener">На карте</a></dd>
+                </div>
+                <div>
+                  <dt>Телефон</dt>
+                  <dd><a class="mono" href="tel:+79590000000">+7 (959) 000-00-00</a></dd>
+                </div>
+                <div>
+                  <dt>График</dt>
+                  <dd class="mono">Пн-Сб, 09:00-19:00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="measure-form-wrap">
+              <form id="measure-form" class="measure-form" novalidate>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="lead-name">Имя</label>
+                    <input id="lead-name" name="name" type="text" required minlength="2" maxlength="80" placeholder="Алексей">
+                  </div>
+                  <div class="field">
+                    <label for="lead-phone">Телефон</label>
+                    <input id="lead-phone" name="phone" type="tel" required placeholder="+7 (959) 000-00-00">
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="lead-district">Район Луганска</label>
+                    <select id="lead-district" name="district"></select>
+                  </div>
+                  <div class="field">
+                    <label for="lead-date">Удобный день замера</label>
+                    <input id="lead-date" name="date" type="date">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="lead-comment">Комментарий (ремонт идёт, перенос розеток, нужный срок)</label>
+                  <textarea id="lead-comment" name="comment" rows="3" maxlength="320" placeholder="Например: новостройка, стяжка готова, нужна кухня до марта"></textarea>
+                </div>
+
+                <p class="form-error" id="lead-error" hidden></p>
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="lead-submit">
+                  Отправить заявку на бесплатный замер
+                </button>
+              </form>
+
+              <div id="lead-success" class="lead-success" hidden>
+                <p class="mono success-kicker">СПЕЦИФИКАЦИЯ ПРИНЯТА</p>
+                <h3 class="mono" id="success-code">ГР-000</h3>
+                <p id="success-text"></p>
+                <button type="button" class="btn btn-outline" id="btn-new-lead">Собрать ещё один расчёт</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-box brand-box-sm">ГРАНЬ</span>
+        <span class="footer-meta">Луганск, ул. Оборонная, 112 · Пн-Сб, 09:00-19:00</span>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#calc">Чертёж и смета</a>
+        <a href="#projects">Объекты</a>
+        <a href="#specs">Допуски</a>
+        <a href="#measure">Замер</a>
+        <a href="tel:+79590000000" class="mono">+7 (959) 000-00-00</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Project Passport Modal -->
+  <div class="modal-backdrop" id="proj-backdrop" hidden></div>
+  <div class="proj-modal" id="proj-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div class="pm-head">
+      <span class="mono" id="pm-code">ГР-01</span>
+      <button type="button" class="pm-close" id="pm-close" aria-label="Закрыть паспорт объекта">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="pm-grid">
+      <div class="pm-media">
+        <img id="pm-img" src="" alt="" width="860" height="620">
+      </div>
+      <div class="pm-body">
+        <h2 id="pm-title"></h2>
+        <p class="pm-district mono" id="pm-district"></p>
+        <p class="pm-summary" id="pm-summary"></p>
+        <dl class="pm-table" id="pm-table"></dl>
+        <button type="button" class="btn btn-primary btn-block" id="pm-load-calc">Загрузить размеры в калькулятор</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
