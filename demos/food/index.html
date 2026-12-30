@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жар и Тесто: доставка пиццы из печи в Луганске за 45 минут</title>
+  <meta name="description" content="Пицца из подовой печи 380 °C, фокачча и горячие закуски с доставкой по Луганску за 45 минут. Бесплатная доставка от 1 200 ₽, самовывоз -10%.">
+  <meta name="theme-color" content="#B4472F">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="config.js?v=2" defer></script>
+  <script src="menu-data.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к меню</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Жар и Тесто, на главную">
+        <img src="assets/icon.svg" alt="" width="34" height="34" class="brand-icon">
+        <span class="brand-copy">
+          <span class="brand-name">Жар и Тесто</span>
+          <span class="brand-sub">Луганск · печь 380 °C</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#oven">Печь и тесто</a>
+        <a href="#delivery">Доставка</a>
+        <a href="app.html">Приложение</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="header-phone" href="tel:+79590000000" class="header-phone">+7 (959) 000-00-00</a>
+        <button type="button" class="btn btn-brick header-cart-btn" id="cart-open-btn" aria-controls="cart-drawer" aria-expanded="false">
+          <span>Корзина</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="toggle-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </span>
+          <span class="toggle-close" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+          <a href="#menu">Меню и цены</a>
+          <a href="#oven">Подовая печь и тесто</a>
+          <a href="#delivery">Зоны доставки</a>
+          <a href="app.html">Открыть мобильное приложение</a>
+        </nav>
+        <a href="tel:+79590000000" class="btn btn-outline btn-block">+7 (959) 000-00-00</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero-window" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <p class="hero-status" id="kitchen-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="kitchen-status-text">Печь горячая · принимаем до 22:30</span>
+          </p>
+          <h1 id="hero-title" class="hero-title">
+            Пицца из подовой печи в Луганске за 45 минут
+          </h1>
+          <p class="hero-lead">
+            Тесто холодного брожения 48 часов, камень 380 °C и живой чек прямо в Telegram на кухню. Бесплатная доставка от 1 200 ₽, самовывоз со скидкой 10%.
+          </p>
+
+          <div class="hero-mode-row" role="group" aria-label="Способ получения заказа">
+            <button type="button" class="mode-btn is-active" data-mode="delivery">Доставка</button>
+            <button type="button" class="mode-btn" data-mode="pickup">Самовывоз -10%</button>
+          </div>
+
+          <div class="hero-zones" id="hero-zones" role="group" aria-label="Район доставки"></div>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-brick btn-lg">Перейти к меню</a>
+            <a href="app.html" class="btn btn-outline btn-lg">Открыть приложение</a>
+          </div>
+        </div>
+
+        <div class="hero-window-grid" id="hero-window-grid" aria-label="Хиты витрины"></div>
+      </div>
+
+      <div class="shelf-edge" aria-hidden="true">
+        <div class="container shelf-inner">
+          <span>Доставка от 40 мин</span>
+          <span class="shelf-dot"></span>
+          <span>Бесплатно от 1 200 ₽ (Центр)</span>
+          <span class="shelf-dot"></span>
+          <span>Промокод <strong>ПЕЧЬ10</strong> на -10%</span>
+          <span class="shelf-dot"></span>
+          <span>Самовывоз: ул. Коцюбинского, 14</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="menu-head">
+          <div>
+            <h2 id="menu-heading" class="section-title">Витрина на сегодня</h2>
+            <p class="section-sub">Выбирайте размер пиццы прямо в карточке. Корзина сохраняется между сайтом и мобильным приложением.</p>
+          </div>
+          <div class="free-meter" id="inline-free-meter">
+            <div class="free-meter-top">
+              <span id="inline-free-text">До бесплатной доставки: 1 200 ₽</span>
+              <span class="mono" id="inline-free-zone">Центр</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="inline-free-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="menu-controls" id="menu-controls">
+          <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Категории меню"></div>
+          <div class="tag-chips" id="tag-chips" role="group" aria-label="Фильтры блюд"></div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="oven" class="oven-band rv" aria-labelledby="oven-heading">
+      <div class="container oven-grid">
+        <div class="oven-media">
+          <img
+            src="assets/photos/oven-kitchen.jpg"
+            alt="Пекарь сажает пиццу деревянной лопатой в раскалённую подовую печь"
+            width="900"
+            height="675"
+            loading="lazy"
+          >
+        </div>
+        <div class="oven-copy">
+          <h2 id="oven-heading" class="oven-title">Подовая печь 380 °C и тесто 48 часов выдержки</h2>
+          <p class="oven-text">
+            Каждое утро замешиваем тесто на живой закваске и оставляем его созревать в холоде двое суток. При выпечке на раскалённом камне борт поднимается за полторы минуты, оставаясь лёгким внутри и хрустящим снаружи.
+          </p>
+          <dl class="oven-facts">
+            <div>
+              <dt>Выпечка</dt>
+              <dd class="mono">90 сек</dd>
+            </div>
+            <div>
+              <dt>Ферментация</dt>
+              <dd class="mono">48 ч</dd>
+            </div>
+            <div>
+              <dt>Камень</dt>
+              <dd class="mono">380 °C</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery" class="delivery-section rv" aria-labelledby="delivery-heading">
+      <div class="container delivery-grid">
+        <div class="zones-panel">
+          <h2 id="delivery-heading" class="section-title">Зоны и время доставки</h2>
+          <p class="section-sub">Привозим в термосумках с подогревом. Если не успеем за 65 минут, подарим фокаччу к следующему заказу.</p>
+          <div class="table-wrap">
+            <table class="zones-table">
+              <thead>
+                <tr>
+                  <th scope="col">Район Луганска</th>
+                  <th scope="col">Время</th>
+                  <th scope="col">Цена</th>
+                  <th scope="col">Бесплатно от</th>
+                </tr>
+              </thead>
+              <tbody id="zones-tbody"></tbody>
+            </table>
+          </div>
+          <p class="pickup-note">
+            <strong>Самовывоз:</strong> Луганск, ул. Коцюбинского, 14. Готовим за 20-25 минут, скидка 10% начисляется автоматически при выборе самовывоза.
+          </p>
+        </div>
+
+        <aside class="app-promo-card" aria-labelledby="app-promo-title">
+          <div class="app-promo-head">
+            <img src="assets/icon.svg" alt="" width="48" height="48">
+            <div>
+              <h3 id="app-promo-title">Мобильное приложение без App Store</h3>
+              <p>Ставится на экран телефона за 5 секунд и открывается внутри Telegram.</p>
+            </div>
+          </div>
+          <ul class="app-promo-list">
+            <li>Три быстрые вкладки внизу: Меню, Корзина и Статус заказа.</li>
+            <li>Выбор размера 25 / 33 см и кнопки количества под большой палец.</li>
+            <li>Сохраняет последний заказ и работает даже при слабой сети.</li>
+          </ul>
+          <div class="app-promo-actions">
+            <a href="app.html" class="btn btn-brick btn-block">Открыть мобильное приложение</a>
+            <button type="button" class="btn btn-outline btn-block" id="pwa-install-btn">Установить на экран телефона</button>
+          </div>
+          <p class="install-hint" id="install-hint" hidden></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Жар и Тесто · Луганск</strong>
+        <p class="footer-meta">ул. Коцюбинского, 14 · ежедневно 10:00-22:30</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#menu">Меню</a>
+        <a href="#oven">Печь и тесто</a>
+        <a href="#delivery">Доставка</a>
+        <a href="app.html">Мобильное приложение</a>
+        <a href="tel:+79590000000">+7 (959) 000-00-00</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="mobile-cart-bar" id="mobile-cart-bar" hidden>
+    <button type="button" class="mobile-cart-trigger" id="mobile-cart-open">
+      <span class="mobile-cart-left">
+        <strong id="mobile-cart-count">0 позиций</strong>
+        <span id="mobile-cart-sub">Центр · 40-45 мин</span>
+      </span>
+      <span class="mobile-cart-total mono" id="mobile-cart-total">0 ₽</span>
+    </button>
+  </div>
+
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="cart-title">Ваш заказ</h2>
+        <p class="drawer-sub" id="drawer-eta">Доставка 40-45 мин</p>
+      </div>
+      <button type="button" class="drawer-close" id="cart-close-btn" aria-label="Закрыть корзину">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <div class="drawer-mode-bar">
+        <button type="button" class="mode-btn is-active" data-mode="delivery">Доставка</button>
+        <button type="button" class="mode-btn" data-mode="pickup">Самовывоз -10%</button>
+      </div>
+
+      <div class="drawer-free-meter" id="drawer-free-meter">
+        <div class="free-meter-top">
+          <span id="drawer-free-text">До бесплатной доставки: 1 200 ₽</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="drawer-free-fill"></div></div>
+      </div>
+
+      <div id="cart-items-list" class="cart-items-list"></div>
+
+      <div id="cart-empty" class="cart-empty" hidden>
+        <p>Корзина пока пустая. Добавьте пиццу, фокаччу или сет с витрины.</p>
+        <button type="button" class="btn btn-outline" id="empty-browse-btn">Выбрать блюда</button>
+      </div>
+
+      <div id="cart-extras" class="cart-extras">
+        <div class="utensils-row">
+          <span>Приборы и салфетки</span>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="utensils-minus" aria-label="Меньше приборов">-</button>
+            <span class="mono" id="utensils-val">2</span>
+            <button type="button" class="step-btn" id="utensils-plus" aria-label="Больше приборов">+</button>
+          </div>
+        </div>
+
+        <form class="promo-row" id="promo-form" novalidate>
+          <label class="sr-only" for="promo-input">Промокод</label>
+          <input id="promo-input" type="text" placeholder="Промокод (ПЕЧЬ10)" autocomplete="off">
+          <button type="submit" class="btn btn-outline">Применить</button>
+        </form>
+        <p class="promo-status" id="promo-status" hidden></p>
+
+        <dl class="receipt-summary" id="receipt-summary"></dl>
+
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <div class="field">
+            <label for="order-name">Имя</label>
+            <input id="order-name" name="name" type="text" required minlength="2" maxlength="80" placeholder="Как к вам обращаться">
+          </div>
+          <div class="field">
+            <label for="order-phone">Телефон</label>
+            <input id="order-phone" name="phone" type="tel" required placeholder="+7 (959) 000-00-00">
+          </div>
+          <div class="field" id="order-address-wrap">
+            <label for="order-address">Адрес доставки</label>
+            <input id="order-address" name="address" type="text" maxlength="160" placeholder="Улица, дом, подъезд, квартира">
+          </div>
+          <div class="field" id="order-zone-wrap">
+            <label for="order-zone">Район доставки</label>
+            <select id="order-zone" name="zone"></select>
+          </div>
+          <div class="field">
+            <label for="order-comment">Комментарий курьеру или кухне</label>
+            <textarea id="order-comment" name="comment" rows="2" maxlength="260" placeholder="Код домофона, без лука, оплата картой при получении"></textarea>
+          </div>
+          <p class="form-error" id="checkout-error" hidden></p>
+          <button type="submit" class="btn btn-brick btn-lg btn-block" id="checkout-submit">
+            Оформить заказ · <span class="mono" id="checkout-submit-total">0 ₽</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="order-success" class="order-success" hidden>
+        <p class="success-kicker">Заказ принят на кухню</p>
+        <h3 id="success-code">ЖТ-000</h3>
+        <p id="success-desc"></p>
+        <div class="success-actions">
+          <a href="app.html" class="btn btn-brick btn-block">Открыть статус в приложении</a>
+          <button type="button" class="btn btn-outline btn-block" id="success-close-btn">Вернуться к меню</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Жар и Тесто: доставка пиццы",
+  "short_name": "Жар и Тесто",
+  "description": "Горячая пицца из подовой печи 380 °C, фокачча и закуски с доставкой по Луганску за 45 минут.",
+  "lang": "ru",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F5F0",
+  "theme_color": "#B4472F",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
